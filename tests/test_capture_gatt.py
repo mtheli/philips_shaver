@@ -1,4 +1,4 @@
-"""GATT capture through the ESP bridge (ble_list_services + capture_gatt).
+"""GATT capture (list_services + capture_gatt) over the ESP bridge or BlueZ.
 
 The bridge sends one event per service with "uuid/props/handle" entries; the
 integration turns them into a fixture-shaped, anonymized snapshot. A capture
@@ -349,3 +349,91 @@ def test_invalid_mac_does_not_break_capture() -> None:
 
 def test_zero_handle_is_dropped() -> None:
     assert _parse_service_chars("2a19/R/0000")[0]["handle"] is None
+
+
+# --- Direct BLE (BleakTransport) ---------------------------------------------
+
+
+def _bleak_transport(fixture: dict, backend_module: str, connected: bool = True,
+                     values: dict[str, bytes] | None = None, fail: frozenset = frozenset(),
+                     drop_after: int | None = None):
+    """A BleakTransport whose live client serves a fixture's GATT table."""
+    from custom_components.philips_shaver.transport import BleakTransport
+
+    backend_cls = type("Backend", (), {"__module__": backend_module})
+    reads: list[str] = []
+
+    def _char(c):
+        # BlueZ numbers by declaration handle (the fixture's), ESPHome by value handle
+        handle = c["handle"] + (0 if "bluezdbus" in backend_module else 1)
+        return SimpleNamespace(uuid=c["uuid"], properties=c["properties"], handle=handle)
+
+    async def _read(uuid):
+        reads.append(uuid)
+        if uuid in fail:
+            raise RuntimeError("read not permitted")
+        return bytearray((values or {}).get(uuid, b""))
+
+    client = SimpleNamespace(
+        _backend=backend_cls(),
+        services=[
+            SimpleNamespace(uuid=s["uuid"], characteristics=[_char(c) for c in s["characteristics"]])
+            for s in fixture["gatt_services"]
+        ],
+        read_gatt_char=_read,
+    )
+
+    class _T(BleakTransport):
+        @property
+        def is_connected(self) -> bool:
+            return connected and (drop_after is None or len(reads) < drop_after)
+
+    t = _T.__new__(_T)
+    t._client = client
+    t._last_read_errors = {}
+    t.last_list_error = None
+    return t, reads
+
+
+@pytest.mark.parametrize(
+    "backend",
+    ["bleak.backends.bluezdbus.client", "bleak_esphome.backend.client"],
+)
+async def test_direct_table_matches_bridge_table(backend: str) -> None:
+    """BlueZ and the ESPHome backend both yield the bridge's declaration handles."""
+    fixture = load_json_fixture("xp9201.json")
+    transport, _reads = _bleak_transport(fixture, backend)
+    assert await transport.list_services() == _bridge_events(fixture)
+
+
+async def test_direct_table_needs_connection() -> None:
+    transport, _reads = _bleak_transport(
+        load_json_fixture("xp9201.json"), "bleak.backends.bluezdbus.client", connected=False
+    )
+    assert await transport.list_services() is None
+    assert transport.last_list_error == "not_connected"
+
+
+async def test_direct_reads_use_live_connection() -> None:
+    """Blank values stay b"", failed reads None; the error is kept."""
+    transport, reads = _bleak_transport(
+        load_json_fixture("xp9201.json"),
+        "bleak.backends.bluezdbus.client",
+        values={"u0": b"\x01"},
+        fail=frozenset({"u2"}),
+    )
+    values = await capture.async_read_values(transport, ["u0", "u1", "u2"])
+    assert values == {"u0": b"\x01", "u1": b"", "u2": None}
+    assert transport.pop_read_error("u2") == "read not permitted"
+    # the failed read is retried once on its own
+    assert reads == ["u0", "u1", "u2", "u2"]
+
+
+async def test_direct_reads_stop_on_disconnect() -> None:
+    uuids = [f"u{i}" for i in range(30)]
+    transport, reads = _bleak_transport(
+        load_json_fixture("xp9201.json"), "bleak.backends.bluezdbus.client", drop_after=5
+    )
+    values = await capture.async_read_values(transport, uuids)
+    assert len(reads) == 5
+    assert len(values) == 5

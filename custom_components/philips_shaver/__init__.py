@@ -428,7 +428,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 return {"status": "not_connected"}
             services = await list_services()
             if not services:
-                return {"status": "not_supported", "reason": "bridge_too_old_or_no_answer"}
+                return {
+                    "status": "not_supported",
+                    "reason": getattr(transport, "last_list_error", None)
+                    or "bridge_too_old_or_no_answer",
+                }
             readable = capture.readable_chars(services)
             values = await capture.async_read_values(transport, readable)
             missing = sum(1 for u in readable if values.get(u) is None)
@@ -437,7 +441,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 return {"status": "not_connected" if not transport.is_connected else "no_data"}
             model = (coord.data or {}).get("model_number")
             snapshot = capture.build_snapshot(
-                services, values, mac=getattr(transport, "detected_mac", None)
+                services,
+                values,
+                mac=getattr(transport, "detected_mac", None) or coord.address,
+                source=coord.adapter_type,
             )
             filename = "philips_shaver_capture_{}.json".format(
                 "".join(c for c in (model or "unknown") if c.isalnum()) or "unknown"

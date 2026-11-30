@@ -1,4 +1,4 @@
-"""Build an anonymized GATT capture of a shaver connected through the bridge.
+"""Build an anonymized GATT capture of a connected shaver.
 
 The snapshot has the same shape as ``scripts/shaver_scan.py --fixture`` so it
 can go straight into ``tests/fixtures/``: ``gatt_services[*].characteristics[*]``
@@ -92,10 +92,13 @@ async def async_read_values(transport: Any, readable: list[str]) -> dict[str, by
     remaining read run into its timeout.
     """
     values: dict[str, bytes | None] = {}
+    # Direct BLE reads over the live connection; its read_chars would
+    # open a connection of its own.
+    read_batch = getattr(transport, "read_chars_connected", None) or transport.read_chars
     for i in range(0, len(readable), READ_BATCH):
         if not transport.is_connected:
             return values
-        values.update(await transport.read_chars(readable[i:i + READ_BATCH]))
+        values.update(await read_batch(readable[i:i + READ_BATCH]))
     for char_uuid in [u for u in readable if values.get(u) is None]:
         if not transport.is_connected:
             break
