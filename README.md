@@ -353,7 +353,7 @@ See **[AUTOMATIONS.md](docs/AUTOMATIONS.md)** for ready-to-use automation exampl
 
 If your model is missing from [Tested Models](#tested-models), or an entity shows a wrong value or is missing, a capture of what the shaver reports helps more than a screenshot. Attach it to a new [issue](https://github.com/mtheli/philips_shaver/issues).
 
-Run the action `philips_shaver.capture_gatt` (**Developer Tools → Actions**) while the shaver is connected. The action works over Direct Bluetooth and the ESP32 BLE Bridge (bridge v1.15.0 or newer). It saves the shaver's GATT table and every readable value as `philips_shaver_capture_<model>.json` in your Home Assistant config folder. MAC address, serial number and system ID are removed; stored usage data (shave history, counters) stays in.
+Run the action `philips_shaver.capture_gatt` (**Developer Tools → Actions**) while the shaver is connected. The action works over Direct Bluetooth and the ESP32 BLE Bridge (bridge v1.15.0 or newer). It saves the shaver's GATT table and every readable value as `philips_shaver_capture_<model>.json` in your Home Assistant config folder. The MAC address and the Serial Number and System ID fields are removed. All other values stay as the shaver reports them, including stored usage data (shave history, counters), so have a look through the file before you attach it.
 
 ```yaml
 action: philips_shaver.capture_gatt
