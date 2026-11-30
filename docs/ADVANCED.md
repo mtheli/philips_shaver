@@ -215,7 +215,7 @@ If omitted, the first available device is used.
 
 ### Capture GATT Table
 
-Saves the shaver's complete GATT table — services, characteristics, properties, handles — together with the value of every readable characteristic. Needs the ESP bridge 1.15.0 or newer and a connected shaver; direct Bluetooth setups can use `scripts/shaver_scan.py --fixture` instead.
+Saves the shaver's complete GATT table — services, characteristics, properties, handles — together with the value of every readable characteristic. Needs a connected shaver, over direct Bluetooth or the ESP bridge (1.15.0 or newer).
 
 **Action:** `philips_shaver.capture_gatt`
 

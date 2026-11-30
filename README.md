@@ -37,6 +37,7 @@ See [Configuration](#configuration) for setup instructions.
   - [Bluetooth adapter](#bluetooth-adapter)
 - [Example Automations](#example-automations)
 - [Troubleshooting & Caveats](#troubleshooting--caveats)
+- [Sending a capture](#sending-a-capture)
 - [BLE Protocol](#ble-protocol)
 - [Screenshots](#screenshots)
 
@@ -66,7 +67,7 @@ See [Configuration](#configuration) for setup instructions.
 | **OneBlade 360** | | | |
 | [QP4530](https://www.usa.philips.com/c-p/QP4530_90/oneblade-360-with-connectivity-face) | :white_check_mark: | :white_check_mark: | Maintainer |
 
-Other BLE-enabled Philips shavers and groomers using the same GATT services may also work. The integration auto-detects available services and capabilities during setup — entities are only created for features your device supports. If your model works, please [let me know](https://github.com/mtheli/philips_shaver/issues) so I can add it to the list!
+Other BLE-enabled Philips shavers and groomers using the same GATT services may also work. The integration auto-detects available services and capabilities during setup — entities are only created for features your device supports. If your model works, please [let me know](https://github.com/mtheli/philips_shaver/issues) so I can add it to the list! If your model is listed but an entity shows a wrong value or is missing, a [capture](#sending-a-capture) helps to find out why.
 
 ---
 
@@ -345,6 +346,18 @@ See **[AUTOMATIONS.md](docs/AUTOMATIONS.md)** for ready-to-use automation exampl
 * *Connection Conflict*: If the integration fails to set up, ensure no smartphone is currently connected to the shaver.
 * *ESPHome Bluetooth Proxy*: The standard ESPHome Bluetooth Proxy does **not** work with this shaver because it requires LE Secure Connections pairing ([details](esphome/KNOWN_ISSUES.md#standard-esphome-bluetooth-proxies-cannot-pair-a-shaver)). Use the dedicated [ESP32 BLE Bridge](esphome/SETUP.md) instead.
 * *Stability:* Bluetooth signals are weak. Ensure your HA host or ESP32 bridge is placed as close to the shaver's location as possible.
+
+---
+
+## Sending a capture
+
+If your model is missing from [Tested Models](#tested-models), or an entity shows a wrong value or is missing, a capture of what the shaver reports helps more than a screenshot. Attach it to a new [issue](https://github.com/mtheli/philips_shaver/issues).
+
+Run the action `philips_shaver.capture_gatt` (**Developer Tools → Actions**) while the shaver is connected. The action works over Direct Bluetooth and the ESP32 BLE Bridge (bridge v1.15.0 or newer). It saves the shaver's GATT table and every readable value as `philips_shaver_capture_<model>.json` in your Home Assistant config folder. MAC address, serial number and system ID are removed; stored usage data (shave history, counters) stays in.
+
+```yaml
+action: philips_shaver.capture_gatt
+```
 
 ---
 
