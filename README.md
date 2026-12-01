@@ -105,7 +105,15 @@ The card automatically switches between standby, shaving, charging, and cleaning
 
 [Maintenance Supporter](https://github.com/iluebbe/maintenance_supporter) by [@iluebbe](https://github.com/iluebbe) and [Home Keeper](https://github.com/prestomation/ha-home-keeper) by [@prestomation](https://github.com/prestomation) detect this integration and offer tasks to replace the shaver head and the cleaning cartridge, based on the **Shaver Head Remaining** and **Cleaning Cartridge Remaining** sensors.
 
+<img src="images/maintenance_supporter_card.png" alt="Maintenance Supporter card with the shaver head replacement due" width="500">
+
+*The Maintenance Supporter card once the shaver head is used up.*
+
 [Maintenance](https://github.com/juju35/ha-maintenance) by [@juju35](https://github.com/juju35) tracks the shaver head (from v0.5.4), based on the **Shaver Head Remaining** sensor.
+
+<img src="images/maintenance_card.png" alt="Maintenance card with a shaver head that is used up" width="500">
+
+*The Maintenance card once the shaver head is used up.*
 
 ---
 
