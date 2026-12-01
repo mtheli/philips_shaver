@@ -1,0 +1,522 @@
+# Philips shaver bridge with a status screen on the M5Stack AtomS3R
+# (ESP32-S3, 0.85" 128x128 screen), two devices: a shaver with a pressure
+# sensor (slot A, e.g. XP9201) and a OneBlade (slot B).
+#
+# The screen stays dark until a device does something:
+#   - shaving alone: a gauge like the Philips Shaver card's - pressure zones
+#     for the shaver (too light / optimal / too hard), speed for the OneBlade -
+#     with a dot at the current reading and the shaving time in the middle
+#   - cleaning in the station: a ring with the cleaning progress, then
+#     "Clean" for five seconds
+#   - charging, or more than one device busy: one line each
+# A press on the screen (it is the button) shows which devices are online;
+# further presses page through battery and shaver head.
+#
+# The screen reads the device values back from Home Assistant, so after
+# pairing put the entity IDs under `substitutions` (Settings → Devices → the
+# shaver → each sensor's settings).
+#
+# AtomS3R only: its backlight hangs off the LED driver at I2C 0x30, not off a
+# GPIO. The plain AtomS3 needs a different display block.
+
+substitutions:
+  name: atom-s3r-shaver
+  friendly_name: "Shaver Display"
+  # Labels on the screen, kept short (about 8 characters)
+  shaver_a: "Shaver"
+  shaver_b: "OneBlade"
+  # Entity IDs in Home Assistant, from the Philips Shaver integration
+  a_activity: sensor.philips_xp9201_activity
+  a_duration: sensor.philips_xp9201_shave_duration
+  a_pressure: sensor.philips_xp9201_pressure
+  a_pressure_value: sensor.philips_xp9201_pressure_value
+  a_cleaning: sensor.philips_xp9201_cleaning_progress
+  a_battery: sensor.philips_xp9201_battery
+  a_head: sensor.philips_xp9201_shaver_head_remaining
+  b_activity: sensor.philips_qp4530_activity
+  b_speed: sensor.philips_qp4530_speed
+  b_speed_verdict: sensor.philips_qp4530_speed_verdict
+  b_battery: sensor.philips_qp4530_battery
+  b_head: sensor.philips_qp4530_shaver_head_remaining
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  on_boot:
+    priority: 600
+    then:
+      - lambda: |-
+          // Start the LED driver (0x30); the backlight starts off
+          auto *bus = id(bus_internal);
+          uint8_t d1[2] = {0x00, 0x40}; bus->write(0x30, d1, 2);
+          delay(2);
+          uint8_t d2[2] = {0x08, 0x01}; bus->write(0x30, d2, 2);
+          uint8_t d3[2] = {0x70, 0x00}; bus->write(0x30, d3, 2);
+          uint8_t d4[2] = {0x0E, 0x00}; bus->write(0x30, d4, 2);
+
+# ESP-IDF is required (not Arduino), see atom-lite.yaml.
+esp32:
+  board: m5stack-atoms3
+  framework:
+    type: esp-idf
+    sdkconfig_options:
+      # Two devices, ~66 attributes and ~17 subscriptions each
+      CONFIG_BT_GATTC_MAX_CACHE_CHAR: "160"
+      CONFIG_BT_GATTC_NOTIF_REG_MAX: "50"
+
+logger:
+  level: INFO
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+  custom_services: true
+  homeassistant_services: true
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "Shaver-Display-Fallback"
+    password: !secret fallback_password
+
+captive_portal:
+
+# --- BLE ---
+
+esp32_ble:
+  io_capability: none
+  max_notifications: 50
+  max_connections: 2
+
+esp32_ble_tracker:
+  scan_parameters:
+    active: true
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/mtheli/philips_shaver
+      ref: main
+      path: esphome/components
+    components: [philips_shaver]
+
+# Two slots without a MAC: each is assigned to a device in the Home Assistant
+# setup. bridge_id becomes the storage namespace of the pairing - do not
+# rename it later.
+philips_shaver:
+  - bridge_id: "shaver_a"
+    friendly_name: "Philips ${shaver_a}"
+    connected:
+      id: con_a
+      name: "${shaver_a} connected"
+      internal: true
+      on_state:
+        - script.execute: update_display
+
+  - bridge_id: "shaver_b"
+    friendly_name: "Philips ${shaver_b}"
+    connected:
+      id: con_b
+      name: "${shaver_b} connected"
+      internal: true
+      on_state:
+        - script.execute: update_display
+
+# --- Values back from Home Assistant ---
+
+text_sensor:
+  - platform: homeassistant
+    id: act_a
+    entity_id: ${a_activity}
+    internal: true
+    on_value:
+      - lambda: |-
+          if (x != "shaving") id(run_start_a) = 0;
+          else if (id(run_start_a) == 0) id(run_start_a) = millis();
+          // Cleaning finished: "Clean" for a few seconds
+          static std::string prev;
+          if (prev == "cleaning" && x != "cleaning" && id(clean_a).has_state()
+              && id(clean_a).state >= 95) {
+            id(clean_until) = millis() + 5000;
+          }
+          prev = x;
+      - script.execute: update_display
+  - platform: homeassistant
+    id: act_b
+    entity_id: ${b_activity}
+    internal: true
+    on_value:
+      - lambda: |-
+          if (x != "shaving") id(run_start_b) = 0;
+          else if (id(run_start_b) == 0) id(run_start_b) = millis();
+      - script.execute: update_display
+  - platform: homeassistant
+    id: press_a
+    entity_id: ${a_pressure}
+    internal: true
+  - platform: homeassistant
+    id: verdict_b
+    entity_id: ${b_speed_verdict}
+    internal: true
+
+sensor:
+  - platform: homeassistant
+    id: dur_a
+    entity_id: ${a_duration}
+    internal: true
+  - platform: homeassistant
+    id: press_val_a
+    entity_id: ${a_pressure_value}
+    internal: true
+  - platform: homeassistant
+    id: clean_a
+    entity_id: ${a_cleaning}
+    internal: true
+  - platform: homeassistant
+    id: bat_a
+    entity_id: ${a_battery}
+    internal: true
+  - platform: homeassistant
+    id: head_a
+    entity_id: ${a_head}
+    internal: true
+  - platform: homeassistant
+    id: speed_b
+    entity_id: ${b_speed}
+    internal: true
+  - platform: homeassistant
+    id: bat_b
+    entity_id: ${b_battery}
+    internal: true
+  - platform: homeassistant
+    id: head_b
+    entity_id: ${b_head}
+    internal: true
+
+# --- Display ---
+
+globals:
+  - id: wake_until
+    type: uint32_t
+    initial_value: "0"
+  - id: backlight_on
+    type: bool
+    initial_value: "false"
+  # Start of the running shave (millis), 0 = not shaving
+  - id: run_start_a
+    type: uint32_t
+    initial_value: "0"
+  - id: run_start_b
+    type: uint32_t
+    initial_value: "0"
+  - id: clean_until
+    type: uint32_t
+    initial_value: "0"
+  # Page after a press: 0 = online, 1 = battery, 2 = shaver head
+  - id: page
+    type: int
+    initial_value: "0"
+
+binary_sensor:
+  - platform: status
+    id: api_ok
+    internal: true
+  # The screen is the button
+  - platform: gpio
+    id: display_button
+    internal: true
+    pin:
+      number: GPIO41
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    on_click:
+      - lambda: |-
+          // Dark: show who is online. Already lit: next page.
+          if (millis() < id(wake_until)) id(page) = (id(page) + 1) % 3;
+          else id(page) = 0;
+          id(wake_until) = millis() + (id(page) == 0 ? 10000 : 5000);
+      - script.execute: update_display
+
+interval:
+  - interval: 1s
+    then:
+      - script.execute: update_display
+
+script:
+  - id: update_display
+    mode: queued
+    max_runs: 2
+    then:
+      - lambda: |-
+          auto busy = [](text_sensor::TextSensor *t) {
+            return t->has_state() && (t->state == "shaving" || t->state == "cleaning" ||
+                                      t->state == "charging");
+          };
+          uint32_t now = millis();
+          bool on = busy(id(act_a)) || busy(id(act_b)) ||
+                    now < id(wake_until) || now < id(clean_until);
+          if (on != id(backlight_on)) {
+            uint8_t v[2] = {0x0E, (uint8_t) (on ? 0x80 : 0x00)};
+            id(bus_internal).write(0x30, v, 2);
+            id(backlight_on) = on;
+          }
+      - if:
+          condition:
+            lambda: 'return id(backlight_on);'
+          then:
+            - component.update: lcd
+
+font:
+  - file: "gfonts://Roboto"
+    id: font_row
+    size: 16
+  - file:
+      type: gfonts
+      family: Roboto
+      weight: bold
+    id: font_head
+    size: 14
+  - file:
+      type: gfonts
+      family: Roboto
+      weight: bold
+    id: font_big
+    size: 20
+  - file:
+      type: gfonts
+      family: Roboto
+      weight: bold
+    id: font_huge
+    size: 30
+
+# --- Hardware: M5Stack AtomS3R ---
+
+i2c:
+  - id: bus_internal
+    sda: 45
+    scl: 0
+    frequency: 400kHz
+
+spi:
+  clk_pin: 15
+  mosi_pin: 21
+
+display:
+  - platform: ili9xxx
+    id: lcd
+    model: ST7735
+    cs_pin: 14
+    dc_pin: 42
+    reset_pin: 48
+    dimensions:
+      width: 128
+      height: 128
+      offset_width: 2
+      offset_height: 1
+    invert_colors: true
+    color_order: bgr
+    rotation: 180
+    update_interval: never
+    lambda: |-
+      const Color GREEN(0, 200, 0), GREY(160, 160, 160), DIM(90, 90, 90);
+      const Color AMBER(230, 150, 0), RED(220, 0, 0), BLUE(40, 120, 255), CYAN(0, 180, 220);
+      it.fill(Color::BLACK);
+      uint32_t now = millis();
+      auto known = [](sensor::Sensor *s) { return s->has_state() && !std::isnan(s->state); };
+      auto level_color = [&](int v) { return v > 30 ? GREEN : (v > 15 ? Color(230, 180, 0) : RED); };
+
+      // Pages after a press
+      if (now < id(wake_until)) {
+        struct Dev { const char *name; bool con; sensor::Sensor *bat; sensor::Sensor *head; };
+        Dev devs[] = {
+          {"${shaver_a}", id(con_a).state, id(bat_a), id(head_a)},
+          {"${shaver_b}", id(con_b).state, id(bat_b), id(head_b)},
+        };
+        static const char *titles[] = {"Online", "Battery", "Shaver head"};
+        it.print(64, 4, id(font_head), GREY, TextAlign::TOP_CENTER, titles[id(page)]);
+        int y = 30;
+        for (auto &d : devs) {
+          if (id(page) == 0) {
+            it.filled_circle(10, y + 9, 5, d.con ? GREEN : DIM);
+            it.print(20, y, id(font_row), d.con ? Color::WHITE : GREY, d.name);
+          } else {
+            it.print(4, y, id(font_row), Color::WHITE, d.name);
+            sensor::Sensor *src = id(page) == 1 ? d.bat : d.head;
+            if (known(src)) {
+              int v = std::max(0, std::min(100, (int) src->state));
+              it.printf(124, y, id(font_row), level_color(v), TextAlign::TOP_RIGHT, "%d %%", v);
+            } else {
+              it.print(124, y, id(font_row), GREY, TextAlign::TOP_RIGHT, "-");
+            }
+          }
+          y += 24;
+        }
+        // Link to Home Assistant: small dot top right
+        if (id(page) == 0)
+          it.filled_circle(120, 11, 4, id(api_ok).state ? GREEN : RED);
+        return;
+      }
+
+      // Ring around the edge, `frac` filled in `fill`
+      auto ring = [&](float frac, Color fill) {
+        const float cx = 63.5f, cy = 63.5f, r_out = 62.0f, r_in = 52.0f, TWO_PI = 6.2831853f;
+        for (int y = 0; y < 128; y++) {
+          for (int x = 0; x < 128; x++) {
+            float dx = x - cx, dy = y - cy, d2 = dx * dx + dy * dy;
+            if (d2 < r_in * r_in || d2 > r_out * r_out) continue;
+            float a = atan2f(dx, -dy);
+            if (a < 0) a += TWO_PI;
+            it.draw_pixel_at(x, y, a <= frac * TWO_PI ? fill : Color(30, 30, 30));
+          }
+        }
+      };
+      // Gauge like the Philips Shaver card: a half circle with zones, the zone
+      // holding the reading lit, the others dimmed, and a dot at the reading.
+      auto gauge = [&](float frac, const float *bounds, const Color *colors, int nz) {
+        const float cx = 63.5f, cy = 82.0f, r_out = 60.0f, r_in = 48.0f, PI_F = 3.1415927f;
+        frac = std::max(0.0f, std::min(1.0f, frac));
+        int active = 0;
+        while (active < nz - 1 && frac >= bounds[active]) active++;
+        for (int y = 0; y <= (int) cy; y++) {
+          for (int x = 0; x < 128; x++) {
+            float dx = x - cx, dy = y - cy, d2 = dx * dx + dy * dy;
+            if (d2 < r_in * r_in || d2 > r_out * r_out) continue;
+            // 0 left, 0.5 top, 1 right
+            float f = (atan2f(dy, dx) + PI_F) / PI_F;
+            if (f > 1.0f) f -= 2.0f;
+            if (f < 0.0f || f > 1.0f) continue;
+            int z = 0;
+            while (z < nz - 1 && f >= bounds[z]) z++;
+            Color c = colors[z];
+            it.draw_pixel_at(x, y, z == active ? c : Color(c.r / 4, c.g / 4, c.b / 4));
+          }
+        }
+        float ang = PI_F + frac * PI_F, rm = (r_in + r_out) / 2;
+        int mx = (int) (cx + rm * cosf(ang)), my = (int) (cy + rm * sinf(ang));
+        it.filled_circle(mx, my, 8, Color::BLACK);
+        it.filled_circle(mx, my, 6, Color::WHITE);
+      };
+      struct Verdict { Color c; const char *text; };
+      auto pressure = [&]() -> Verdict {
+        auto *p = id(press_a);
+        if (p->has_state()) {
+          if (p->state == "optimal") return {GREEN, "Optimal"};
+          if (p->state == "too_high") return {AMBER, "Too hard"};
+          if (p->state == "too_low") return {BLUE, "Press more"};
+        }
+        return {GREY, "-"};
+      };
+      auto speed = [&]() -> Verdict {
+        auto *p = id(verdict_b);
+        if (p->has_state()) {
+          if (p->state == "optimal") return {GREEN, "Optimal"};
+          if (p->state == "too_fast") return {AMBER, "Too fast"};
+        }
+        return {GREY, "-"};
+      };
+      auto clock = [&](int x, int y, int secs) {
+        it.printf(x, y, id(font_huge), Color::WHITE, TextAlign::CENTER, "%d:%02d", secs / 60, secs % 60);
+      };
+      // Seconds of the running shave, -1 = not shaving. Counted locally; the
+      // Home Assistant reading only counts where the device reports it live.
+      auto run_secs = [&](uint32_t start, sensor::Sensor *d) {
+        if (start == 0) return -1;
+        int local = (int) ((now - start) / 1000);
+        if (d == nullptr || !known(d)) return local;
+        return std::max(local, (int) d->state);
+      };
+      auto busy = [](text_sensor::TextSensor *t) {
+        return t->has_state() && (t->state == "shaving" || t->state == "cleaning" ||
+                                  t->state == "charging");
+      };
+
+      // Cleaning just finished
+      if (now < id(clean_until)) {
+        ring(1.0f, CYAN);
+        it.print(64, 54, id(font_big), CYAN, TextAlign::CENTER, "Clean");
+        it.print(64, 80, id(font_row), GREY, TextAlign::CENTER, "${shaver_a}");
+        return;
+      }
+
+      struct Row { bool show; const char *name; int kind; int secs; text_sensor::TextSensor *act; sensor::Sensor *bat; };
+      Row rows[] = {
+        {busy(id(act_a)), "${shaver_a}", 0, run_secs(id(run_start_a), id(dur_a)), id(act_a), id(bat_a)},
+        {busy(id(act_b)), "${shaver_b}", 1, run_secs(id(run_start_b), nullptr), id(act_b), id(bat_b)},
+      };
+      int shown = 0; Row *one = nullptr;
+      for (auto &r : rows) if (r.show) { shown++; one = &r; }
+
+      // Only one device busy: full screen
+      if (shown == 1) {
+        Row &r = *one;
+        if (r.kind == 0 && r.act->state == "cleaning" && known(id(clean_a))) {
+          int c = std::max(0, std::min(100, (int) id(clean_a)->state));
+          ring(c / 100.0f, CYAN);
+          it.print(64, 34, id(font_head), GREY, TextAlign::CENTER, "Cleaning");
+          it.printf(64, 60, id(font_huge), Color::WHITE, TextAlign::CENTER, "%d %%", c);
+          it.print(64, 86, id(font_row), GREY, TextAlign::CENTER, r.name);
+          return;
+        }
+        if (r.secs >= 0) {
+          Verdict v;
+          if (r.kind == 0) {
+            v = pressure();
+            static const float b[] = {500.0f / 6000, 1500.0f / 6000, 4000.0f / 6000, 1.0f};
+            static const Color c[] = {Color(90, 90, 90), BLUE, GREEN, AMBER};
+            gauge(known(id(press_val_a)) ? id(press_val_a)->state / 6000.0f : 0, b, c, 4);
+          } else {
+            v = speed();
+            static const float b[] = {0.5f, 1.0f};
+            static const Color c[] = {GREEN, AMBER};
+            gauge(known(id(speed_b)) ? id(speed_b)->state / 300.0f : 0, b, c, 2);
+          }
+          clock(64, 66, r.secs);
+          it.print(64, 96, id(font_row), v.c, TextAlign::CENTER, v.text);
+          it.print(64, 116, id(font_head), GREY, TextAlign::CENTER, r.name);
+          return;
+        }
+      }
+
+      // List: one line per busy device
+      it.print(64, 4, id(font_head), GREY, TextAlign::TOP_CENTER, "Shaver");
+      int y = 30;
+      for (auto &r : rows) {
+        if (!r.show) continue;
+        Color dot = GREEN;
+        if (r.secs >= 0) dot = r.kind == 0 ? pressure().c : speed().c;
+        it.filled_circle(10, y + 9, 5, dot);
+        it.print(20, y, id(font_row), Color::WHITE, r.name);
+        if (r.secs >= 0) {
+          it.printf(124, y, id(font_row), Color::WHITE, TextAlign::TOP_RIGHT, "%d:%02d", r.secs / 60, r.secs % 60);
+          y += 24;
+        } else if (r.act->state == "charging" && known(r.bat)) {
+          // Charging: the battery as a bar
+          int v = std::max(0, std::min(100, (int) r.bat->state));
+          it.printf(124, y, id(font_row), Color::WHITE, TextAlign::TOP_RIGHT, "%d %%", v);
+          it.rectangle(20, y + 19, 104, 6, GREY);
+          it.filled_rectangle(20, y + 19, v * 104 / 100, 6, GREEN);
+          y += 30;
+        } else if (r.act->state == "cleaning") {
+          it.print(124, y, id(font_row), GREY, TextAlign::TOP_RIGHT, "Cleaning");
+          y += 24;
+        } else {
+          y += 24;
+        }
+      }
+      if (shown == 0) {
+        // Shown briefly before the backlight goes off
+        it.print(64, 44, id(font_row), GREY, TextAlign::TOP_CENTER, "Nothing on");
+        it.print(64, 70, id(font_row), id(api_ok).state ? GREEN : RED,
+                 TextAlign::TOP_CENTER, id(api_ok).state ? "HA online" : "HA offline");
+      }
+
+button:
+  - platform: restart
+    name: "Restart"

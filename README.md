@@ -101,6 +101,12 @@ The card automatically switches between standby, shaving, charging, and cleaning
 
 [Philips Rasierer in Home Assistant integrieren und per Philips Shaver Karte ins Dashboard](https://www.youtube.com/shorts/ILX4mZ7Vg58) — YouTube Short by [@smartmatic](https://github.com/smartmatic) showing the setup and the card (German)
 
+### Display on the ESP bridge
+
+<img src="images/atoms3r_display.jpg" alt="AtomS3R status screen while shaving" width="200">
+
+The ESP32 bridge can drive a small screen in the bathroom: [`atom-s3r-display.yaml`](esphome/atom-s3r-display.yaml) shows a pressure gauge while shaving, the cleaning progress and the battery on an M5Stack AtomS3R. [`atom-s3r-display-combo.yaml`](esphome/atom-s3r-display-combo.yaml) adds two Philips Sonicare toothbrushes on the same device. All screens are in the [ESPHome README](esphome/README.md#atoms3r-display).
+
 ### Maintenance reminders
 
 [Maintenance Supporter](https://github.com/iluebbe/maintenance_supporter) by [@iluebbe](https://github.com/iluebbe) and [Home Keeper](https://github.com/prestomation/ha-home-keeper) by [@prestomation](https://github.com/prestomation) detect this integration and offer tasks to replace the shaver head and the cleaning cartridge, based on the **Shaver Head Remaining** and **Cleaning Cartridge Remaining** sensors.

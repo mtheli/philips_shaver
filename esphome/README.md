@@ -59,9 +59,24 @@ setups, troubleshooting) see [`SETUP.md`](SETUP.md).
 |------|-------------|
 | [`components/philips_shaver/`](components/philips_shaver/) | The C++ ESPHome external component. This is the actual bridge implementation — BLE client, GATT read/write/subscribe, pairing, and the HA event/service interface. |
 | [`atom-lite.yaml`](atom-lite.yaml) | Ready-to-flash config for the M5Stack Atom Lite, configured for **two** devices via one bridge (e.g. shaver + OneBlade). Raises `BTA_GATTC_NOTIF_REG_MAX` and `BTA_GATTC_MAX_CACHE_CHAR` accordingly. Also runs `bluetooth_proxy` for other BLE devices in parallel. |
+| [`atom-s3r-display.yaml`](atom-s3r-display.yaml) | M5Stack AtomS3R (ESP32-S3, 0.85" display) for a shaver and a OneBlade, with a status screen: a pressure gauge like the card's while shaving (speed for the OneBlade), a ring while the shaver cleans, the battery while charging. Reads the values back from Home Assistant ([screen](#atoms3r-display)). |
+| [`atom-s3r-display-combo.yaml`](atom-s3r-display-combo.yaml) | The same screen for **two shavers and two Philips Sonicare** on one AtomS3R, with the [philips_sonicare_ble](https://github.com/mtheli/philips_sonicare_ble) bridge component alongside ([screen](#atoms3r-display)). |
 | [`esp32-generic.yaml`](esp32-generic.yaml) | Generic ESP32 dev-board config (`esp32dev`), single device. Use as a starting point for other boards. |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version history for the external component. |
 | [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) | Known problems with ESPHome, ESP-IDF and particular chips, with workarounds. |
+
+<a id="atoms3r-display"></a>
+## Status screen on the AtomS3R
+
+| On the device | Shaving | Too hard | Too light | OneBlade |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="../images/atoms3r_display.jpg" alt="atom-s3r-display.yaml on an AtomS3R while shaving" width="150"> | <img src="../images/atoms3r_display_optimal.png" alt="Pressure gauge, optimal" width="128"> | <img src="../images/atoms3r_display_too_hard.png" alt="Pressure gauge, too hard" width="128"> | <img src="../images/atoms3r_display_press_more.png" alt="Pressure gauge, too light" width="128"> | <img src="../images/atoms3r_display_oneblade.png" alt="Speed gauge of the OneBlade, too fast" width="128"> |
+| **Cleaning** | **Clean** | **Two busy** | **Press: online** | **Press again: battery** |
+| <img src="../images/atoms3r_display_cleaning.png" alt="Ring with the cleaning progress" width="128"> | <img src="../images/atoms3r_display_clean.png" alt="Cleaning finished" width="128"> | <img src="../images/atoms3r_display_two.png" alt="Shaver shaving, OneBlade charging" width="128"> | <img src="../images/atoms3r_display_online.png" alt="Which devices are online" width="128"> | <img src="../images/atoms3r_display_battery.png" alt="Battery of both devices" width="128"> |
+
+*[`atom-s3r-display.yaml`](atom-s3r-display.yaml) on an AtomS3R. The photo is from a real device; cameras tend to show the screen bluer than it is. The others are the screen rendered pixel for pixel. A third press shows what is left of the shaver heads.*
+
+Shavers and Philips Sonicare toothbrushes can share one AtomS3R: [`atom-s3r-display-combo.yaml`](atom-s3r-display-combo.yaml) runs two shavers and two Sonicare and puts all of them on the one screen. The toothbrush screens are shown in [the Sonicare ESPHome README](https://github.com/mtheli/philips_sonicare_ble/blob/master/esphome/README.md#atoms3r-display).
 
 ## Requirements
 
