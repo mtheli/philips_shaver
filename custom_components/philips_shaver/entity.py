@@ -45,20 +45,27 @@ class PhilipsShaverEntity(CoordinatorEntity[PhilipsShaverCoordinator]):
             device_name = f"Philips Shaver ({bridge_id})" if bridge_id else "Philips Shaver"
         self._device_name = device_name
 
-        # Set initial device info
-        device_info = dr.DeviceInfo(
-            identifiers={(DOMAIN, self._device_id)},
-            manufacturer="Philips",
-            name=self._device_name,
-        )
+        # Set initial device info. The connection is worked out first and
+        # passed in, because setting DeviceInfo fields by key is deprecated
+        # since HA 2026.12.
         if not self._is_esp_bridge:
-            device_info["connections"] = {(dr.CONNECTION_BLUETOOTH, self._device_id)}
+            ble_mac: str | None = self._device_id
         else:
             # Add BLE connection if shaver MAC is known (auto-detected or migrated)
-            shaver_mac = entry.data.get(CONF_ADDRESS)
-            if shaver_mac:
-                device_info["connections"] = {(dr.CONNECTION_BLUETOOTH, shaver_mac)}
-        self._attr_device_info = device_info
+            ble_mac = entry.data.get(CONF_ADDRESS)
+        if ble_mac:
+            self._attr_device_info = dr.DeviceInfo(
+                identifiers={(DOMAIN, self._device_id)},
+                connections={(dr.CONNECTION_BLUETOOTH, ble_mac)},
+                manufacturer="Philips",
+                name=self._device_name,
+            )
+        else:
+            self._attr_device_info = dr.DeviceInfo(
+                identifiers={(DOMAIN, self._device_id)},
+                manufacturer="Philips",
+                name=self._device_name,
+            )
 
     @callback
     def _handle_coordinator_update(self) -> None:
