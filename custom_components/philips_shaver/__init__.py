@@ -30,7 +30,6 @@ from .const import (
     CONF_PIPELINED_READS,
     CONF_BLUETOOTH_ADAPTER,
     DEFAULT_PIPELINED_READS,
-    CHAR_SYSTEM_NOTIFICATIONS,
 )
 from .coordinator import PhilipsShaverCoordinator, async_remove_stored_data
 from .utils import async_get_own_device, device_id_for_entry
@@ -566,39 +565,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 _LOGGER.error("Unknown notification key: %s", notification)
                 return
 
-            if not coord.transport.is_connected:
-                _LOGGER.warning("Shaver not connected – cannot acknowledge notification")
-                return
-
-            try:
-                raw = await coord.transport.read_char(CHAR_SYSTEM_NOTIFICATIONS)
-                if raw is None:
-                    _LOGGER.warning("Could not read system notifications")
-                    return
-                current = int.from_bytes(raw, "little")
-                updated = current & ~bit_mask
-                await coord.transport.write_char(
-                    CHAR_SYSTEM_NOTIFICATIONS, updated.to_bytes(4, "little")
-                )
-                _LOGGER.info(
-                    "Notification %s cleared (0x%08X → 0x%08X)",
-                    notification, current, updated,
-                )
-            except Exception as e:
-                _LOGGER.error("Failed to acknowledge notification %s: %s", notification, e)
-                return
-
-            # Re-read to confirm and update state
-            try:
-                raw = await coord.transport.read_char(CHAR_SYSTEM_NOTIFICATIONS)
-                if raw is not None:
-                    updated = int.from_bytes(raw, "little")
-            except Exception:
-                pass
-
-            new_data = coord.data.copy()
-            new_data["system_notifications"] = updated
-            coord.async_set_updated_data(new_data)
+            await coord.async_clear_notification_bits(bit_mask)
 
         hass.services.async_register(
             DOMAIN, SERVICE_ACKNOWLEDGE_NOTIFICATION, handle_acknowledge_notification,

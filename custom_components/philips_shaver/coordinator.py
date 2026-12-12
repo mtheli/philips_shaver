@@ -91,6 +91,7 @@ from .const import (
     CHAR_SPEED,
     CHAR_SPEED_ZONE_THRESHOLD,
     CHAR_SYSTEM_NOTIFICATIONS,
+    NOTIFICATION_CLEAN_REMINDER,
     CONF_ADDRESS,
     CHAR_CAPABILITIES,
     CONF_CAPABILITIES,
@@ -284,6 +285,10 @@ class PhilipsShaverCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._unsub_advertisement = None
         # Last value per cleaning-progress source (0x011A, 0x0318).
         self._cleaning_sources: dict[str, int] = {}
+        # Set when the cleaning counter rose while the clean reminder was on;
+        # stays set until the reminder bit has actually been taken off.
+        self._clean_reminder_clear_pending = False
+        self._clean_reminder_task: asyncio.Task | None = None
 
         _LOGGER.debug(
             "Initializing coordinator for %s (transport: %s)",
@@ -389,8 +394,119 @@ class PhilipsShaverCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     @callback
     def async_set_updated_data(self, data: dict[str, Any]) -> None:
         """Publish new data and schedule a debounced save to disk."""
+        old_cycles = (self.data or {}).get("cleaning_cycles")
         super().async_set_updated_data(data)
         self._store.async_delay_save(self._data_to_save, STORAGE_SAVE_DELAY)
+        self._note_cleaning_done(old_cycles, data)
+
+    # ------------------------------------------------------------------
+    # System notifications (0x0110)
+    # ------------------------------------------------------------------
+
+    @callback
+    def _note_cleaning_done(
+        self, old_cycles: int | None, data: dict[str, Any]
+    ) -> None:
+        """Take the clean reminder off once a cleaning has been counted.
+
+        The shaver sets the clean reminder bit but never clears it itself,
+        not even after a full run in the cleaning station; the vendor app
+        used to write the notification back to 0. A rise of the cleaning
+        counter means the cleaning really happened, so the reminder has
+        done its job. The cleaning counter is persisted, so a cleaning that
+        happened while Home Assistant was not connected is caught on the
+        next read too.
+        """
+        new_cycles = data.get("cleaning_cycles")
+        if (
+            old_cycles is not None
+            and new_cycles is not None
+            and new_cycles > old_cycles
+        ):
+            self._clean_reminder_clear_pending = bool(
+                data.get("system_notifications", 0) & NOTIFICATION_CLEAN_REMINDER
+            )
+            _LOGGER.debug(
+                "%s: cleaning counted (%s → %s), clean reminder %s",
+                self.address, old_cycles, new_cycles,
+                "on" if self._clean_reminder_clear_pending else "off",
+            )
+        self._maybe_clear_clean_reminder()
+
+    @callback
+    def _maybe_clear_clean_reminder(self) -> None:
+        """Start the clear when one is due and the shaver is connected."""
+        if not self._clean_reminder_clear_pending:
+            return
+        # Not while the connection is still being set up: the initial read
+        # runs before the subscriptions, and GATT writes must not overlap
+        # them. The live setup calls this again once it is done.
+        if not self.transport.is_connected or not self._live_setup_done:
+            _LOGGER.debug(
+                "%s: clean reminder clear deferred until connected", self.address
+            )
+            return
+        if self._clean_reminder_task and not self._clean_reminder_task.done():
+            return
+        self._clean_reminder_task = self.entry.async_create_background_task(
+            self.hass,
+            self._async_clear_clean_reminder(),
+            f"{DOMAIN}_{self.address}_clear_clean_reminder",
+        )
+
+    async def _async_clear_clean_reminder(self) -> None:
+        _LOGGER.debug("%s: clearing the clean reminder", self.address)
+        if await self.async_clear_notification_bits(NOTIFICATION_CLEAN_REMINDER):
+            self._clean_reminder_clear_pending = False
+            _LOGGER.info(
+                "%s: clean reminder cleared after a counted cleaning",
+                self.address,
+            )
+
+    async def async_clear_notification_bits(self, mask: int) -> bool:
+        """Clear the given bits of 0x0110 by read-modify-write.
+
+        Returns True when the bits are off afterwards. Updates
+        ``system_notifications`` with the value read back from the shaver.
+        """
+        if not self.transport.is_connected:
+            _LOGGER.warning(
+                "%s: shaver not connected – cannot clear notifications",
+                self.address,
+            )
+            return False
+        try:
+            raw = await self.transport.read_char(CHAR_SYSTEM_NOTIFICATIONS)
+            if raw is None:
+                _LOGGER.warning("%s: could not read system notifications", self.address)
+                return False
+            current = int.from_bytes(raw, "little")
+            updated = current & ~mask
+            if updated != current:
+                await self.transport.write_char(
+                    CHAR_SYSTEM_NOTIFICATIONS, updated.to_bytes(4, "little")
+                )
+                _LOGGER.info(
+                    "%s: system notifications 0x%08X → 0x%08X",
+                    self.address, current, updated,
+                )
+        except Exception as err:  # noqa: BLE001 — transport errors vary
+            _LOGGER.error("%s: failed to clear notifications: %s", self.address, err)
+            return False
+
+        # Read back: the shaver is the source of truth.
+        try:
+            raw = await self.transport.read_char(CHAR_SYSTEM_NOTIFICATIONS)
+            if raw is not None:
+                updated = int.from_bytes(raw, "little")
+        except Exception as err:  # noqa: BLE001
+            _LOGGER.debug("%s: re-read of notifications failed: %s", self.address, err)
+
+        if self.data is not None and self.data.get("system_notifications") != updated:
+            new_data = dict(self.data)
+            new_data["system_notifications"] = updated
+            self.async_set_updated_data(new_data)
+        return not updated & mask
 
     @callback
     def _data_to_save(self) -> dict[str, Any]:
@@ -1050,6 +1166,7 @@ class PhilipsShaverCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     self._live_setup_done = True
                     if self.data:
                         self.data.pop("_connecting", None)
+                    self._maybe_clear_clean_reminder()
                     _LOGGER.info("%s: live monitoring active (%d subscriptions)", self.address, sub_count)
 
                     if self._is_esp_bridge:

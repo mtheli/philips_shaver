@@ -180,7 +180,7 @@ This integration creates a new device for your shaver and provides the following
 | **Head Remaining** | Sensor | The remaining life of the shaver head (`%`). |
 | **Blade Replacement** | Button | Confirm a blade replacement — resets the head remaining counter to 100%. |
 | **Cleaning Progress** | Sensor | Progress of the cleaning cycle in `%` (if applicable). |
-| **Cleaning Cycles** | Sensor | Total number of cleaning cycles. |
+| **Cleaning Cycles** | Sensor | Total number of cleaning cycles. A counted cleaning also clears the shaver's clean reminder, which the shaver does not clear itself. |
 | **Cleaning Cartridge Remaining** | Sensor | Estimated remaining cleaning cartridge uses (accounts for fluid evaporation). |
 | **Reset Cleaning Cartridge** | Button | Reset the cleaning cartridge counter after inserting a new cartridge. |
 

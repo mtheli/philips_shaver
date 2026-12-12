@@ -11,7 +11,12 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DOMAIN, CHAR_BLADE_REPLACEMENT, CHAR_SYSTEM_NOTIFICATIONS
+from .const import (
+    DOMAIN,
+    CHAR_BLADE_REPLACEMENT,
+    CHAR_SYSTEM_NOTIFICATIONS,
+    NOTIFICATION_CLEAN_REMINDER,
+)
 from .entity import PhilipsShaverEntity
 
 _LOGGER = logging.getLogger(__name__)
@@ -106,37 +111,10 @@ class PhilipsResetCleanReminderButton(PhilipsShaverEntity, ButtonEntity):
         self._attr_unique_id = f"{self._device_id}_reset_clean_reminder"
 
     async def async_press(self) -> None:
-        """Clear bit 1 (clean reminder) in system notifications via read-modify-write."""
-        if not self.coordinator.transport.is_connected:
-            _LOGGER.warning("Shaver not connected – cannot reset clean reminder")
-            return
-
-        try:
-            raw = await self.coordinator.transport.read_char(CHAR_SYSTEM_NOTIFICATIONS)
-            if raw is None:
-                _LOGGER.warning("Could not read system notifications")
-                return
-            current = int.from_bytes(raw, "little")
-            updated = current & ~0x02  # clear bit 1
-            await self.coordinator.transport.write_char(
-                CHAR_SYSTEM_NOTIFICATIONS, updated.to_bytes(4, "little")
-            )
-            _LOGGER.info("Clean reminder cleared (0x%08X → 0x%08X)", current, updated)
-        except Exception as e:
-            _LOGGER.error("Failed to reset clean reminder: %s", e)
-            return
-
-        # Re-read to confirm
-        try:
-            raw = await self.coordinator.transport.read_char(CHAR_SYSTEM_NOTIFICATIONS)
-            if raw is not None:
-                updated = int.from_bytes(raw, "little")
-        except Exception:
-            pass
-
-        new_data = self.coordinator.data.copy()
-        new_data["system_notifications"] = updated
-        self.coordinator.async_set_updated_data(new_data)
+        """Clear bit 1 (clean reminder) in system notifications."""
+        await self.coordinator.async_clear_notification_bits(
+            NOTIFICATION_CLEAN_REMINDER
+        )
 
 
 class PhilipsResetAllNotificationsButton(PhilipsShaverEntity, ButtonEntity):

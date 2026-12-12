@@ -121,6 +121,8 @@ data:
 | `notification_battery_overheated` | Battery overheated |
 | `notification_unplug_required` | Unplug before use |
 
+The shaver never clears the clean reminder itself, not even after a full run in the cleaning station. The integration clears it automatically as soon as the cleaning counter rises; all other notifications stay until you acknowledge them.
+
 ---
 
 ### Write Characteristic
