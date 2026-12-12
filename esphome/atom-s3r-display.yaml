@@ -64,6 +64,15 @@ esp32:
       CONFIG_BT_GATTC_MAX_CACHE_CHAR: "160"
       CONFIG_BT_GATTC_NOTIF_REG_MAX: "50"
 
+
+# The ESP32-S3-PICO-1 in the AtomS3R has 8 MB octal PSRAM. Without it the
+# display buffer (32 KB in one piece) comes from the internal heap, which the
+# Bluetooth connections leave fragmented: the display can then fail with
+# "Could not allocate buffer for display!" and show random pixels.
+psram:
+  mode: octal
+  speed: 80MHz
+
 logger:
   level: INFO
 
@@ -377,6 +386,31 @@ display:
           }
         }
       };
+      // Charging in the list: a bolt and the battery filled to its level, in
+      // the battery colour, right-aligned. No number (no room next to the
+      // name; the battery page has it) and no bar: the bar means progress.
+      auto charging_glyph = [&](int right, int y, int v) {
+        v = std::max(0, std::min(100, v));
+        Color c = level_color(v);
+        int gx = right - 18, gy = y + 4;
+        it.rectangle(gx, gy, 16, 10, c);
+        it.filled_rectangle(gx + 16, gy + 3, 2, 4, c);
+        it.filled_rectangle(gx + 2, gy + 2, std::max(1, 12 * v / 100), 6, c);
+        int bx = gx - 10, by = gy - 2;
+        it.filled_triangle(bx + 6, by, bx, by + 8, bx + 4, by + 8, c);
+        it.filled_triangle(bx + 3, by + 6, bx + 7, by + 6, bx + 1, by + 14, c);
+      };
+      // Cleaning in the list: a drop and a small progress bar in cyan, same
+      // size as the battery glyph. v < 0: progress unknown.
+      auto cleaning_glyph = [&](int right, int y, int v) {
+        int gx = right - 18, gy = y + 4;
+        it.rectangle(gx, gy, 18, 10, CYAN);
+        if (v >= 0)
+          it.filled_rectangle(gx + 2, gy + 2, std::max(1, 14 * std::min(100, v) / 100), 6, CYAN);
+        int dx = gx - 7, dy = gy + 5;
+        it.filled_circle(dx, dy + 2, 4, CYAN);
+        it.filled_triangle(dx - 4, dy + 1, dx + 4, dy + 1, dx, dy - 6, CYAN);
+      };
       // Gauge like the Philips Shaver card: a half circle with zones, the zone
       // holding the reading lit, the others dimmed, and a dot at the reading.
       auto gauge = [&](float frac, const float *bounds, const Color *colors, int nz) {
@@ -497,14 +531,10 @@ display:
           it.printf(124, y, id(font_row), Color::WHITE, TextAlign::TOP_RIGHT, "%d:%02d", r.secs / 60, r.secs % 60);
           y += 24;
         } else if (r.act->state == "charging" && known(r.bat)) {
-          // Charging: the battery as a bar
-          int v = std::max(0, std::min(100, (int) r.bat->state));
-          it.printf(124, y, id(font_row), Color::WHITE, TextAlign::TOP_RIGHT, "%d %%", v);
-          it.rectangle(20, y + 19, 104, 6, GREY);
-          it.filled_rectangle(20, y + 19, v * 104 / 100, 6, GREEN);
-          y += 30;
+          charging_glyph(124, y + 1, (int) r.bat->state);
+          y += 24;
         } else if (r.act->state == "cleaning") {
-          it.print(124, y, id(font_row), GREY, TextAlign::TOP_RIGHT, "Cleaning");
+          cleaning_glyph(124, y + 1, r.kind == 0 && known(id(clean_a)) ? (int) id(clean_a)->state : -1);
           y += 24;
         } else {
           y += 24;
