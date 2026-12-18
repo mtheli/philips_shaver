@@ -13,6 +13,10 @@ esp32:
   board: m5stack-atom
   framework:
     type: esp-idf
+    # ESP-IDF 5.5.6 (ESPHome 2026.10/2026.11) and 6.1.1 (ESPHome 2026.12) drop
+    # pairings after the first disconnect unless ESPHome's workaround applies
+    # (see KNOWN_ISSUES.md). Keep this until a fixed version is the default.
+    version: 5.5.5
     sdkconfig_options:
       CONFIG_BT_GATTC_MAX_CACHE_CHAR: "160"   # single device: "100"; ~66 attrs per device
       CONFIG_BT_GATTC_NOTIF_REG_MAX: "50"     # single device: "30"; ~17 subs per device
