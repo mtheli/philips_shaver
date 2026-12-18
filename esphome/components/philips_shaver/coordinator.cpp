@@ -384,6 +384,12 @@ std::map<std::string, std::string> ShaverCoordinator::collect_info_data() {
   data["idf_version"] = esp_get_idf_version();
   data["chip"] = CONFIG_IDF_TARGET;
   data["addr_res"] = address_resolution_mode();
+#ifdef USE_ESP32_BLE_BLUEDROID_BOND_KEYS
+  // ESPHome 2026.11+ links a workaround for the ESP-IDF bond loss
+  // (esp-idf#19286, esphome#22559), but only with the native ESP-IDF
+  // toolchain and not on Windows. The IDF version alone cannot tell.
+  data["bond_keys_fix"] = "true";
+#endif
 
   return data;
 }

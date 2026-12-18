@@ -8,6 +8,10 @@
      an Unreleased block placed between two releases would be served as part of
      the release above it. -->
 
+## v1.15.1 — 2026-12-18
+
+- **The bridge reports ESPHome's workaround for the ESP-IDF bond loss.** ESPHome 2026.11 and newer link a workaround for the bond loss in ESP-IDF 5.5.6 and 6.1.1 ([espressif/esp-idf#19286](https://github.com/espressif/esp-idf/issues/19286)) when they build with the native ESP-IDF toolchain on Linux or macOS. `ble_get_info` now carries `bond_keys_fix` for such builds, and the integration then skips the repair issue. The build warning now also covers ESP-IDF 6.1.1, the default of ESPHome 2026.12, and stays quiet when the workaround is linked.
+
 ## v1.15.0 — 2026-11-23
 
 - **New service `ble_list_services`.** Lists the connected shaver's services and characteristics with their properties and handles, one `esphome.philips_shaver_ble_services` event per service. The integration uses it for the new `philips_shaver.capture_gatt` action, which saves an anonymized GATT capture for bug reports without needing a PC. Older integrations ignore the service.
