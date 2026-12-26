@@ -80,11 +80,14 @@ type: custom:philips-shaver-card
 device_id: <your-device-id>
 title: My Shaver   # optional, defaults to the device's name
 show_model: true   # optional, show model number as subtitle (default: true)
+compact: false     # optional, hide the drawing of the device (default: false)
 ```
 
-<a href="./images/card_shaving.png"><img src="./images/card_shaving.png" alt="Philips Shaver Card" width="500"></a>
+| Ready | Shaving | OneBlade |
+| :---: | :---: | :---: |
+| <a href="./images/card_standby.png"><img src="./images/card_standby.png" alt="Card while the shaver is not in use" width="270"></a> | <a href="./images/card_shaving.png"><img src="./images/card_shaving.png" alt="Card while shaving" width="270"></a> | <a href="./images/card_oneblade.png"><img src="./images/card_oneblade.png" alt="Card of a OneBlade" width="270"></a> |
 
-The card automatically switches between standby, shaving, charging, and cleaning modes with live pressure gauge, battery status, and session stats.
+The card switches between standby, shaving, charging, and cleaning. While shaving it shows a live pressure gauge (OneBlade: speed). Otherwise it shows the battery level, the number of shaves the battery is still good for, and how the last shave went. `compact: true` leaves out the drawing.
 
 > [!NOTE]
 > **Upgrading from the standalone card?** The card was previously distributed separately as [philips_shaver_card](https://github.com/mtheli/philips_shaver_card). If that copy is still installed, remove it — uninstall *Philips Shaver Card* in the Marketplace (in HACS before Home Assistant 2026.11; this also removes the dashboard resource), or delete the manually added resource under *Settings → Dashboards → Resources*. A leftover standalone copy can shadow the bundled, up-to-date card; the integration raises a repair issue if it detects one. Your dashboards keep working unchanged — the card type stays `custom:philips-shaver-card`. Card development continues in that repository; releases ship here.
@@ -171,11 +174,12 @@ This integration creates a new device for your shaver and provides the following
 | Entity | Type | Description |
 | :--- | :--- | :--- |
 | **Shave Duration** | Sensor | Run time of the current shave in seconds, held as the result of the last one once the device closes the session (30 minutes after the final run). |
+| **Last Shave** | Sensor | When the last shave ended. Attributes: `duration` in seconds and `segments`, the rated pressure (OneBlade: speed) over the shave as `[state, seconds]`. Runs with pauses of less than 30 minutes count as one shave, runs in the cleaning station are left out. Filled from the first shave after installing this version. |
 | **Total Motor Runtime** | Sensor | Cumulative motor runtime in minutes. |
 | **Device Age** | Sensor | Firmware-reported device age in seconds. Static on most models (disabled by default). |
 | **Days Since Last Used** | Sensor | Days elapsed since the last use. |
 | **Charge Cycles** | Sensor | Total number of charge cycles. |
-| **Remaining Shaves** | Sensor | Estimated number of shaves remaining based on battery level and usage history. |
+| **Remaining Shaves** | Sensor | Estimated number of shaves remaining, based on the battery level and your average motor runtime per use (runs in the cleaning station included). Uses default durations until the shaver has been used 5 times. |
 | **Number of Uses** | Sensor | Total number of operational uses. |
 | **Head Remaining** | Sensor | The remaining life of the shaver head (`%`). |
 | **Blade Replacement** | Button | Confirm a blade replacement — resets the head remaining counter to 100%. |
