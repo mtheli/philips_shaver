@@ -115,6 +115,7 @@ from .utils import (
     parse_shaving_settings_to_dict,
     parse_capabilities,
 )
+from .last_shave import ShaveRecorder
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -283,6 +284,7 @@ class PhilipsShaverCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         # set event as "device is awake".
         self._adv_wake = False
         self._unsub_advertisement = None
+        self._shave_recorder = ShaveRecorder()
         # Last value per cleaning-progress source (0x011A, 0x0318).
         self._cleaning_sources: dict[str, int] = {}
         # Set when the cleaning counter rose while the clean reminder was on;
@@ -347,6 +349,7 @@ class PhilipsShaverCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             "speed_verdict": None,
             "system_notifications": 0,
             "last_seen": None,
+            "last_shave": None,
         }
 
         # Persists the last known device data across HA restarts — the shaver
@@ -395,6 +398,10 @@ class PhilipsShaverCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def async_set_updated_data(self, data: dict[str, Any]) -> None:
         """Publish new data and schedule a debounced save to disk."""
         old_cycles = (self.data or {}).get("cleaning_cycles")
+        if data and (
+            record := self._shave_recorder.update(data, datetime.now(timezone.utc))
+        ):
+            data["last_shave"] = record
         super().async_set_updated_data(data)
         self._store.async_delay_save(self._data_to_save, STORAGE_SAVE_DELAY)
         self._note_cleaning_done(old_cycles, data)

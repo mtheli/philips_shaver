@@ -317,6 +317,9 @@
       "days_last_used": {
         "name": "Days Since Last Use"
       },
+      "last_shave": {
+        "name": "Last Shave"
+      },
       "shaving_time": {
         "name": "Shave Duration"
       },

@@ -18,6 +18,7 @@ from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.const import UnitOfTime, PERCENTAGE
 from homeassistant.components.bluetooth import async_last_service_info
 from .coordinator import PhilipsShaverCoordinator
+from .last_shave import current_record, pressure_state
 from .transport import _scanner_name_by_source
 
 from .const import (
@@ -47,6 +48,7 @@ async def async_setup_entry(
         PhilipsHeadRemainingSensor(coordinator, entry),
         PhilipsDaysSinceLastUsedSensor(coordinator, entry),
         PhilipsShavingTimeSensor(coordinator, entry),
+        PhilipsLastShaveSensor(coordinator, entry),
         PhilipsDeviceStateSensor(coordinator, entry),
         PhilipsDeviceActivitySensor(coordinator, entry),
         PhilipsLastSeenSensor(coordinator, entry),
@@ -215,6 +217,30 @@ ONEBLADE_DEFAULT_AVG_CURRENT = 200.0  # mA
 ONEBLADE_DEFAULT_AVG_DURATION = 180.0  # seconds (3 minutes)
 
 
+# Motor minutes per use are only trusted after a few uses and within a
+# plausible range; the counters start at 0 on a new or reset device.
+MIN_USES_FOR_AVERAGE = 5
+MIN_MINUTES_PER_USE = 0.5
+MAX_MINUTES_PER_USE = 15.0
+
+
+def motor_minutes_per_use(data: dict[str, Any]) -> float | None:
+    """Return the average motor runtime per use, or None if unknown.
+
+    The total runtime also counts the runs in the cleaning station, the
+    number of uses does not. That fits a battery estimate, since those runs
+    drain the battery as well.
+    """
+    minutes = data.get("total_running_motor")
+    uses = data.get("amount_of_operational_turns")
+    if not minutes or not uses or uses < MIN_USES_FOR_AVERAGE:
+        return None
+    average = minutes / uses
+    if not MIN_MINUTES_PER_USE <= average <= MAX_MINUTES_PER_USE:
+        return None
+    return average
+
+
 class PhilipsRemainingShavesSensor(PhilipsShaverEntity, SensorEntity):
     """Estimated remaining shaves based on battery level."""
 
@@ -241,16 +267,20 @@ class PhilipsRemainingShavesSensor(PhilipsShaverEntity, SensorEntity):
             return self._calc_oneblade(battery)
         return self._calc_shaver(battery)
 
-    @staticmethod
-    def _calc_shaver(battery: int) -> int:
-        """Standard shaver: linear estimate from battery percentage."""
+    def _calc_shaver(self, battery: int) -> int:
+        """Standard shaver: battery runtime over the user's own average use."""
         minutes = (battery / 100.0) * BATTERY_MAX_SHAVING_MINUTES
-        return int(minutes / BATTERY_AVG_SHAVE_MINUTES)
+        per_use = (
+            motor_minutes_per_use(self.coordinator.data) or BATTERY_AVG_SHAVE_MINUTES
+        )
+        return int(minutes / per_use)
 
     def _calc_oneblade(self, battery: int) -> int:
         """OneBlade: motor-current-based estimate from manufacturer app."""
         avg_current = ONEBLADE_DEFAULT_AVG_CURRENT
         avg_duration = ONEBLADE_DEFAULT_AVG_DURATION
+        if per_use := motor_minutes_per_use(self.coordinator.data):
+            avg_duration = per_use * 60.0
 
         # Use history data if available
         sessions = self.coordinator.data.get("history_sessions")
@@ -471,6 +501,38 @@ class PhilipsShavingTimeSensor(PhilipsShaverEntity, RestoreEntity, SensorEntity)
             return duration
         return duration or self._last_duration
 
+
+
+class PhilipsLastShaveSensor(PhilipsShaverEntity, SensorEntity):
+    """When the last shave ended, with its duration and its course.
+
+    ``segments`` lists the rated pressure (OneBlade: speed) over the shave as
+    ``[state, seconds]``. It is empty when the shaver reported no contact at
+    all, as it does with some attachments.
+    """
+
+    _attr_translation_key = "last_shave"
+    _attr_device_class = SensorDeviceClass.TIMESTAMP
+    _attr_icon = "mdi:history"
+    _unrecorded_attributes = frozenset({"segments"})
+
+    def __init__(
+        self, coordinator: PhilipsShaverCoordinator, entry: ConfigEntry
+    ) -> None:
+        super().__init__(coordinator, entry)
+        self._attr_unique_id = f"{self._device_id}_last_shave"
+
+    @property
+    def native_value(self) -> datetime | None:
+        record = current_record(self.coordinator.data)
+        return datetime.fromisoformat(record["ended"]) if record else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        record = current_record(self.coordinator.data)
+        if not record:
+            return None
+        return {"duration": record["duration"], "segments": record["segments"]}
 
 
 # =============================================================================
@@ -1190,27 +1252,7 @@ class PhilipsShaverPressureStateSensor(PhilipsShaverEntity, SensorEntity):
 
     @property
     def native_value(self) -> str | None:
-        pressure = self.coordinator.data.get("pressure")
-        if pressure is None:
-            return None
-
-        # Thresholds of the active mode (0x0332, custom mode included)
-        settings = self.coordinator.data.get("shaving_settings")
-
-        if not settings:
-            return "no_contact"
-
-        low = settings.get("pressure_limit_low", 1500)
-        high = settings.get("pressure_limit_high", 4000)
-        base = settings.get("pressure_base_value", 500)
-
-        if pressure < base:
-            return "no_contact"
-        if pressure < low:
-            return "too_low"
-        if pressure <= high:
-            return "optimal"
-        return "too_high"
+        return pressure_state(self.coordinator.data)
 
     @property
     def icon(self) -> str:
@@ -1317,6 +1359,14 @@ class PhilipsSpeedSensor(PhilipsShaverEntity, SensorEntity):
     @property
     def native_value(self) -> int | None:
         return self.coordinator.data.get("speed")
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Expose the speed from which the device counts as moved too fast."""
+        threshold = self.coordinator.data.get("speed_threshold_high")
+        if threshold is None:
+            return None
+        return {"threshold_high": threshold}
 
 
 class PhilipsSpeedVerdictSensor(PhilipsShaverEntity, SensorEntity):
