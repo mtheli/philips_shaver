@@ -623,15 +623,15 @@ const $528e4332d1e3099e$export$f5c524615a7708d6 = {
 
 
 var $43a89528e95f706e$exports = {};
-$43a89528e95f706e$exports = "ha-card {\n  min-height: 500px;\n  font-family: var(--paper-font-body1_-_font-family, var(--ha-font-family-body, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif));\n  color: var(--primary-text-color, #fff);\n  overflow: hidden;\n  container-type: inline-size;\n}\n\n:host {\n  --ps-text-dim: var(--secondary-text-color, #ffffff80);\n  --ps-text-dimmer: var(--disabled-text-color, #ffffff59);\n  --ps-text-dimmest: var(--disabled-text-color, #ffffff40);\n  --ps-border: var(--divider-color, #ffffff0a);\n  --ps-track: var(--divider-color, #ffffff0f);\n  --ps-card-bg: var(--ha-card-background, var(--card-background-color, #1c1c1c));\n  --ps-elevated: color-mix(in srgb, var(--primary-text-color, #fff) 6%, var(--ps-card-bg));\n}\n\n.card-header {\n  border-bottom: 1px solid var(--divider-color, #e5e7eb);\n  justify-content: space-between;\n  align-items: center;\n  padding: 16px 18px 12px;\n  display: flex;\n}\n\n.header-title {\n  cursor: pointer;\n  align-items: baseline;\n  gap: 7px;\n  min-width: 0;\n  display: flex;\n  overflow: hidden;\n}\n\n.header-title h2 {\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  letter-spacing: -.01em;\n  margin: 0;\n  font-size: 15px;\n  font-weight: 700;\n  overflow: hidden;\n}\n\n.header-sub {\n  color: var(--secondary-text-color);\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  font-size: 12px;\n  font-weight: 400;\n  overflow: hidden;\n}\n\n.header-icons {\n  flex-shrink: 0;\n  align-items: center;\n  gap: 10px;\n  display: flex;\n}\n\n.conn-icon {\n  width: 18px;\n  height: 18px;\n  color: var(--primary-color, #3b82f6);\n  fill: currentColor;\n  cursor: pointer;\n  opacity: 1;\n  transition: color .4s, opacity .4s;\n}\n\n.conn-icon.disconnected {\n  color: var(--disabled-text-color, #9ca3af);\n  opacity: .3;\n}\n\n.more-info-btn {\n  cursor: pointer;\n  opacity: .5;\n  width: 18px;\n  height: 18px;\n  transition: opacity .2s;\n  color: var(--secondary-text-color) !important;\n}\n\n.more-info-btn:hover {\n  opacity: 1;\n}\n\n.notification-banner {\n  background: #ff98001f;\n  border: 1px solid #ff98004d;\n  border-radius: 8px;\n  flex-direction: column;\n  gap: 4px;\n  margin: 8px 14px 4px;\n  padding: 8px 12px;\n  display: flex;\n}\n\n.notification-item {\n  color: #ff9800;\n  align-items: center;\n  gap: 8px;\n  font-size: 13px;\n  display: flex;\n}\n\n.notification-item svg {\n  fill: #ff9800;\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n}\n\n.notification-text {\n  cursor: pointer;\n  flex: 1;\n}\n\n.notification-clear {\n  cursor: pointer;\n  opacity: .6;\n  align-items: center;\n  padding: 2px;\n  transition: opacity .2s;\n  display: flex;\n}\n\n.notification-clear:hover {\n  opacity: 1;\n}\n\n.notification-clear svg {\n  fill: #ff9800;\n  width: 14px;\n  height: 14px;\n}\n\n.chips-row {\n  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));\n  gap: 8px;\n  padding: 12px 14px;\n  display: grid;\n}\n\n.chip {\n  background: var(--card-background-color, #f9fafb);\n  border: 1px solid var(--divider-color, #e5e7eb);\n  cursor: pointer;\n  border-radius: 10px;\n  grid-template-rows: auto auto;\n  grid-template-columns: auto 1fr;\n  align-items: center;\n  column-gap: 8px;\n  min-width: 0;\n  padding: 8px 10px;\n  display: grid;\n}\n\n.chip-icon {\n  flex-shrink: 0;\n  grid-row: 1 / 3;\n  width: 36px;\n  height: 36px;\n  position: relative;\n}\n\n.chip-ring-svg {\n  width: 36px;\n  height: 36px;\n}\n\n.chip-ring-icon {\n  width: 14px;\n  height: 14px;\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n}\n\n.chip-label {\n  color: var(--secondary-text-color, #6b7280);\n  text-transform: uppercase;\n  letter-spacing: .06em;\n  font-size: 9px;\n  font-weight: 600;\n  line-height: 1;\n}\n\n.chip-value {\n  font-variant-numeric: tabular-nums;\n  font-size: 15px;\n  font-weight: 700;\n  line-height: 1;\n}\n\n.visual-area {\n  flex-direction: column;\n  align-items: center;\n  padding: 4px 14px 0;\n  display: flex;\n}\n\n.gauge-svg {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}\n\n.gauge-status {\n  color: var(--ps-text-dimmest);\n  text-align: center;\n  margin-top: -2px;\n  margin-bottom: 8px;\n  font-size: 13px;\n  transition: color .3s;\n}\n\n.pressure-label {\n  text-align: center;\n  margin-top: -6px;\n  margin-bottom: 2px;\n  font-size: 17px;\n  font-weight: 700;\n  transition: color .3s;\n}\n\n.pressure-value {\n  color: var(--ps-text-dimmest);\n  text-align: center;\n  font-variant-numeric: tabular-nums;\n  margin-bottom: 8px;\n  font-size: 11px;\n}\n\n.gauge-arc-fill {\n  transition: stroke-dashoffset .8s cubic-bezier(.4, 0, .2, 1), stroke .4s;\n}\n\n.zone-arc {\n  stroke-linecap: butt;\n}\n\n.zone-separator {\n  stroke: var(--ps-card-bg);\n  stroke-width: 3px;\n}\n\n.needle-line {\n  stroke-linecap: round;\n  transition: x2 .5s cubic-bezier(.4, 0, .2, 1), y2 .5s cubic-bezier(.4, 0, .2, 1), stroke .3s;\n}\n\n.needle-glow {\n  filter: blur(4px);\n  opacity: .5;\n  transition: x2 .5s cubic-bezier(.4, 0, .2, 1), y2 .5s cubic-bezier(.4, 0, .2, 1), stroke .3s;\n}\n\n.gauge-edge-label {\n  fill: var(--ps-text-dimmest);\n  font-size: 10px;\n}\n\n.shave-stats {\n  justify-content: center;\n  gap: 6px;\n  padding: 8px 14px;\n  display: flex;\n}\n\n.shave-stat-tile {\n  background: var(--ps-elevated);\n  border: 1px solid var(--divider-color, #ffffff0f);\n  text-align: center;\n  border-radius: 10px;\n  flex: 1;\n  min-width: 0;\n  padding: 10px 4px;\n}\n\n.shave-stat-val {\n  font-variant-numeric: tabular-nums;\n  font-size: 15px;\n  font-weight: 700;\n}\n\n.shave-stat-label {\n  color: var(--ps-text-dimmest);\n  margin-top: 6px;\n  font-size: 10px;\n}\n\n.divider {\n  background: var(--ps-border);\n  height: 1px;\n  margin: 0 14px;\n}\n\n.stats {\n  padding: 6px 14px 10px;\n}\n\n.stat-row {\n  border-bottom: 1px solid var(--ps-border);\n  justify-content: space-between;\n  align-items: center;\n  padding: 9px 0;\n  display: flex;\n}\n\n.stat-row:last-child {\n  border-bottom: none;\n}\n\n.stat-label {\n  color: var(--ps-text-dim);\n  align-items: center;\n  gap: 10px;\n  font-size: 13px;\n  display: flex;\n}\n\n.stat-icon {\n  opacity: .55;\n  width: 16px;\n  height: 16px;\n}\n\n.stat-value {\n  color: var(--primary-text-color);\n  font-variant-numeric: tabular-nums;\n  font-size: 13px;\n  font-weight: 600;\n}\n\n.stat-unit {\n  color: var(--ps-text-dimmer);\n  margin-left: 2px;\n  font-size: 11px;\n  font-weight: 400;\n}\n\n.unavailable {\n  text-align: center;\n  color: var(--ps-text-dim);\n  padding: 20px;\n  font-size: 14px;\n}\n\n@container (width <= 350px) {\n  .chip-label, .chip-value {\n    display: none;\n  }\n\n  .chip {\n    grid-template-columns: auto;\n    justify-items: center;\n    padding: 6px;\n  }\n\n  .chip-icon {\n    grid-row: 1;\n  }\n}\n\n.cleaning-wrap {\n  flex-direction: column;\n  align-items: center;\n  padding: 10px 0 4px;\n  display: flex;\n  position: relative;\n}\n\n.cleaning-gauge-ring {\n  width: 160px;\n  height: 160px;\n  position: relative;\n}\n\n.cleaning-ring-svg {\n  width: 160px;\n  height: 160px;\n}\n\n.cleaning-arc-fill {\n  transition: stroke-dashoffset 1s;\n  animation: 2.5s ease-in-out infinite cleanPulse;\n}\n\n@keyframes cleanPulse {\n  0%, 100% {\n    opacity: .7;\n  }\n\n  50% {\n    opacity: 1;\n  }\n}\n\n.cleaning-center {\n  text-align: center;\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n}\n\n.cleaning-pct {\n  font-variant-numeric: tabular-nums;\n  color: var(--primary-text-color);\n  font-size: 32px;\n  font-weight: 700;\n  line-height: 1;\n}\n\n.cleaning-label {\n  color: #42a5f5;\n  margin-top: 3px;\n  font-size: 11px;\n  font-weight: 500;\n}\n\n.cleaning-droplets {\n  pointer-events: none;\n  width: 160px;\n  height: 160px;\n  position: absolute;\n  top: 0;\n  left: 0;\n}\n\n.droplet {\n  opacity: 0;\n  background: #42a5f5;\n  border-radius: 50% 50% 50% 0;\n  animation: linear infinite dropletFall;\n  position: absolute;\n  transform: rotate(-45deg);\n}\n\n@keyframes dropletFall {\n  0% {\n    opacity: 0;\n    transform: rotate(-45deg)translateY(0)scale(1);\n  }\n\n  15% {\n    opacity: .6;\n  }\n\n  85% {\n    opacity: .3;\n  }\n\n  100% {\n    opacity: 0;\n    transform: rotate(-45deg)translateY(70px)scale(.4);\n  }\n}\n\n.cleaning-status {\n  color: #42a5f5;\n  align-items: center;\n  gap: 6px;\n  margin-top: 6px;\n  font-size: 13px;\n  display: flex;\n}\n\n.clean-spinner {\n  border: 2px solid #42a5f5;\n  border-top-color: #0000;\n  border-radius: 50%;\n  width: 14px;\n  height: 14px;\n  animation: 1s linear infinite spinClean;\n}\n\n@keyframes spinClean {\n  100% {\n    transform: rotate(360deg);\n  }\n}\n\n.battery-wrap {\n  flex-direction: column;\n  align-items: center;\n  padding: 12px 0 4px;\n  display: flex;\n}\n\n.battery-container {\n  width: 200px;\n  height: 100px;\n  position: relative;\n}\n\n.battery-body {\n  border: 3px solid var(--secondary-text-color, #ffffff80);\n  background: var(--ps-elevated);\n  border-radius: 8px;\n  width: 180px;\n  height: 100px;\n  position: absolute;\n  top: 0;\n  left: 0;\n  overflow: hidden;\n}\n\n.battery-cap {\n  border: 3px solid var(--secondary-text-color, #ffffff80);\n  background: var(--ps-card-bg);\n  border-left: none;\n  border-radius: 0 5px 5px 0;\n  width: 14px;\n  height: 40px;\n  position: absolute;\n  top: 50%;\n  right: 0;\n  transform: translateY(-50%);\n}\n\n.battery-liquid {\n  opacity: .75;\n  background: #4caf50;\n  transition: width 1s;\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 0;\n  overflow: hidden;\n}\n\n.battery-wave-surface {\n  width: 14px;\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  right: -7px;\n  overflow: hidden;\n}\n\n.battery-wave-inner {\n  width: 14px;\n  height: 200%;\n  animation: 2s linear infinite waveVert;\n}\n\n@keyframes waveVert {\n  0% {\n    transform: translateY(0);\n  }\n\n  100% {\n    transform: translateY(-50%);\n  }\n}\n\n.battery-bubbles {\n  pointer-events: none;\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n}\n\n.bubble {\n  background: #ffffff59;\n  border-radius: 50%;\n  animation: linear infinite bubbleRise;\n  position: absolute;\n}\n\n@keyframes bubbleRise {\n  0% {\n    opacity: .5;\n    transform: translateX(0)scale(1);\n  }\n\n  100% {\n    opacity: 0;\n    transform: translateX(60px)translateY(-10px)scale(.3);\n  }\n}\n\n.battery-bolt {\n  z-index: 2;\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n}\n\n.battery-bolt svg {\n  filter: drop-shadow(0 1px 4px #00000026);\n  width: 36px;\n  height: 36px;\n  animation: 2s ease-in-out infinite boltPulse;\n}\n\n@keyframes boltPulse {\n  0%, 100% {\n    opacity: .7;\n    transform: scale(1);\n  }\n\n  50% {\n    opacity: 1;\n    transform: scale(1.08);\n  }\n}\n\n.battery-pct {\n  font-variant-numeric: tabular-nums;\n  color: var(--primary-text-color);\n  text-align: center;\n  margin-top: 10px;\n  font-size: 36px;\n  font-weight: 700;\n}\n\n.battery-sub {\n  color: #4caf50;\n  text-align: center;\n  justify-content: center;\n  align-items: center;\n  gap: 4px;\n  margin-top: 2px;\n  font-size: 12px;\n  display: flex;\n}\n\n.charge-dot {\n  background: #4caf50;\n  border-radius: 50%;\n  width: 5px;\n  height: 5px;\n  display: inline-block;\n}\n\n.charge-dot:first-child {\n  animation: 1.4s infinite chDot;\n}\n\n.charge-dot:nth-child(2) {\n  animation: 1.4s .2s infinite chDot;\n}\n\n.charge-dot:nth-child(3) {\n  animation: 1.4s .4s infinite chDot;\n}\n\n@keyframes chDot {\n  0%, 80%, 100% {\n    opacity: .2;\n    transform: scale(.7);\n  }\n\n  40% {\n    opacity: 1;\n    transform: scale(1.1);\n  }\n}\n\n.init-wrap {\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n  display: flex;\n  overflow: hidden;\n}\n\n.init-rings {\n  flex-shrink: 0;\n  justify-content: center;\n  align-items: center;\n  width: 180px;\n  height: 180px;\n  display: flex;\n  position: relative;\n}\n\n.init-ring {\n  border: 2px solid var(--primary-color, #3b82f6);\n  opacity: 0;\n  border-radius: 50%;\n  animation: 3s ease-out infinite initPulse;\n  position: absolute;\n}\n\n.init-ring-1 {\n  width: 70px;\n  height: 70px;\n  animation-delay: 0s;\n}\n\n.init-ring-2 {\n  width: 70px;\n  height: 70px;\n  animation-delay: 1s;\n}\n\n.init-ring-3 {\n  width: 70px;\n  height: 70px;\n  animation-delay: 2s;\n}\n\n@keyframes initPulse {\n  0% {\n    opacity: .6;\n    width: 70px;\n    height: 70px;\n  }\n\n  100% {\n    opacity: 0;\n    width: 190px;\n    height: 190px;\n  }\n}\n\n.init-bt {\n  z-index: 1;\n  width: 52px;\n  height: 52px;\n  animation: 2s ease-in-out infinite initBtPulse;\n  position: relative;\n}\n\n.init-bt svg {\n  width: 52px;\n  height: 52px;\n}\n\n@keyframes initBtPulse {\n  0%, 100% {\n    opacity: .5;\n    transform: scale(.95);\n  }\n\n  50% {\n    opacity: 1;\n    transform: scale(1.05);\n  }\n}\n\n.init-label {\n  color: var(--primary-color, #3b82f6);\n  margin-top: 6px;\n  margin-bottom: 8px;\n  font-size: 13px;\n  font-weight: 500;\n}\n\n@keyframes chargeGlow {\n  0%, 100% {\n    stroke-opacity: .3;\n  }\n\n  50% {\n    stroke-opacity: 1;\n  }\n}\n\n.charging-arc {\n  animation: 2s ease-in-out infinite chargeGlow;\n}\n";
+$43a89528e95f706e$exports = ":host {\n  --ps-primary: var(--primary-color, #009ac7);\n  --ps-good: var(--success-color, #43a047);\n  --ps-warn: var(--warning-color, #ffa600);\n  --ps-bad: var(--error-color, #db4437);\n  --ps-off: var(--state-inactive-color, #9e9e9e);\n  --ps-fill: color-mix(in srgb, var(--disabled-color, #bdbdbd) 20%, transparent);\n  --ps-track: color-mix(in srgb, var(--disabled-color, #bdbdbd) 55%, transparent);\n  --ps-radius: var(--ha-card-features-border-radius, var(--ha-border-radius-lg, 12px));\n  --ps-card-bg: var(--ha-card-background, var(--card-background-color, #fff));\n}\n\nha-card {\n  font-family: var(--ha-font-family-body, Roboto, Noto, sans-serif);\n  color: var(--primary-text-color);\n  -webkit-font-smoothing: antialiased;\n  padding-bottom: 12px;\n  overflow: hidden;\n  container-type: inline-size;\n}\n\nbutton {\n  appearance: none;\n  box-sizing: border-box;\n  color: inherit;\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n  background: none;\n  border: 0;\n  margin: 0;\n  padding: 0;\n}\n\nbutton:focus-visible {\n  outline: 2px solid var(--ps-primary);\n  outline-offset: 1px;\n}\n\nsvg {\n  fill: currentColor;\n  display: block;\n}\n\n.active {\n  --tone: var(--ps-primary);\n}\n\n.good {\n  --tone: var(--ps-good);\n}\n\n.warn {\n  --tone: var(--ps-warn);\n}\n\n.bad {\n  --tone: var(--ps-bad);\n}\n\n.off {\n  --tone: var(--ps-off);\n}\n\n.header-name, .chip-value, .hint-title, .verdict {\n  font-size: var(--ha-font-size-m, 14px);\n  font-weight: var(--ha-font-weight-medium, 500);\n  letter-spacing: .1px;\n  line-height: 20px;\n  display: block;\n}\n\n.header-state, .chip-label, .hint-sub, .sub, .gauge-edges {\n  font-size: var(--ha-font-size-s, 12px);\n  letter-spacing: .4px;\n  color: var(--secondary-text-color);\n  line-height: 16px;\n  display: block;\n}\n\n.header-name, .header-state, .chip-label, .chip-value {\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  overflow: hidden;\n}\n\n.card-header {\n  justify-content: space-between;\n  align-items: center;\n  gap: 8px;\n  padding: 12px 4px 0 12px;\n  display: flex;\n}\n\n.header-main {\n  flex: 1;\n  align-items: center;\n  gap: 14px;\n  min-width: 0;\n  display: flex;\n}\n\n.header-icon {\n  width: 36px;\n  height: 36px;\n  color: var(--tone, var(--ps-off));\n  background: color-mix(in srgb, var(--tone, var(--ps-off)) 20%, transparent);\n  border-radius: 50%;\n  flex: none;\n  justify-content: center;\n  align-items: center;\n  transition: color .18s ease-in-out, background-color .18s ease-in-out;\n  display: flex;\n  position: relative;\n}\n\n.header-icon > svg {\n  width: 24px;\n  height: 24px;\n}\n\n.header-text {\n  border-radius: var(--ps-radius);\n  flex: 1;\n  min-width: 0;\n}\n\n.header-model {\n  font-weight: var(--ha-font-weight-normal, 400);\n  color: var(--secondary-text-color);\n}\n\n.badge {\n  background: var(--ps-primary);\n  width: 16px;\n  height: 16px;\n  color: var(--white-color, #fff);\n  top: -3px;\n  border-radius: 8px;\n  justify-content: center;\n  align-items: center;\n  transition: background-color .28s ease-in-out;\n  display: flex;\n  position: absolute;\n  inset-inline-end: -6px;\n}\n\n.badge.bridge {\n  top: auto;\n  bottom: -3px;\n}\n\n.badge.off {\n  background: var(--ps-off);\n}\n\n.badge svg {\n  width: 12px;\n  height: 12px;\n}\n\n.icon-btn {\n  width: 36px;\n  height: 36px;\n  color: var(--secondary-text-color);\n  border-radius: 50%;\n  flex: none;\n  justify-content: center;\n  align-items: center;\n  display: flex;\n}\n\n.icon-btn:hover {\n  color: var(--primary-text-color);\n}\n\n.icon-btn svg {\n  width: 20px;\n  height: 20px;\n}\n\n.chips-row {\n  gap: 8px;\n  padding: 12px 12px 0;\n  display: flex;\n}\n\n.chip {\n  border-radius: var(--ps-radius);\n  background: var(--ps-fill);\n  flex: auto;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  padding: 8px;\n  display: flex;\n}\n\n.chip.alert {\n  background: color-mix(in srgb, var(--ps-bad) 20%, transparent);\n}\n\n.chip.alert .chip-label {\n  color: var(--primary-text-color);\n}\n\n.chip-text {\n  min-width: 0;\n}\n\n.chip-value {\n  font-variant-numeric: tabular-nums;\n}\n\n.chip-icon {\n  color: var(--tone);\n  flex: none;\n}\n\n.chip-icon svg {\n  width: 24px;\n  height: 24px;\n}\n\n.level-rest {\n  fill: var(--ps-track);\n}\n\n.hints {\n  flex-direction: column;\n  gap: 8px;\n  padding: 12px 12px 0;\n  display: flex;\n}\n\n.hint {\n  box-sizing: border-box;\n  border-radius: var(--ps-radius);\n  background: var(--ps-fill);\n  align-items: center;\n  min-height: 56px;\n  display: flex;\n}\n\n.hint:is(.good, .warn, .bad) {\n  background: color-mix(in srgb, var(--tone) 16%, transparent);\n}\n\n.hint-main {\n  border-radius: inherit;\n  flex: 1;\n  align-items: center;\n  gap: 12px;\n  min-width: 0;\n  padding: 10px 12px;\n  display: flex;\n}\n\n.hint-icon {\n  color: var(--tone, var(--secondary-text-color));\n  flex: none;\n}\n\n.hint-icon svg {\n  width: 28px;\n  height: 28px;\n}\n\n.hint-text {\n  min-width: 0;\n}\n\n.hint .icon-btn {\n  margin-inline-end: 4px;\n}\n\n.device {\n  border-radius: var(--ps-radius);\n  justify-content: center;\n  align-items: center;\n  gap: 28px;\n  width: calc(100% - 24px);\n  margin: 16px 12px 4px;\n  display: flex;\n}\n\n.device > svg {\n  flex: none;\n  width: 85px;\n  height: 190px;\n}\n\n.device-level {\n  fill: var(--tone);\n  transition: y 1s;\n}\n\n.device-surface {\n  stroke: color-mix(in srgb, var(--tone) 50%, #fff);\n  stroke-width: 4px;\n}\n\n.symbol {\n  opacity: .35;\n}\n\n.symbol.lit {\n  opacity: 1;\n}\n\n.device-value {\n  letter-spacing: -1px;\n  font-variant-numeric: tabular-nums;\n  font-size: 56px;\n  line-height: 60px;\n  display: block;\n}\n\n.device-unit {\n  font-size: 16px;\n  font-weight: var(--ha-font-weight-medium, 500);\n  line-height: 22px;\n  display: block;\n}\n\n.last {\n  border-radius: var(--ps-radius);\n  background: var(--ps-fill);\n  width: calc(100% - 24px);\n  margin: 12px 12px 0;\n  padding: 12px;\n  display: block;\n}\n\n.last-head {\n  justify-content: space-between;\n  align-items: baseline;\n  gap: 8px;\n  display: flex;\n}\n\n.last-head .sub {\n  white-space: nowrap;\n}\n\n.course {\n  background: var(--ps-track);\n  border-radius: 7px;\n  height: 14px;\n  margin: 10px 0 8px;\n  display: flex;\n  overflow: hidden;\n}\n\n.course span {\n  background: var(--tone, transparent);\n  flex-basis: 0;\n}\n\n.shares {\n  font-size: var(--ha-font-size-s, 12px);\n  letter-spacing: .2px;\n  color: var(--secondary-text-color);\n  flex-wrap: wrap;\n  gap: 4px 14px;\n  line-height: 16px;\n  display: flex;\n}\n\n.share {\n  white-space: nowrap;\n  align-items: center;\n  gap: 5px;\n  display: flex;\n}\n\n.share:before {\n  content: \"\";\n  background: var(--tone);\n  border-radius: 4px;\n  width: 8px;\n  height: 8px;\n}\n\n.gauge {\n  border-radius: var(--ps-radius);\n  width: 280px;\n  max-width: calc(100% - 24px);\n  margin: 20px auto 0;\n  display: block;\n  position: relative;\n}\n\n.gauge > svg {\n  width: 100%;\n  height: auto;\n}\n\n.zone {\n  fill: none;\n  stroke: var(--tone);\n  stroke-width: 18px;\n  opacity: .28;\n  transition: opacity .3s ease-in-out;\n}\n\n.zone.current {\n  opacity: 1;\n}\n\n.mark-edge {\n  fill: var(--ps-card-bg);\n}\n\n.mark {\n  fill: var(--tone);\n}\n\n.gauge-center {\n  text-align: center;\n  position: absolute;\n  inset: 38% 50px auto;\n}\n\n.verdict {\n  color: var(--primary-text-color);\n}\n\n.verdict:is(.good, .warn, .bad, .active) {\n  color: color-mix(in srgb, var(--tone) 65%, var(--primary-text-color));\n}\n\n.time {\n  font-variant-numeric: tabular-nums;\n  font-size: 40px;\n  line-height: 48px;\n  display: block;\n}\n\n.gauge-edges {\n  justify-content: space-between;\n  display: flex;\n}\n\n.gauge-edges span {\n  text-align: center;\n  min-width: 56px;\n}\n\n.time-only {\n  text-align: center;\n  padding: 32px 12px 24px;\n}\n\n.spacer {\n  height: 8px;\n}\n\n.big {\n  font-variant-numeric: tabular-nums;\n  font-size: 32px;\n  line-height: 40px;\n  display: block;\n}\n\n.charging {\n  border-radius: var(--ps-radius);\n  flex-direction: column;\n  align-items: center;\n  margin: 28px auto 12px;\n  display: flex;\n}\n\n.cell {\n  width: 200px;\n  height: 100px;\n  margin-bottom: 10px;\n  display: block;\n  position: relative;\n}\n\n.cell-body {\n  background: var(--ps-track);\n  border-radius: 20px;\n  position: absolute;\n  inset: 0 16px 0 0;\n  overflow: hidden;\n}\n\n.cell-cap {\n  background: var(--ps-track);\n  border-radius: 0 6px 6px 0;\n  width: 10px;\n  height: 36%;\n  position: absolute;\n  top: 32%;\n  right: 2px;\n}\n\n.cell-fill {\n  background: var(--ps-good);\n  transition: width 1s;\n  position: absolute;\n  inset: 0 auto 0 -3.5px;\n}\n\n.wave {\n  width: 14px;\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  right: -14px;\n  overflow: hidden;\n}\n\n.wave svg {\n  width: 14px;\n  height: 200%;\n  fill: var(--ps-good);\n  margin-inline-start: -.5px;\n  animation: 2s linear infinite wave;\n}\n\n@keyframes wave {\n  to {\n    transform: translateY(-50%);\n  }\n}\n\n.full .cell-fill {\n  left: 0;\n}\n\n.full .wave, .full .bubble {\n  display: none;\n}\n\n.bubble {\n  opacity: 0;\n  background: #ffffffb3;\n  border-radius: 50%;\n  animation: linear infinite both bubble;\n  position: absolute;\n}\n\n@keyframes bubble {\n  0% {\n    opacity: .8;\n    transform: translateX(0)scale(1);\n  }\n\n  100% {\n    opacity: 0;\n    transform: translateX(60px)translateY(-10px)scale(.3);\n  }\n}\n\n.bolt {\n  color: #fff;\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n}\n\n.bolt svg {\n  filter: drop-shadow(0 1px 2px #00000059);\n  width: 36px;\n  height: 36px;\n  animation: 2s ease-in-out infinite bolt;\n}\n\n.full .bolt svg {\n  animation: none;\n}\n\n@keyframes bolt {\n  0%, 100% {\n    opacity: .8;\n    transform: scale(1);\n  }\n\n  50% {\n    opacity: 1;\n    transform: scale(1.08);\n  }\n}\n\n.cleaning {\n  border-radius: var(--ps-radius);\n  width: 176px;\n  margin: 24px auto 8px;\n  display: block;\n  position: relative;\n}\n\n.ring {\n  fill: none;\n  stroke: var(--ps-track);\n  stroke-width: 12px;\n  stroke-linecap: round;\n}\n\n.ring.done {\n  stroke: var(--ps-primary);\n  animation: 2.5s ease-in-out infinite pulse;\n}\n\n@keyframes pulse {\n  50% {\n    opacity: .7;\n  }\n}\n\n.cleaning-center {\n  flex-direction: column;\n  align-items: center;\n  display: flex;\n  position: absolute;\n  inset: 42px 0 auto;\n}\n\n.cleaning-center svg {\n  width: 26px;\n  height: 26px;\n  color: var(--ps-primary);\n}\n\n.connecting {\n  height: 150px;\n  color: var(--ps-primary);\n  justify-content: center;\n  align-items: center;\n  display: flex;\n  position: relative;\n  overflow: hidden;\n}\n\n.connecting svg {\n  width: 48px;\n  height: 48px;\n}\n\n.connecting-ring {\n  border: 2px solid var(--ps-primary);\n  opacity: 0;\n  border-radius: 50%;\n  width: 64px;\n  height: 64px;\n  animation: 3s ease-out infinite connecting;\n  position: absolute;\n}\n\n.connecting-ring:nth-child(2) {\n  animation-delay: 1s;\n}\n\n.connecting-ring:nth-child(3) {\n  animation-delay: 2s;\n}\n\n@keyframes connecting {\n  0% {\n    opacity: .6;\n    transform: scale(1);\n  }\n\n  100% {\n    opacity: 0;\n    transform: scale(2.4);\n  }\n}\n\n.unavailable {\n  text-align: center;\n  color: var(--secondary-text-color);\n  padding: 20px 20px 8px;\n}\n\n@container (width <= 340px) {\n  .chips-row {\n    gap: 6px;\n  }\n\n  .chip {\n    flex-direction: column;\n    gap: 2px;\n    padding: 8px 4px;\n  }\n\n  .chip-text {\n    text-align: center;\n    max-width: 100%;\n  }\n\n  .device {\n    gap: 16px;\n  }\n\n  .gauge-center {\n    inset-inline: 40px;\n  }\n\n  .time {\n    font-size: 34px;\n    line-height: 40px;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .wave svg, .bolt svg, .ring.done {\n    animation: none;\n  }\n\n  .bubble {\n    display: none;\n  }\n\n  .connecting-ring {\n    opacity: .3;\n    animation: none;\n  }\n\n  .cell-fill, .device-level {\n    transition: none;\n  }\n}\n";
 
 
 var $76eee68ef692a3c3$exports = {};
-$76eee68ef692a3c3$exports = JSON.parse('{"chip_battery":"Battery","chip_head":"Head","chip_clean":"Clean","gauge_session":"SESSION","gauge_battery":"Battery","gauge_standby":"Standby","gauge_locked":"Locked","gauge_initializing":"Connecting\u2026","gauge_charging":"Charging","gauge_cleaning":"Cleaning","gauge_in_progress":"In Progress","gauge_low":"Low","gauge_high":"High","gauge_slow":"Slow","gauge_fast":"Fast","pressure_no_contact":"No Contact","pressure_too_low":"Too Low","pressure_optimal":"Optimal","pressure_too_high":"Too High","speed_none":"No Movement","speed_optimal":"Optimal","speed_too_fast":"Too Fast","motion_small_circle":"Circles","motion_large_stroke":"Strokes","stat_charge_cycles":"Charge Cycles","stat_last_session":"Last Session","stat_last_used":"Last Used","stat_total_time":"Total Time","stat_total_uses":"Total Uses","stat_cycles_remaining":"Cycles Remaining","shave_rpm":"RPM","shave_ma":"mA","shave_speed":"Speed","shave_motion":"Motion","time_today":"Today","time_yesterday":"Yesterday","time_days_ago":"{n}d ago","notif_notification_motor_blocked":"Motor Blocked","notif_notification_clean_reminder":"Cleaning Required","notif_notification_head_replacement":"Replace Shaving Head","notif_notification_battery_overheated":"Battery Overheated","notif_notification_unplug_required":"Unplug Before Use","config_title":"Title (Optional)","config_show_model":"Show model number as subtitle","config_select_device":"Please select a Philips Shaver device in the card configuration.","config_no_device":"Please select a device.","default_title":"Philips Shaver","outdated_standalone_active":"An outdated standalone copy of this card is active. Remove the standalone Philips Shaver Card (see Settings \u2192 Repairs) to use the up-to-date version bundled with the integration."}');
+$76eee68ef692a3c3$exports = JSON.parse('{"chip_battery":"Battery","chip_head":"Shaver head","chip_blade":"Blade","chip_clean":"Cleanings","chip_mode":"Mode","state_standby":"Ready","state_connecting":"Connecting\u2026","state_shaving":"Shaving","state_charging":"Charging","state_full":"Fully charged","state_cleaning":"Cleaning","state_locked":"Locked","ready_shaves":"Enough for about {n} shaves","ready_shaves_one":"Enough for about 1 shave","ready_empty":"Battery almost empty","ready_plain":"Ready","last_today":"Last used today","last_yesterday":"Last used yesterday","last_days":"Last used {n} days ago","last_shave":"Last shave","when_today":"today","when_yesterday":"yesterday","when_days":"{n} days ago","device_lasts":"Battery lasts for about","device_battery":"Battery","device_shave":"shave","device_shaves":"shaves","course_speed_optimal":"Good speed","locked_title":"Travel lock is on","locked_sub":"The device cannot be switched on","cartridge_low":"Cleaning cartridge almost empty","cartridge_left":"Cleanings left: {n}","cleaning_label":"Cleaning","gauge_low":"Light","gauge_high":"Firm","gauge_slow":"Slow","gauge_fast":"Fast","pressure_no_contact":"No contact","pressure_too_low":"Too light","pressure_optimal":"Optimal","pressure_too_high":"Too firm","speed_none":"No motion","speed_optimal":"Optimal","speed_too_fast":"Too fast","motion_no_motion":"No motion","motion_small_circle":"Small circles","motion_large_stroke":"Large strokes","motion_small_circle_sub":"Good motion, keep going","motion_large_stroke_sub":"Try smaller circles","motion_no_motion_sub":"Move the device over your skin","mode_sensitive":"Sensitive","mode_regular":"Regular","mode_intense":"Intense","mode_custom":"Custom","mode_foam":"Foam","mode_battery_saving":"Battery saving","load_trimmer":"Trimmer","load_styler":"Styler","load_brush":"Brush","load_precision_trimmer":"Precision trimmer","load_beardstyler":"Beard styler","load_precision_trimmer_or_beardstyler":"Trimmer","load_no_load":"No attachment","link_connected":"Connected","link_disconnected":"Not connected","bridge_connected":"Bridge connected","bridge_disconnected":"Bridge not connected","open_device":"Open device","dismiss":"Dismiss","notif_notification_motor_blocked":"Motor Blocked","notif_notification_clean_reminder":"Cleaning Required","notif_notification_head_replacement":"Replace Shaving Head","notif_notification_battery_overheated":"Battery Overheated","notif_notification_unplug_required":"Unplug Before Use","config_title":"Title (Optional)","config_show_model":"Show model number as subtitle","config_compact":"Compact view","config_select_device":"Please select a Philips Shaver device in the card configuration.","config_no_device":"Please select a device.","default_title":"Philips Shaver","outdated_standalone_active":"An outdated standalone copy of this card is active. Remove the standalone Philips Shaver Card (see Settings \u2192 Repairs) to use the up-to-date version bundled with the integration."}');
 
 
 var $238d401f28c1db46$exports = {};
-$238d401f28c1db46$exports = JSON.parse('{"chip_battery":"Akku","chip_head":"Scherkopf","chip_clean":"Reinigung","gauge_session":"SITZUNG","gauge_battery":"Akku","gauge_standby":"Bereit","gauge_locked":"Gesperrt","gauge_initializing":"Verbinde\u2026","gauge_charging":"Laden","gauge_cleaning":"Reinigung","gauge_in_progress":"L\xe4uft","gauge_low":"Niedrig","gauge_high":"Hoch","gauge_slow":"Langsam","gauge_fast":"Schnell","pressure_no_contact":"Kein Kontakt","pressure_too_low":"Zu niedrig","pressure_optimal":"Optimal","pressure_too_high":"Zu hoch","speed_none":"Keine Bewegung","speed_optimal":"Optimal","speed_too_fast":"Zu schnell","motion_small_circle":"Kreise","motion_large_stroke":"Z\xfcge","stat_charge_cycles":"Ladezyklen","stat_last_session":"Letzte Sitzung","stat_last_used":"Zuletzt benutzt","stat_total_time":"Gesamtzeit","stat_total_uses":"Nutzungen","stat_cycles_remaining":"Zyklen \xfcbrig","shave_rpm":"U/min","shave_ma":"mA","shave_speed":"Tempo","shave_motion":"Bewegung","time_today":"Heute","time_yesterday":"Gestern","time_days_ago":"vor {n} T.","notif_notification_motor_blocked":"Motor blockiert","notif_notification_clean_reminder":"Reinigung f\xe4llig","notif_notification_head_replacement":"Scherkopf wechseln","notif_notification_battery_overheated":"Akku \xfcberhitzt","notif_notification_unplug_required":"Ausstecken erforderlich","config_title":"Titel (Optional)","config_show_model":"Modellnummer als Untertitel anzeigen","config_select_device":"Bitte w\xe4hle einen Philips Shaver in der Kartenkonfiguration.","config_no_device":"Bitte w\xe4hle ein Ger\xe4t.","default_title":"Philips Shaver","outdated_standalone_active":"Eine veraltete separate Kopie dieser Karte ist aktiv. Entferne die separate Philips Shaver Card (siehe Einstellungen \u2192 Reparaturen), um die aktuelle, mit der Integration gelieferte Version zu nutzen."}');
+$238d401f28c1db46$exports = JSON.parse('{"chip_battery":"Akku","chip_head":"Scherkopf","chip_blade":"Klinge","chip_clean":"Reinigungen","chip_mode":"Modus","state_standby":"Bereit","state_connecting":"Verbinde\u2026","state_shaving":"Rasur l\xe4uft","state_charging":"L\xe4dt","state_full":"Voll geladen","state_cleaning":"Reinigung l\xe4uft","state_locked":"Gesperrt","ready_shaves":"Reicht f\xfcr ca. {n} Rasuren","ready_shaves_one":"Reicht f\xfcr ca. 1 Rasur","ready_empty":"Akku fast leer","ready_plain":"Bereit","last_today":"Zuletzt heute","last_yesterday":"Zuletzt gestern","last_days":"Zuletzt vor {n} Tagen","last_shave":"Letzte Rasur","when_today":"heute","when_yesterday":"gestern","when_days":"vor {n} Tagen","device_lasts":"Akku reicht f\xfcr ca.","device_battery":"Akku","device_shave":"Rasur","device_shaves":"Rasuren","course_speed_optimal":"Tempo optimal","locked_title":"Reisesicherung aktiv","locked_sub":"Ger\xe4t l\xe4sst sich nicht einschalten","cartridge_low":"Reinigungskartusche fast leer","cartridge_left":"\xdcbrige Reinigungen: {n}","cleaning_label":"Reinigung","gauge_low":"Leicht","gauge_high":"Fest","gauge_slow":"Langsam","gauge_fast":"Schnell","pressure_no_contact":"Kein Kontakt","pressure_too_low":"Zu leicht","pressure_optimal":"Optimal","pressure_too_high":"Zu fest","speed_none":"Keine Bewegung","speed_optimal":"Optimal","speed_too_fast":"Zu schnell","motion_no_motion":"Keine Bewegung","motion_small_circle":"Kleine Kreise","motion_large_stroke":"Gro\xdfe Z\xfcge","motion_small_circle_sub":"Gute Bewegung, weiter so","motion_large_stroke_sub":"Besser kleine Kreise","motion_no_motion_sub":"Ger\xe4t \xfcber die Haut bewegen","mode_sensitive":"Sensitiv","mode_regular":"Normal","mode_intense":"Intensiv","mode_custom":"Eigener","mode_foam":"Schaum","mode_battery_saving":"Sparmodus","load_trimmer":"Trimmer","load_styler":"Styler","load_brush":"B\xfcrste","load_precision_trimmer":"Pr\xe4zisionstrimmer","load_beardstyler":"Bartstyler","load_precision_trimmer_or_beardstyler":"Trimmer","load_no_load":"Kein Aufsatz","link_connected":"Verbunden","link_disconnected":"Nicht verbunden","bridge_connected":"Bridge verbunden","bridge_disconnected":"Bridge nicht verbunden","open_device":"Ger\xe4t \xf6ffnen","dismiss":"Hinweis ausblenden","notif_notification_motor_blocked":"Motor blockiert","notif_notification_clean_reminder":"Reinigung f\xe4llig","notif_notification_head_replacement":"Scherkopf wechseln","notif_notification_battery_overheated":"Akku \xfcberhitzt","notif_notification_unplug_required":"Ausstecken erforderlich","config_title":"Titel (Optional)","config_show_model":"Modellnummer als Untertitel anzeigen","config_compact":"Kompakte Ansicht","config_select_device":"Bitte w\xe4hle einen Philips Shaver in der Kartenkonfiguration.","config_no_device":"Bitte w\xe4hle ein Ger\xe4t.","default_title":"Philips Shaver","outdated_standalone_active":"Eine veraltete separate Kopie dieser Karte ist aktiv. Entferne die separate Philips Shaver Card (siehe Einstellungen \u2192 Reparaturen), um die aktuelle, mit der Integration gelieferte Version zu nutzen."}');
 
 
 const $d8078e452c66bdbe$var$LOCALES = {
@@ -650,8 +650,84 @@ function $d8078e452c66bdbe$export$625550452a3fa3ec(hass, key) {
 }
 
 
+/**
+ * The drawings of the devices, with the battery level on their display.
+ */ 
+const $94d70463f8d699a9$var$PANEL = {
+    shaver: {
+        path: "M740 262q48 0 50 40 0 60-8 114l-10 110q-4 30-32 30t-32-30l-10-110q-8-54-8-114 2-40 50-40z",
+        top: 262
+    },
+    oneblade: {
+        path: "M740 290q34 0 36 32 0 60-6 108l-8 78q-3 24-22 24t-22-24l-8-78q-6-48-6-108 2-32 36-32z",
+        top: 290
+    }
+};
+const $94d70463f8d699a9$var$SHAVER = (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`
+  <path d="M690 192h100l8 46H682z" fill="#1a1d33"/><path d="M688 204h104M686 217h108" stroke="#4a5080" stroke-width="4"/>
+  <path d="M640 116q2 40 34 66 20 18 66 18t66-18q32-26 34-66l-50-30H690z" fill="#343a5e"/>
+  <path d="M664 166q30 24 76 24t76-24" fill="none" stroke="#5b638f" stroke-width="4"/>
+  <g transform="rotate(-24 684 104)"><path d="M634 98v16a50 27 0 0 0 100 0V98z" fill="#1a1d33"/><ellipse cx="684" cy="98" rx="50" ry="27" fill="#dfe3f7"/><ellipse cx="684" cy="98" rx="38" ry="19" fill="none" stroke="#4a5080" stroke-width="7" stroke-dasharray="3 4"/><ellipse cx="684" cy="98" rx="21" ry="10" fill="#8d95c4"/></g>
+  <g transform="rotate(24 796 104)"><path d="M746 98v16a50 27 0 0 0 100 0V98z" fill="#1a1d33"/><ellipse cx="796" cy="98" rx="50" ry="27" fill="#dfe3f7"/><ellipse cx="796" cy="98" rx="38" ry="19" fill="none" stroke="#4a5080" stroke-width="7" stroke-dasharray="3 4"/><ellipse cx="796" cy="98" rx="21" ry="10" fill="#8d95c4"/></g>
+  <path d="M688 128v16a52 34 0 0 0 104 0v-16z" fill="#1a1d33"/><ellipse cx="740" cy="128" rx="52" ry="34" fill="#f3f5ff"/><ellipse cx="740" cy="128" rx="40" ry="25" fill="none" stroke="#4a5080" stroke-width="8" stroke-dasharray="3 4"/><ellipse cx="740" cy="128" rx="23" ry="14" fill="#8d95c4"/>
+  <path d="M686 230h108q28 10 30 52 2 60-10 130l-14 120q-6 44-60 44t-60-44l-14-120q-12-70-10-130 2-42 30-52z" fill="#7f8fd6"/>
+  <path d="M686 230q-28 10-30 52-2 60 10 130l14 120q3 22 20 34-6-14-8-34l-14-124q-8-70-6-126 1-36 14-52z" fill="#a9b6f0"/>
+  <path d="M740 262q48 0 50 40 0 60-8 114l-10 110q-4 30-32 30t-32-30l-10-110q-8-54-8-114 2-40 50-40z" fill="#14172b"/>`;
+const $94d70463f8d699a9$var$TEETH = Array.from({
+    length: 13
+}, (_, i)=>`M${664 + i * 12.6} 98v-18`).join("");
+const $94d70463f8d699a9$var$ONEBLADE = (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`
+  <path d="${$94d70463f8d699a9$var$TEETH}" stroke="#8d95c4" stroke-width="6" stroke-linecap="round"/>
+  <path d="M650 96h180l-10 32q-4 12-18 12H678q-14 0-18-12z" fill="#c4e03a"/>
+  <path d="M650 96h26l10 44h-8q-14 0-18-12z" fill="#dcf07a"/>
+  <path d="M694 140h92l-10 46h-72z" fill="#343a5e"/>
+  <path d="M704 186h72l10 60h-92z" fill="#1a1d33"/>
+  <path d="M700 204h80M698 222h84" stroke="#4a5080" stroke-width="4"/>
+  <path d="M698 244h84q22 8 24 46 2 60-8 122l-12 104q-6 44-46 44t-46-44l-12-104q-10-62-8-122 2-38 24-46z" fill="#7f8fd6"/>
+  <path d="M698 244q-22 8-24 46-2 60 8 122l12 104q3 22 16 34-5-14-7-34l-11-108q-7-64-5-118 1-32 11-46z" fill="#a9b6f0"/>
+  <path d="${$94d70463f8d699a9$var$PANEL.oneblade.path}" fill="#14172b"/>`;
+// The power button, and what the shaver's own display can show.
+function $94d70463f8d699a9$var$button(cy, r) {
+    return (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`
+    <circle cx="740" cy="${cy}" r="${r}" fill="#cfd5f2"/>
+    <circle cx="740" cy="${cy}" r="${r * 0.72}" fill="#262b52"/>
+    <circle cx="740" cy="${cy}" r="${r * 0.2}" fill="#aab4ff"/>`;
+}
+const $94d70463f8d699a9$var$lines = (y, gap)=>(0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`
+  <path d="M728 ${y}h24M728 ${y + gap}h24M728 ${y + 2 * gap}h24" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+function $94d70463f8d699a9$var$symbols(locked, clean) {
+    return (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`
+    <g class="symbol ${locked ? 'lit' : ''}">
+      <path d="M733 402v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#fff" stroke-width="4"/>
+      <rect x="729" y="402" width="22" height="16" rx="4" fill="#fff"/>
+    </g>
+    ${$94d70463f8d699a9$var$lines(436, 13)}
+    <path class="symbol ${clean ? 'lit' : ''}" d="M740 494q9 11 9 17a9 9 0 0 1-18 0q0-6 9-17z" fill="#fff"/>`;
+}
+const $94d70463f8d699a9$export$53db54f65cfa9d2f = "626 58 228 512";
+function $94d70463f8d699a9$export$3b21a4060d0b8bf({ oneblade: oneblade, battery: battery, locked: locked, clean: clean }) {
+    const panel = oneblade ? $94d70463f8d699a9$var$PANEL.oneblade : $94d70463f8d699a9$var$PANEL.shaver;
+    const bottom = oneblade ? 532 : 556;
+    const y = bottom - (bottom - panel.top) * Math.max(0, Math.min(100, battery ?? 0)) / 100;
+    return (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`
+    ${oneblade ? $94d70463f8d699a9$var$ONEBLADE : $94d70463f8d699a9$var$SHAVER}
+    <defs><clipPath id="display"><path d="${panel.path}"/></clipPath></defs>
+    <g clip-path="url(#display)">
+      <rect class="device-level" x="680" y="${y}" width="120" height="${bottom - y}"/>
+      <path class="device-surface" d="M680 ${y}h120"/>
+    </g>
+    ${oneblade ? [
+        $94d70463f8d699a9$var$button(342, 23),
+        $94d70463f8d699a9$var$lines(440, 14)
+    ] : [
+        $94d70463f8d699a9$var$button(326, 29),
+        $94d70463f8d699a9$var$symbols(locked, clean)
+    ]}`;
+}
+
+
 // Written by the release sync script (philips_shaver scripts/sync_card.sh).
-const $8ee5ce714273e53b$export$d5e7ce6d07daf10f = "0.37.1";
+const $8ee5ce714273e53b$export$d5e7ce6d07daf10f = "0.38.0";
 const $8ee5ce714273e53b$export$9b657414b7dffe40 = "bundled";
 
 
@@ -659,33 +735,21 @@ const $8ee5ce714273e53b$export$9b657414b7dffe40 = "bundled";
 const $8b62e546fdd14731$var$TRANSLATION_KEY_MAP = {
     battery: "battery",
     activity: "activity",
-    device_state: "device_state",
     shaving_time: "shaving_time",
+    last_shave: "last_shave",
     head_remaining: "head_remaining",
-    motor_rpm: "motor_rpm",
-    motor_current: "motor_current",
-    motor_current_max: "motor_current_max",
     pressure: "pressure",
     pressure_state: "pressure_state",
     days_last_used: "days_last_used",
-    cleaning_cycles: "cleaning_cycles",
-    total_age: "total_age",
-    amount_of_charges: "amount_of_charges",
-    amount_of_operational_turns: "amount_of_operational_turns",
-    model_number: "model_number",
-    firmware: "firmware",
-    rssi: "rssi",
-    last_seen: "last_seen",
     handle_load_type: "handle_load_type",
     motion_type: "motion_type",
     cleaning_progress: "cleaning_progress",
     cleaning_cycles_remaining: "cleaning_cycles_remaining",
-    charging: "is_charging",
-    travel_lock: "travel_lock",
+    charging_status: "charging_status",
+    remaining_shaves: "remaining_shaves",
     esp_bridge_alive: "esp_bridge_alive",
     shaver_ble_connected: "shaver_ble_connected",
     shaving_mode: "shaving_mode",
-    lightring_brightness: "lightring_brightness",
     speed: "speed",
     speed_verdict: "speed_verdict",
     notification_motor_blocked: "notification_motor_blocked",
@@ -697,153 +761,119 @@ const $8b62e546fdd14731$var$TRANSLATION_KEY_MAP = {
 const $8b62e546fdd14731$var$NOTIFICATIONS = [
     {
         key: "notification_motor_blocked",
-        icon: "engine_off"
-    },
-    {
-        key: "notification_clean_reminder",
-        icon: "spray"
-    },
-    {
-        key: "notification_head_replacement",
-        icon: "razor"
+        icon: "alert",
+        tone: "bad"
     },
     {
         key: "notification_battery_overheated",
-        icon: "thermometer"
+        icon: "alert",
+        tone: "bad"
+    },
+    {
+        key: "notification_clean_reminder",
+        icon: "droplet",
+        tone: "warn"
+    },
+    {
+        key: "notification_head_replacement",
+        icon: "razor",
+        tone: "warn"
     },
     {
         key: "notification_unplug_required",
-        icon: "plug_off"
+        icon: "alert",
+        tone: "warn"
     }
 ];
 // ---------- Editor labels: config field → translation key ----------
 const $8b62e546fdd14731$var$CONFIG_LABEL_KEYS = {
     title: "config_title",
-    show_model: "config_show_model"
+    show_model: "config_show_model",
+    compact: "config_compact"
 };
-// ---------- Gauge constants ----------
-const $8b62e546fdd14731$var$GAUGE = {
-    CX: 140,
-    CY: 142,
-    R: 108,
-    STROKE: 22,
-    PRESSURE_MAX: 6000,
-    ZONE_BASE: 500 / 6000,
-    ZONE_LOW: 0.25,
-    ZONE_HIGH: 4000 / 6000,
-    SPEED_MAX: 300,
-    SPEED_ZONE_OPTIMAL: 0.5
+// ---------- Gauge ----------
+// Limits of the shaver's modes when the integration does not report them.
+const $8b62e546fdd14731$var$PRESSURE_LIMITS = {
+    base: 500,
+    low: 1500,
+    high: 4000
 };
-const $8b62e546fdd14731$var$GAUGE_W = 280;
-// ---------- SVG arc helpers (semicircle, CW in SVG) ----------
-function $8b62e546fdd14731$var$fracToXY(frac, r = $8b62e546fdd14731$var$GAUGE.R) {
-    const deg = 180 + 180 * frac;
+const $8b62e546fdd14731$var$SPEED_LIMIT = 150;
+// How far the scale goes beyond the upper limit. Readings above it stay at the end.
+const $8b62e546fdd14731$var$PRESSURE_SCALE = 1.5;
+const $8b62e546fdd14731$var$SPEED_SCALE = 1.4;
+// Attachments without pressure or motion coaching: only the time is shown.
+const $8b62e546fdd14731$var$OTHER_ATTACHMENTS = new Set([
+    "trimmer",
+    "styler",
+    "brush",
+    "precision_trimmer",
+    "beardstyler",
+    "precision_trimmer_or_beardstyler",
+    "no_load"
+]);
+// The course of the last shave: state → color and, where listed, its share.
+const $8b62e546fdd14731$var$COURSE = {
+    optimal: {
+        tone: "good",
+        label: "pressure_optimal",
+        speedLabel: "course_speed_optimal"
+    },
+    too_high: {
+        tone: "bad",
+        label: "pressure_too_high"
+    },
+    too_fast: {
+        tone: "warn",
+        label: "speed_too_fast"
+    },
+    too_low: {
+        tone: "active",
+        label: "pressure_too_low"
+    }
+};
+// Cleanings left in the cartridge from which the card points it out.
+const $8b62e546fdd14731$var$CARTRIDGE_LOW = 3;
+function $8b62e546fdd14731$var$pointOn(cx, cy, r, deg) {
     const rad = deg * Math.PI / 180;
     return {
-        x: $8b62e546fdd14731$var$GAUGE.CX + r * Math.cos(rad),
-        y: $8b62e546fdd14731$var$GAUGE.CY + r * Math.sin(rad)
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad)
     };
 }
-function $8b62e546fdd14731$var$describeArc(f1, f2, r = $8b62e546fdd14731$var$GAUGE.R) {
-    const range = 180;
-    const spanDeg = (f2 - f1) * range;
-    let ef1 = f1, ef2 = f2;
-    if (f2 - f1 >= 0.999) {
-        ef1 = 0.001;
-        ef2 = 0.999;
-    }
-    const p1 = $8b62e546fdd14731$var$fracToXY(ef1, r), p2 = $8b62e546fdd14731$var$fracToXY(ef2, r);
-    const large = spanDeg > 180 ? 1 : 0;
-    return `M ${p1.x} ${p1.y} A ${r} ${r} 0 ${large} 1 ${p2.x} ${p2.y}`;
+function $8b62e546fdd14731$var$arcPath(cx, cy, r, from, to) {
+    const p1 = $8b62e546fdd14731$var$pointOn(cx, cy, r, from);
+    const p2 = $8b62e546fdd14731$var$pointOn(cx, cy, r, to);
+    return `M ${p1.x} ${p1.y} A ${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${p2.x} ${p2.y}`;
 }
-// ---------- Mini ring arc helper (270° arc, gap at bottom, CW in SVG) ----------
-const $8b62e546fdd14731$var$RING = {
-    CX: 18,
-    CY: 18,
-    R: 14,
-    SW: 3,
-    START: 135,
-    END: 405
-};
-function $8b62e546fdd14731$var$ringArc(frac) {
-    const f = Math.max(0, Math.min(1, frac));
-    const range = $8b62e546fdd14731$var$RING.END - $8b62e546fdd14731$var$RING.START;
-    const startRad = $8b62e546fdd14731$var$RING.START * Math.PI / 180;
-    const endRad = ($8b62e546fdd14731$var$RING.START + range * f) * Math.PI / 180;
-    const x1 = $8b62e546fdd14731$var$RING.CX + $8b62e546fdd14731$var$RING.R * Math.cos(startRad);
-    const y1 = $8b62e546fdd14731$var$RING.CY + $8b62e546fdd14731$var$RING.R * Math.sin(startRad);
-    const x2 = $8b62e546fdd14731$var$RING.CX + $8b62e546fdd14731$var$RING.R * Math.cos(endRad);
-    const y2 = $8b62e546fdd14731$var$RING.CY + $8b62e546fdd14731$var$RING.R * Math.sin(endRad);
-    const large = range * f > 180 ? 1 : 0;
-    return `M ${x1} ${y1} A ${$8b62e546fdd14731$var$RING.R} ${$8b62e546fdd14731$var$RING.R} 0 ${large} 1 ${x2} ${y2}`;
+function $8b62e546fdd14731$export$3203edd9e5edd663(seconds) {
+    const s = Math.max(0, Math.round(seconds));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
-function $8b62e546fdd14731$var$ringBgArc() {
-    return $8b62e546fdd14731$var$ringArc(1);
-}
-// ---------- Formatting helpers ----------
-function $8b62e546fdd14731$var$formatAge(s) {
-    const d = Math.floor(s / 86400);
-    const h = Math.floor(s % 86400 / 3600);
-    return `${d}d ${h}h`;
-}
-function $8b62e546fdd14731$var$formatSession(s) {
-    return `${Math.floor(s / 60)}m ${s % 60}s`;
-}
-const $8b62e546fdd14731$var$DISABLED_COLOR = "var(--disabled-text-color, #9e9e9e)";
-function $8b62e546fdd14731$var$batteryColor(pct) {
-    if (pct <= 0) return $8b62e546fdd14731$var$DISABLED_COLOR;
-    if (pct > 50) return "#4caf50";
-    if (pct > 20) return "#ff9800";
-    return "#f44336";
-}
-function $8b62e546fdd14731$var$headColor(pct) {
-    if (pct <= 0) return $8b62e546fdd14731$var$DISABLED_COLOR;
-    if (pct > 30) return "#3f51b5";
-    if (pct > 15) return "#ff9800";
-    return "#f44336";
-}
-function $8b62e546fdd14731$var$cleaningColor(remaining) {
-    if (remaining <= 0) return $8b62e546fdd14731$var$DISABLED_COLOR;
-    if (remaining > 15) return "#00bcd4";
-    if (remaining > 5) return "#ff9800";
-    return "#f44336";
+// Above `ok` all is well, above `low` it is time to think of it.
+function $8b62e546fdd14731$var$level(value, ok, low) {
+    if (value > ok) return "ok";
+    return value > low ? "warn" : "bad";
 }
 // ---------- SVG Icon paths ----------
 const $8b62e546fdd14731$var$ICONS = {
-    speed: 'M12 16a3 3 0 0 1-2.12-.88L4.93 10.2a8 8 0 1 1 14.14 0l-4.95 4.95A3 3 0 0 1 12 16zm0-12a6 6 0 0 0-4.24 10.24L12 18.49l4.24-4.25A6 6 0 0 0 12 4z',
-    current: 'M7 2v11h3v9l7-12h-4l4-8z',
-    clock: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z',
-    calendar: 'M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14z',
-    clean: 'M16 11h-1V3a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v8H8a5 5 0 0 0-5 5v5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-5a5 5 0 0 0-5-5z',
-    counter: 'M4 4h16v16H4V4zm2 2v12h12V6H6zm3 3h2v2H9V9zm0 4h6v2H9v-2zm4-4h2v2h-2V9z',
-    signal: 'M12 6c3.33 0 6 2.67 6 6h2c0-4.42-3.58-8-8-8S4 7.58 4 12h2c0-3.33 2.67-6 6-6zm0 4c1.1 0 2 .9 2 2h2a4 4 0 0 0-8 0h2c0-1.1.9-2 2-2zm-1 4h2v2h-2z',
-    firmware: 'M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6z',
-    lock: 'M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zM9 8V6a3 3 0 0 1 6 0v2H9z',
-    charge: 'M15.67 4H14V2h-4v2H8.33A1.33 1.33 0 0 0 7 5.33v15.34C7 21.4 7.6 22 8.33 22h7.34c.74 0 1.33-.6 1.33-1.33V5.33C17 4.6 16.4 4 15.67 4zM11 20v-5.5H9L13 7v5.5h2L11 20z',
-    bluetooth: 'M17.71 7.71L12 2h-1v7.59L6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29 4.3-4.29zM13 5.83l1.88 1.88L13 9.59V5.83zm1.88 10.46L13 18.17v-3.76l1.88 1.88z',
-    lan_connect: 'M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z',
-    lan_disconnect: 'M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM17 7h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z',
+    battery: 'M15.67 4H14V2h-4v2H8.33A1.33 1.33 0 0 0 7 5.33v15.34C7 21.4 7.6 22 8.33 22h7.34c.74 0 1.33-.6 1.33-1.33V5.33C17 4.6 16.4 4 15.67 4z',
+    battery_charging: 'M15.67 4H14V2h-4v2H8.33A1.33 1.33 0 0 0 7 5.33v15.34C7 21.4 7.6 22 8.33 22h7.34c.74 0 1.33-.6 1.33-1.33V5.33C17 4.6 16.4 4 15.67 4zM11 20v-5.5H9L13 7v5.5h2z',
     razor: 'M20 8C19.45 8 19 7.55 19 7C19 6.45 19.45 6 20 6V5H4V6C4.55 6 5 6.45 5 7C5 7.55 4.55 8 4 8H2V15H4C4.55 15 5 15.45 5 16C5 16.55 4.55 17 4 17V18H20V17C19.45 17 19 16.55 19 16C19 15.45 19.45 15 20 15H22V8H20M20 12H19V13H17V12H13.41C13.2 12.58 12.65 13 12 13S10.8 12.58 10.59 12H7V13H5V12H4V11H5V10H7V11H10.59C10.8 10.42 11.35 10 12 10S13.2 10.42 13.41 11H17V10H19V11H20V12Z',
-    droplet: 'M12 2c0 0-6 7.34-6 11a6 6 0 0 0 12 0c0-3.66-6-11-6-11zm0 15a3 3 0 0 1-3-3c0-.55.45-1 1-1s1 .45 1 1a1 1 0 0 0 1 1c.55 0 1 .45 1 1s-.45 1-1 1z',
-    motor: 'M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.48 2.54l2.6 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V2.05c-5.06.5-9 4.76-9 9.95 0 5.52 4.47 10 9.99 10 3.31 0 6.24-1.61 8.06-4.09l-2.6-1.53A6.95 6.95 0 0 1 12 19z',
-    charges: 'M15.67 4H14V2h-4v2H8.33A1.33 1.33 0 0 0 7 5.33v15.34C7 21.4 7.6 22 8.33 22h7.34c.74 0 1.33-.6 1.33-1.33V5.33C17 4.6 16.4 4 15.67 4z',
+    droplet: 'M12 2S6 9.3 6 13.5a6 6 0 0 0 12 0C18 9.3 12 2 12 2z',
+    tune: 'M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z',
+    lock: 'M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zM9 8V6a3 3 0 0 1 6 0v2H9z',
     alert: 'M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z',
     close: 'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
-    engine_off: 'M11 8h2v4.17l2 2V8h4v6.17l1.78 1.78c.14-.62.22-1.27.22-1.95 0-4.42-3.58-8-8-8-1.57 0-3.03.47-4.25 1.26L11 9.43V8zM2.81 2.81L1.39 4.22 5.17 8H3v8h4v4h6v-4h.17l4.61 4.61 1.41-1.41L2.81 2.81zM11 18H9v-4H7v-4h.17l3.83 3.83V18z',
-    spray: 'M12 2L8 6v2h8V6l-4-4zm-2 5V6.5l2-2 2 2V7h-4zm-3 4h10v9H7v-9zm2 2v5h6v-5H9z',
-    thermometer: 'M15 13V5c0-1.66-1.34-3-3-3S9 3.34 9 5v8c-1.21.91-2 2.37-2 4 0 2.76 2.24 5 5 5s5-2.24 5-5c0-1.63-.79-3.09-2-4zm-4-8c0-.55.45-1 1-1s1 .45 1 1v3h-2V5z',
-    plug_off: 'M12 2c-1.1 0-2 .9-2 2v2H8v5c0 2.21 1.79 4 4 4s4-1.79 4-4V6h-2V4c0-1.1-.9-2-2-2zm0 14c-4 0-6 2-6 4v1h12v-1c0-2-2-4-6-4z'
-};
-const $8b62e546fdd14731$var$PRESSURE_COLORS = {
-    no_contact: "var(--disabled-text-color, #9e9e9e)",
-    too_low: "#42a5f5",
-    optimal: "#4caf50",
-    too_high: "#f44336"
-};
-const $8b62e546fdd14731$var$SPEED_COLORS = {
-    none: "var(--disabled-text-color, #9e9e9e)",
-    optimal: "#4caf50",
-    too_fast: "#ff9800"
+    check: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 14.5-4.5-4.5 1.41-1.41L10 13.67l7.09-7.09L18.5 8z',
+    circle_motion: 'M12 4V1L8 5l4 4V6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z',
+    stroke_motion: 'M7 8 3 12l4 4v-3h10v3l4-4-4-4v3H7z',
+    hand: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zM8 11h8v2H8z',
+    bluetooth: 'M17.71 7.71L12 2h-1v7.59L6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29 4.3-4.29zM13 5.83l1.88 1.88L13 9.59V5.83zm1.88 10.46L13 18.17v-3.76l1.88 1.88z',
+    lan_connect: 'M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z',
+    bolt: 'M13 2 3 14h9l-1 8 10-12h-9z',
+    shaver: 'M7.5 1h9A4.5 4.5 0 0 1 21 5.5a5.5 5.5 0 0 1-5.5 5.5h-7A5.5 5.5 0 0 1 3 5.5 4.5 4.5 0 0 1 7.5 1zM7.8 3.4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM16.2 3.4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM12 5.6a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM8.5 12.5h7l-.6 8a2.5 2.5 0 0 1-2.5 2.5h-.8a2.5 2.5 0 0 1-2.5-2.5z',
+    oneblade: 'M6 2h12v2h-1.5l-1 3.5h-7L7.5 4H6zM9.3 8.5h5.4l1 5.5-1 7a2 2 0 0 1-2 1.7h-1.4a2 2 0 0 1-2-1.7l-1-7z'
 };
 class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$export$3f2f9f5909897157) {
     // ---------- Translation helper ----------
@@ -861,8 +891,13 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
         }
         // Timer management
         const activity = this._stateVal("activity", "off");
-        if (activity === "shaving" && !this._timer) this._startTimer();
-        else if (activity !== "shaving" && this._timer) this._stopTimer();
+        if (activity === "shaving") {
+            this._startTimer();
+            // Between two reports the card counts on by itself.
+            const reported = this._numState("shaving_time", 0);
+            if (reported !== this._reported) this._elapsed = reported;
+            this._reported = reported;
+        } else this._stopTimer();
         this.requestUpdate();
     }
     get hass() {
@@ -882,7 +917,21 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
         if (this._hass) this._entities = this._findEntities(this._hass, config.device_id);
     }
     getCardSize() {
-        return 6;
+        if (!this._hass || !this._entities) return 4;
+        const mode = this._view().mode;
+        if ([
+            "shaving",
+            "charging",
+            "cleaning"
+        ].includes(mode)) return 7;
+        return mode === "connecting" || this.config.compact ? 4 : 9;
+    }
+    getGridOptions() {
+        return {
+            columns: 12,
+            min_columns: 6,
+            rows: "auto"
+        };
     }
     // ---------- Entity discovery ----------
     _findEntities(hass, deviceId) {
@@ -905,7 +954,11 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
             const entity = allEntities[entityId];
             if (!deviceIds.has(entity.device_id)) continue;
             const tKey = entity.translation_key;
-            if (tKey && $8b62e546fdd14731$var$TRANSLATION_KEY_MAP[tKey]) found[$8b62e546fdd14731$var$TRANSLATION_KEY_MAP[tKey]] = entity.entity_id;
+            if (tKey && $8b62e546fdd14731$var$TRANSLATION_KEY_MAP[tKey]) {
+                // The mode is read from the select: its attributes carry the limits.
+                if (tKey === "shaving_mode" && !entityId.startsWith("select.")) continue;
+                found[$8b62e546fdd14731$var$TRANSLATION_KEY_MAP[tKey]] = entity.entity_id;
+            }
             const state = hass.states[entity.entity_id];
             if (!found.battery && state?.attributes?.device_class === "battery") found.battery = entity.entity_id;
         }
@@ -930,7 +983,7 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
     // ---------- Timer ----------
     _startTimer() {
         if (this._timer) return;
-        this._elapsed = this._numState("shaving_time", 0);
+        this._elapsed = this._reported = this._numState("shaving_time", 0);
         this._timer = setInterval(()=>{
             this._elapsed++;
             this.requestUpdate();
@@ -940,6 +993,7 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
         if (this._timer) {
             clearInterval(this._timer);
             this._timer = null;
+            this._elapsed = null;
         }
     }
     // ---------- More-info event ----------
@@ -964,9 +1018,100 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
             }
         }));
     }
-    // ---------- SVG icon helper ----------
-    _svgIcon(name) {
-        return (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`<path d="${$8b62e546fdd14731$var$ICONS[name] || ''}"/>`;
+    // ---------- Helpers ----------
+    get _isOneBlade() {
+        return !!this._entities?.speed;
+    }
+    _path(name) {
+        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${$8b62e546fdd14731$var$ICONS[name]}"/></svg>`;
+    }
+    // An icon filled up to the given percentage; top and bottom are the drawing's edges.
+    _levelIcon(name, pct, top, bottom) {
+        const y = bottom - (bottom - top) * Math.max(0, Math.min(100, pct)) / 100;
+        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs>${(0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`<clipPath id="level-${name}"><rect x="0" y="${y}" width="24" height="24"/></clipPath>`}</defs>
+        <path class="level-rest" fill-rule="evenodd" d="${$8b62e546fdd14731$var$ICONS[name]}"/>
+        <path fill-rule="evenodd" d="${$8b62e546fdd14731$var$ICONS[name]}" clip-path="url(#level-${name})"/>
+      </svg>`;
+    }
+    _number(value, digits = 0) {
+        const lang = this._hass?.locale?.language || this._hass?.language || "en";
+        return new Intl.NumberFormat(lang, {
+            maximumFractionDigits: digits
+        }).format(value);
+    }
+    _percent(value) {
+        return value === null ? "\u2013" : `${Math.round(value)} %`;
+    }
+    // The number of cleanings left. Never rounded up: 1.8 is not 2 cleanings.
+    _cleanings(value) {
+        return value < 10 ? this._number(Math.floor(value * 10) / 10, 1) : this._number(Math.floor(value));
+    }
+    // Attributes of an entity, also while its state is unknown.
+    _attr(key, name, fallback) {
+        const value = Number(this._entity(key)?.attributes?.[name]);
+        return Number.isFinite(value) && value > 0 ? value : fallback;
+    }
+    // ---------- State ----------
+    // What the card shows, worked out once per render.
+    _view() {
+        const activity = this._stateVal("activity", "off");
+        const battery = this._numState("battery", null);
+        if (activity === "initializing") // The shaver reconnects many times a day: keep the last values in place.
+        return {
+            mode: battery === null ? "connecting" : "idle",
+            state: "state_connecting"
+        };
+        if (activity === "charging") {
+            const full = this._stateVal("charging_status") === "full_charge";
+            return {
+                mode: "charging",
+                state: full ? "state_full" : "state_charging",
+                tone: "good",
+                full: full
+            };
+        }
+        if (activity === "cleaning") return {
+            mode: "cleaning",
+            state: "state_cleaning",
+            tone: "active"
+        };
+        if (activity === "locked") return {
+            mode: "locked",
+            state: "state_locked"
+        };
+        if (activity === "shaving") {
+            const load = this._stateVal("handle_load_type");
+            const attachment = $8b62e546fdd14731$var$OTHER_ATTACHMENTS.has(load) ? load : null;
+            // An attachment the shaver cannot name comes without pressure readings.
+            const unnamed = load === "undefined" && !this._numState("pressure", 0);
+            let coach = null;
+            if (this._isOneBlade) coach = "speed";
+            else if (this._entities?.pressure_state && !attachment && !unnamed) coach = "pressure";
+            const verdict = coach && this._stateVal(coach === "speed" ? "speed_verdict" : "pressure_state");
+            const view = {
+                mode: "shaving",
+                state: "state_shaving",
+                tone: "active",
+                attachment: attachment,
+                coach: coach,
+                verdict: verdict
+            };
+            if (verdict === "too_high") Object.assign(view, {
+                state: "pressure_too_high",
+                tone: "bad"
+            });
+            if (verdict === "too_fast") Object.assign(view, {
+                state: "speed_too_fast",
+                tone: "warn"
+            });
+            return view;
+        }
+        return {
+            mode: "idle",
+            state: "state_standby"
+        };
     }
     // ---------- Main render ----------
     render() {
@@ -976,83 +1121,298 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
             if (hass && config?.device_id) this._entities = this._findEntities(hass, config.device_id);
             if (!this._entities) return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<ha-card><div class="unavailable">${this._t("config_no_device")}</div></ha-card>`;
         }
-        const activity = this._stateVal("activity", "off");
+        const view = this._view();
         return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
       <ha-card>
-        ${this._renderHeader()}
-        ${this._renderNotifications()}
-        ${this._renderChips()}
-        <div class="visual-area">
-          ${this._renderGauge(activity)}
-        </div>
-        <div class="divider"></div>
-        ${this._renderStats(activity)}
+        ${this._renderHeader(view)}
+        ${view.mode === "connecting" ? this._renderConnecting() : (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
+          ${this._renderChips(view)}
+          ${this._renderHints(view)}
+          ${this._showsDevice(view) ? (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`${this._renderDevice(view)}${this._renderLastShave()}` : ''}
+          ${view.mode === "shaving" ? this._renderShaving(view) : ''}
+          ${view.mode === "charging" ? this._renderCharging(view) : ''}
+          ${view.mode === "cleaning" ? this._renderCleaning() : ''}
+        `}
       </ha-card>
     `;
     }
     // ---------- Header ----------
-    _renderHeader() {
+    _renderHeader(view) {
         const device = this._hass.devices?.[this.config.device_id];
         const model = device?.model || "";
         // Default the header to the device's name (HA user-rename wins, then the
         // integration-provided friendly_name) so the card matches what the device
         // is actually called; fall back to the generic title only when unnamed.
         const name = this.config.title || device?.name_by_user || device?.name || this._t("default_title");
-        const showModel = this.config.show_model !== false;
-        const espEntity = this._entity("esp_bridge_alive");
-        const espConnected = espEntity ? espEntity.state === "on" : false;
-        const bleEntity = this._entity("shaver_ble_connected");
-        const bleConnected = bleEntity ? bleEntity.state === "on" : false;
+        // "OneBlade QP4530" already says "Philips QP4530".
+        const showModel = this.config.show_model !== false && model && !name.toLowerCase().includes(model.split(" ").pop().toLowerCase());
+        const openActivity = ()=>this._fireMoreInfo(this._entities?.activity);
         return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
       <div class="card-header">
-        <div class="header-title" @click="${()=>this._fireMoreInfo(this._entities?.activity)}">
-          <h2>${name}</h2>
-          ${showModel && model ? (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<span class="header-sub">${model}</span>` : ''}
+        <div class="header-main">
+          <span class="header-icon ${view.tone || ''}">
+            ${this._path(this._isOneBlade ? "oneblade" : "shaver")}
+            ${this._renderBadge("shaver_ble_connected", "bluetooth", "link")}
+            ${this._renderBadge("esp_bridge_alive", "lan_connect", "bridge")}
+          </span>
+          <button type="button" class="header-text" @click="${openActivity}">
+            <span class="header-name">${name}${showModel ? (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)` <span class="header-model">${model}</span>` : ''}</span>
+            <span class="header-state">${this._t(view.state)}</span>
+          </button>
         </div>
-        <div class="header-icons">
-          <svg class="conn-icon ${bleConnected ? '' : 'disconnected'}"
-               viewBox="0 0 24 24"
-               @click="${()=>this._fireMoreInfo(this._entities?.shaver_ble_connected)}">
-            <path d="${$8b62e546fdd14731$var$ICONS.bluetooth}"/>
+        <button type="button" class="icon-btn" aria-label="${this._t("open_device")}"
+                @click="${()=>this._navigateToDevice()}">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/>
           </svg>
-          ${espEntity ? (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-          <svg class="conn-icon ${espConnected ? '' : 'disconnected'}"
-               viewBox="0 0 24 24"
-               @click="${()=>this._fireMoreInfo(this._entities?.esp_bridge_alive)}">
-            <path d="${espConnected ? $8b62e546fdd14731$var$ICONS.lan_connect : $8b62e546fdd14731$var$ICONS.lan_disconnect}"/>
-          </svg>` : ''}
-          <svg class="more-info-btn" viewBox="0 0 24 24" fill="currentColor" stroke="none"
-               @click="${()=>this._navigateToDevice()}">
-            <circle cx="12" cy="5" r="1.5"/>
-            <circle cx="12" cy="12" r="1.5"/>
-            <circle cx="12" cy="19" r="1.5"/>
-          </svg>
-        </div>
+        </button>
       </div>
     `;
     }
-    // ---------- Notification banner ----------
-    _renderNotifications() {
-        const active = $8b62e546fdd14731$var$NOTIFICATIONS.filter((n)=>this._stateVal(n.key) === "on" && !this._dismissed?.has(n.key));
-        if (active.length === 0) return '';
+    // The link to the shaver at the top of the icon, the ESP32 bridge below it.
+    _renderBadge(key, icon, label) {
+        const entity = this._entity(key);
+        if (!entity) return '';
+        const on = entity.state === "on";
+        const text = this._t(`${label}_${on ? "connected" : "disconnected"}`);
         return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-      <div class="notification-banner">
-        ${active.map((n)=>(0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-          <div class="notification-item">
-            <svg viewBox="0 0 24 24"><path d="${$8b62e546fdd14731$var$ICONS.alert}"/></svg>
-            <span class="notification-text"
-                  @click="${()=>this._fireMoreInfo(this._entities?.[n.key])}"
-            >${this._t("notif_" + n.key)}</span>
-            <span class="notification-clear"
-                  @click="${(e)=>{
-                e.stopPropagation();
-                this._clearNotification(n.key);
-            }}">
-              <svg viewBox="0 0 24 24"><path d="${$8b62e546fdd14731$var$ICONS.close}"/></svg>
+      <button type="button" class="badge ${label} ${on ? '' : 'off'}" title="${text}" aria-label="${text}"
+              @click="${()=>this._fireMoreInfo(this._entities[key])}">
+        ${this._path(icon)}
+      </button>`;
+    }
+    // ---------- Chips ----------
+    _renderChips(view) {
+        const battery = this._numState("battery", null);
+        const head = this._numState("head_remaining", null);
+        const cleanings = this._entities?.cleaning_cycles_remaining ? this._numState("cleaning_cycles_remaining", null) : undefined;
+        const mode = this._stateVal("shaving_mode");
+        const batteryLevel = battery === null ? "off" : $8b62e546fdd14731$var$level(battery, 50, 20);
+        const headLevel = head === null ? "off" : $8b62e546fdd14731$var$level(head, 30, 15);
+        const chips = [
+            {
+                key: "battery",
+                label: "chip_battery",
+                value: this._percent(battery),
+                tone: view.mode === "charging" || batteryLevel === "ok" ? "good" : batteryLevel,
+                alert: batteryLevel === "bad" && view.mode !== "charging",
+                icon: view.mode === "charging" ? this._path("battery_charging") : this._levelIcon("battery", battery ?? 0, 2, 22)
+            },
+            {
+                key: "head_remaining",
+                label: this._isOneBlade ? "chip_blade" : "chip_head",
+                value: this._percent(head),
+                tone: headLevel === "ok" ? "active" : headLevel,
+                alert: headLevel === "bad",
+                icon: this._levelIcon("razor", head ?? 0, 5, 18)
+            }
+        ];
+        // While shaving the mode matters, not the cartridge.
+        if (view.mode === "shaving" && mode) chips.push({
+            key: "shaving_mode",
+            label: "chip_mode",
+            value: this._t(`mode_${mode}`),
+            tone: "active",
+            icon: this._path("tune")
+        });
+        else if (cleanings !== undefined) {
+            const cleaningLevel = cleanings === null ? "off" : $8b62e546fdd14731$var$level(cleanings, 15, 5);
+            chips.push({
+                key: "cleaning_cycles_remaining",
+                label: "chip_clean",
+                value: cleanings === null ? "\u2013" : this._cleanings(cleanings),
+                tone: cleaningLevel === "ok" ? "active" : cleaningLevel,
+                alert: cleaningLevel === "bad",
+                icon: this._path("droplet")
+            });
+        }
+        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
+      <div class="chips-row">
+        ${chips.map((c)=>(0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
+          <button type="button" class="chip ${c.alert ? 'alert' : ''}"
+                  @click="${()=>this._fireMoreInfo(this._entities?.[c.key])}">
+            <span class="chip-icon ${c.tone}">${c.icon}</span>
+            <span class="chip-text">
+              <span class="chip-label">${this._t(c.label)}</span>
+              <span class="chip-value">${c.value}</span>
             </span>
-          </div>
+          </button>
         `)}
       </div>
+    `;
+    }
+    // ---------- Hints: what the shaver reports, or that it is ready ----------
+    _renderHints(view) {
+        const active = $8b62e546fdd14731$var$NOTIFICATIONS.filter((n)=>this._stateVal(n.key) === "on" && !this._dismissed?.has(n.key));
+        const rows = active.map((n)=>({
+                icon: n.icon,
+                tone: n.tone,
+                title: this._t("notif_" + n.key),
+                entity: n.key,
+                dismiss: ()=>this._clearNotification(n.key)
+            }));
+        if (view.mode === "locked") rows.unshift({
+            icon: "lock",
+            title: this._t("locked_title"),
+            sub: this._t("locked_sub"),
+            entity: "activity"
+        });
+        if (view.mode === "idle") {
+            const cleanings = this._numState("cleaning_cycles_remaining", null);
+            if (cleanings !== null && cleanings < $8b62e546fdd14731$var$CARTRIDGE_LOW) rows.push({
+                icon: "droplet",
+                tone: "warn",
+                title: this._t("cartridge_low"),
+                entity: "cleaning_cycles_remaining",
+                sub: this._t("cartridge_left").replace("{n}", this._cleanings(cleanings))
+            });
+            if (this.config.compact) {
+                const ready = this._readyRow();
+                if (!rows.length) rows.push(ready);
+                else if (!rows[0].sub && rows[0].tone !== "bad") rows[0].sub = ready.title;
+            }
+        }
+        if (!rows.length) return '';
+        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<div class="hints">${rows.map((row)=>this._renderHint(row))}</div>`;
+    }
+    _readyRow() {
+        const battery = this._numState("battery", null);
+        const shaves = this._numState("remaining_shaves", null);
+        const low = battery !== null && battery <= 20;
+        let title = this._t("ready_plain");
+        if (shaves !== null) {
+            if (shaves < 1) title = this._t("ready_empty");
+            else if (shaves < 2) title = this._t("ready_shaves_one");
+            else title = this._t("ready_shaves").replace("{n}", this._number(shaves));
+        } else if (low) title = this._t("ready_empty");
+        const warn = low || shaves !== null && shaves < 1;
+        return {
+            title: title,
+            sub: this._lastShave(),
+            entity: this._entities?.remaining_shaves ? "remaining_shaves" : "battery",
+            icon: warn ? "battery" : "check",
+            tone: warn ? "warn" : battery === null ? undefined : "good"
+        };
+    }
+    // When the last shave was, how long it took and, if recorded, its course.
+    // Without a record the shaver's own counters have to do; they lag behind.
+    _lastShaveData() {
+        const ended = new Date(this._stateVal("last_shave") ?? NaN);
+        if (isNaN(ended)) return {
+            days: this._numState("days_last_used", null),
+            seconds: this._numState("shaving_time", 0),
+            segments: []
+        };
+        const midnight = (date)=>new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        const { duration: duration, segments: segments } = this._entity("last_shave").attributes;
+        return {
+            // Rounded: a day with a clock change is not 24 hours long.
+            days: Math.max(0, Math.round((midnight(new Date()) - midnight(ended)) / 86400000)),
+            seconds: duration || 0,
+            segments: Array.isArray(segments) ? segments : []
+        };
+    }
+    _when(days, prefix) {
+        if (days === null) return null;
+        if (days === 0) return this._t(`${prefix}_today`);
+        if (days === 1) return this._t(`${prefix}_yesterday`);
+        return this._t(`${prefix}_days`).replace("{n}", this._number(days));
+    }
+    // "Last used 3 days ago · 4:12", with whatever of it is known.
+    _lastShave() {
+        const { days: days, seconds: seconds } = this._lastShaveData();
+        const when = this._when(days, "last");
+        if (!when && !seconds) return null;
+        return [
+            when || this._t("last_shave"),
+            seconds ? $8b62e546fdd14731$export$3203edd9e5edd663(seconds) : null
+        ].filter(Boolean).join(" \xb7 ");
+    }
+    _renderHint({ icon: icon, tone: tone, title: title, sub: sub, entity: entity, dismiss: dismiss }) {
+        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
+      <div class="hint ${tone || ''}">
+        <button type="button" class="hint-main" @click="${()=>this._fireMoreInfo(this._entities?.[entity])}">
+          <span class="hint-icon">${this._path(icon)}</span>
+          <span class="hint-text">
+            <span class="hint-title">${title}</span>
+            ${sub ? (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<span class="hint-sub">${sub}</span>` : ''}
+          </span>
+        </button>
+        ${dismiss ? (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
+          <button type="button" class="icon-btn" aria-label="${this._t("dismiss")}" @click="${dismiss}">
+            ${this._path("close")}
+          </button>` : ''}
+      </div>
+    `;
+    }
+    // ---------- Not in use: the device and the last shave ----------
+    _showsDevice(view) {
+        return !this.config.compact && (view.mode === "idle" || view.mode === "locked");
+    }
+    _renderDevice(view) {
+        const battery = this._numState("battery", null);
+        const shaves = this._numState("remaining_shaves", null);
+        let text = {
+            label: "device_battery",
+            value: this._percent(battery)
+        };
+        if (shaves !== null) {
+            const few = shaves < 2;
+            text = {
+                label: "device_lasts",
+                value: shaves < 1 ? "< 1" : this._number(shaves),
+                unit: few ? "device_shave" : "device_shaves"
+            };
+        }
+        const tone = {
+            ok: "good",
+            warn: "warn",
+            bad: "bad"
+        }[$8b62e546fdd14731$var$level(battery ?? 0, 50, 20)];
+        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
+      <button type="button" class="device"
+              @click="${()=>this._fireMoreInfo(this._entities?.[shaves === null ? "battery" : "remaining_shaves"])}">
+        <svg class="${tone}" viewBox="${0, $94d70463f8d699a9$export$53db54f65cfa9d2f}" aria-hidden="true">
+          ${(0, $94d70463f8d699a9$export$3b21a4060d0b8bf)({
+            oneblade: this._isOneBlade,
+            battery: battery,
+            locked: view.mode === "locked",
+            clean: this._stateVal("notification_clean_reminder") === "on"
+        })}
+        </svg>
+        <span>
+          <span class="sub">${this._t(text.label)}</span>
+          <span class="device-value">${text.value}</span>
+          ${text.unit ? (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<span class="device-unit">${this._t(text.unit)}</span>` : ''}
+        </span>
+      </button>
+    `;
+    }
+    _renderLastShave() {
+        const { days: days, seconds: seconds, segments: segments } = this._lastShaveData();
+        const when = this._when(days, "when");
+        if (!when && !seconds) return '';
+        const total = segments.reduce((sum, [, s])=>sum + s, 0);
+        const known = segments.reduce((sum, [state, s])=>sum + (state === "unknown" ? 0 : s), 0);
+        const shares = Object.entries($8b62e546fdd14731$var$COURSE).map(([state, look])=>({
+                ...look,
+                percent: Math.round(100 * segments.reduce((sum, [of, s])=>sum + (of === state ? s : 0), 0) / known)
+            })).filter((share)=>share.percent > 0);
+        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
+      <button type="button" class="last" @click="${()=>this._fireMoreInfo(this._entities?.last_shave ?? this._entities?.shaving_time)}">
+        <span class="last-head">
+          <span class="hint-title">${this._t("last_shave")}${seconds ? ` \xb7 ${$8b62e546fdd14731$export$3203edd9e5edd663(seconds)}` : ''}</span>
+          <span class="sub">${when}</span>
+        </span>
+        ${total > 0 ? (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
+          <span class="course" aria-hidden="true">
+            ${segments.map(([state, s])=>(0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<span class="${$8b62e546fdd14731$var$COURSE[state]?.tone || ''}" style="flex-grow:${s}"></span>`)}
+          </span>
+          <span class="shares">
+            ${shares.map((share)=>(0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
+              <span class="share ${share.tone}">${this._t(this._isOneBlade && share.speedLabel || share.label)} ${this._percent(share.percent)}</span>`)}
+          </span>` : ''}
+      </button>
     `;
     }
     _clearNotification(key) {
@@ -1069,210 +1429,157 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
             } : {}
         });
     }
-    // ---------- Chips row ----------
-    _renderChips() {
-        const bat = this._numState("battery", 0);
-        const bc = $8b62e546fdd14731$var$batteryColor(bat);
-        const head = this._numState("head_remaining", 0);
-        const hc = $8b62e546fdd14731$var$headColor(head);
-        const clean = this._numState("cleaning_cycles_remaining", 0);
-        const cc = $8b62e546fdd14731$var$cleaningColor(clean);
-        const activity = this._stateVal("activity", "off");
-        const bg = $8b62e546fdd14731$var$ringBgArc();
-        const tiles = [
-            {
-                key: "battery",
-                label: this._t("chip_battery"),
-                value: `${bat}%`,
-                frac: bat / 100,
-                color: bc,
-                icon: activity === "charging" ? $8b62e546fdd14731$var$ICONS.charge : $8b62e546fdd14731$var$ICONS.charges,
-                entity: this._entities?.battery
-            },
-            {
-                key: "head",
-                label: this._t("chip_head"),
-                value: `${Math.round(head)}%`,
-                frac: head / 100,
-                color: hc,
-                icon: $8b62e546fdd14731$var$ICONS.razor,
-                entity: this._entities?.head_remaining
-            }
+    // ---------- Connecting, before the first values ----------
+    _renderConnecting() {
+        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
+      <div class="connecting">
+        <span class="connecting-ring"></span>
+        <span class="connecting-ring"></span>
+        <span class="connecting-ring"></span>
+        ${this._path("bluetooth")}
+      </div>
+    `;
+    }
+    // ---------- Shaving ----------
+    _renderShaving(view) {
+        const time = $8b62e546fdd14731$export$3203edd9e5edd663(this._elapsed ?? this._numState("shaving_time", 0));
+        if (!view.coach) return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
+        <div class="time-only">
+          ${view.attachment ? (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<div class="verdict">${this._t(`load_${view.attachment}`)}</div>` : ''}
+          <div class="time">${time}</div>
+        </div>`;
+        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
+      ${view.coach === "speed" ? this._renderSpeed(view, time) : this._renderPressure(view, time)}
+      ${view.coach === "pressure" && this._entities?.motion_type ? this._renderMotion() : (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<div class="spacer"></div>`}
+    `;
+    }
+    _renderPressure(view, time) {
+        // The limits belong to the mode the shaver is in.
+        const base = this._attr("shaving_mode", "pressure_base_value", $8b62e546fdd14731$var$PRESSURE_LIMITS.base);
+        const low = this._attr("shaving_mode", "pressure_limit_low", $8b62e546fdd14731$var$PRESSURE_LIMITS.low);
+        const high = this._attr("shaving_mode", "pressure_limit_high", $8b62e546fdd14731$var$PRESSURE_LIMITS.high);
+        const verdict = view.verdict || "no_contact";
+        return this._renderGauge({
+            value: this._numState("pressure", 0),
+            max: high * $8b62e546fdd14731$var$PRESSURE_SCALE,
+            zones: [
+                {
+                    to: base,
+                    key: "no_contact",
+                    tone: "off"
+                },
+                {
+                    to: low,
+                    key: "too_low",
+                    tone: "active"
+                },
+                {
+                    to: high,
+                    key: "optimal",
+                    tone: "good"
+                },
+                {
+                    to: high * $8b62e546fdd14731$var$PRESSURE_SCALE,
+                    key: "too_high",
+                    tone: "bad"
+                }
+            ],
+            verdict: verdict,
+            label: this._t(`pressure_${verdict}`),
+            time: time,
+            edges: [
+                "gauge_low",
+                "gauge_high"
+            ],
+            entity: "pressure"
+        });
+    }
+    _renderSpeed(view, time) {
+        const limit = this._attr("speed", "threshold_high", $8b62e546fdd14731$var$SPEED_LIMIT);
+        const verdict = view.verdict || "none";
+        return this._renderGauge({
+            value: this._numState("speed", 0),
+            max: limit * $8b62e546fdd14731$var$SPEED_SCALE,
+            zones: [
+                {
+                    to: limit,
+                    key: "optimal",
+                    tone: "good"
+                },
+                {
+                    to: limit * $8b62e546fdd14731$var$SPEED_SCALE,
+                    key: "too_fast",
+                    tone: "warn"
+                }
+            ],
+            verdict: verdict,
+            label: this._t(`speed_${verdict}`),
+            time: time,
+            edges: [
+                "gauge_slow",
+                "gauge_fast"
+            ],
+            entity: "speed"
+        });
+    }
+    // A half circle of zones with a marker on it, the verdict and the time inside.
+    _renderGauge({ value: value, max: max, zones: zones, verdict: verdict, label: label, time: time, edges: edges, entity: entity }) {
+        const [cx, cy, r] = [
+            140,
+            134,
+            112
         ];
-        if (this._entities?.cleaning_cycles_remaining) tiles.push({
-            key: "cleaning",
-            label: this._t("chip_clean"),
-            value: clean.toFixed(0),
-            frac: clean / 30,
-            color: cc,
-            icon: $8b62e546fdd14731$var$ICONS.droplet,
-            entity: this._entities.cleaning_cycles_remaining
+        const angle = (v)=>180 + 180 * Math.max(0, Math.min(1, v / max));
+        // The color follows the verdict, the position the reading.
+        const tone = zones.find((z)=>z.key === verdict)?.tone || "off";
+        const mark = $8b62e546fdd14731$var$pointOn(cx, cy, r, angle(value));
+        let from = 0;
+        const arcs = zones.map((zone, i)=>{
+            const start = angle(from) + (i ? 1.3 : 0);
+            const end = angle(zone.to) - (i < zones.length - 1 ? 1.3 : 0);
+            from = zone.to;
+            return (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`<path class="zone ${zone.tone} ${zone.key === verdict ? 'current' : ''}" d="${$8b62e546fdd14731$var$arcPath(cx, cy, r, start, Math.max(start, end))}"/>`;
         });
         return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-      <div class="chips-row">
-        ${tiles.map((t)=>(0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-          <div class="chip" @click="${()=>this._fireMoreInfo(t.entity)}">
-            <div class="chip-icon">
-              <svg class="chip-ring-svg" viewBox="0 0 36 36">
-                <path d="${bg}" fill="none" stroke="var(--ps-track)" stroke-width="${$8b62e546fdd14731$var$RING.SW}" stroke-linecap="round"/>
-                <path d="${$8b62e546fdd14731$var$ringArc(t.frac)}" fill="none" stroke="${t.color}" stroke-width="${$8b62e546fdd14731$var$RING.SW}" stroke-linecap="round"/>
-              </svg>
-              <svg class="chip-ring-icon" viewBox="0 0 24 24" fill="${t.color}">
-                <path d="${t.icon}"/>
-              </svg>
-            </div>
-            <span class="chip-label">${t.label}</span>
-            <span class="chip-value" style="color:${t.color}">${t.value}</span>
-          </div>
-        `)}
-      </div>
-    `;
-    }
-    // ---------- Device type ----------
-    get _isOneBlade() {
-        return !!this._entities?.speed;
-    }
-    // ---------- Gauge ----------
-    _renderGauge(activity) {
-        if (activity === "initializing") return this._renderInitializing();
-        if (activity === "shaving") return this._isOneBlade ? this._renderSpeedGauge() : this._renderPressureGauge();
-        if (activity === "cleaning") return this._renderCleaningGauge();
-        if (activity === "charging") return this._renderChargingBattery();
-        if (activity === "locked") return this._renderBatteryGauge("gauge_locked");
-        return this._renderBatteryGauge();
-    }
-    _renderInitializing() {
-        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-      <div class="init-wrap">
-        <div class="init-rings">
-          <div class="init-ring init-ring-1"></div>
-          <div class="init-ring init-ring-2"></div>
-          <div class="init-ring init-ring-3"></div>
-          <div class="init-bt">
-            <svg viewBox="0 0 24 24" fill="var(--primary-color, #3b82f6)">
-              <path d="${$8b62e546fdd14731$var$ICONS.bluetooth}"/>
-            </svg>
-          </div>
-        </div>
-        <div class="init-label">${this._t("gauge_initializing")}</div>
-      </div>
-    `;
-    }
-    _renderPressureGauge() {
-        const { CX: cx, CY: cy, R: r, STROKE: st, PRESSURE_MAX: max } = $8b62e546fdd14731$var$GAUGE;
-        const pressure = this._numState("pressure", 0);
-        const pState = this._stateVal("pressure_state", "no_contact");
-        const elapsed = this._elapsed || this._numState("shaving_time", 0);
-        const tm = Math.floor(elapsed / 60);
-        const ts = elapsed % 60;
-        const timerStr = String(tm).padStart(2, "0") + ":" + String(ts).padStart(2, "0");
-        // The pressure reading can dip below zero; keep the needle on the dial.
-        const needleFrac = Math.max(0, Math.min(pressure / max, 0.99));
-        const nc = $8b62e546fdd14731$var$PRESSURE_COLORS[pState] || $8b62e546fdd14731$var$PRESSURE_COLORS.no_contact;
-        const { ZONE_BASE: base, ZONE_LOW: low, ZONE_HIGH: high } = $8b62e546fdd14731$var$GAUGE;
-        const separators = [
-            base,
-            low,
-            high
-        ].map((f)=>{
-            const inner = $8b62e546fdd14731$var$fracToXY(f, r - 12);
-            const outer = $8b62e546fdd14731$var$fracToXY(f, r + 12);
-            return (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`<line x1="${inner.x}" y1="${inner.y}" x2="${outer.x}" y2="${outer.y}" class="zone-separator"/>`;
-        });
-        const tip = $8b62e546fdd14731$var$fracToXY(needleFrac, r - 16);
-        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-      <div class="gauge-section">
-        <svg class="gauge-svg" width="${$8b62e546fdd14731$var$GAUGE_W}" height="186" viewBox="0 0 ${$8b62e546fdd14731$var$GAUGE_W} 186">
-          <!-- Track -->
-          <path d="${$8b62e546fdd14731$var$describeArc(0, 1)}" fill="none" stroke="var(--ps-track)" stroke-width="${st}" stroke-linecap="butt"/>
-          <!-- Zones -->
-          <path d="${$8b62e546fdd14731$var$describeArc(0, base)}" fill="none" stroke="var(--ps-track)" stroke-width="${st}" stroke-linecap="round" class="zone-arc"/>
-          <path d="${$8b62e546fdd14731$var$describeArc(base, low)}" fill="none" stroke="#42a5f5" stroke-width="${st}" class="zone-arc" opacity="0.5"/>
-          <path d="${$8b62e546fdd14731$var$describeArc(low, high)}" fill="none" stroke="#4caf50" stroke-width="${st}" class="zone-arc" opacity="0.65"/>
-          <path d="${$8b62e546fdd14731$var$describeArc(high, 1)}" fill="none" stroke="#ff9800" stroke-width="${st}" stroke-linecap="round" class="zone-arc" opacity="0.5"/>
-          <!-- Zone separators -->
-          ${separators}
-          <!-- Session timer -->
-          <text x="${cx}" y="${cy - 48}" text-anchor="middle" font-size="10" fill="var(--ps-text-dimmest)" font-family="inherit" letter-spacing="1.5">${this._t("gauge_session")}</text>
-          <text x="${cx}" y="${cy - 12}" text-anchor="middle" font-size="38" font-weight="700" fill="var(--primary-text-color, #fff)" font-family="'SF Mono','Menlo','Consolas',monospace" letter-spacing="1">${timerStr}</text>
-          <!-- Needle -->
-          <line x1="${cx}" y1="${cy + 10}" x2="${tip.x}" y2="${tip.y}" stroke="${nc}" stroke-width="6" class="needle-glow"/>
-          <line x1="${cx}" y1="${cy + 10}" x2="${tip.x}" y2="${tip.y}" stroke="${nc}" stroke-width="3" class="needle-line"/>
-          <!-- Hub -->
-          <circle cx="${cx}" cy="${cy + 10}" r="8" fill="var(--ps-card-bg)" stroke="var(--ps-border)" stroke-width="2"/>
-          <circle cx="${cx}" cy="${cy + 10}" r="4" fill="${nc}"/>
-          <!-- Edge labels -->
-          <text x="26" y="${cy + 28}" class="gauge-edge-label" text-anchor="start">${this._t("gauge_low")}</text>
-          <text x="${$8b62e546fdd14731$var$GAUGE_W - 26}" y="${cy + 28}" class="gauge-edge-label" text-anchor="end">${this._t("gauge_high")}</text>
+      <button type="button" class="gauge" @click="${()=>this._fireMoreInfo(this._entities?.[entity])}">
+        <svg viewBox="0 0 280 148" aria-hidden="true">
+          ${arcs}
+          <circle class="mark-edge" cx="${mark.x}" cy="${mark.y}" r="13"/>
+          <circle class="mark ${tone}" cx="${mark.x}" cy="${mark.y}" r="8.5"/>
         </svg>
-        <div class="pressure-label" style="color:${nc}">${this._t("pressure_" + pState) || "\u2014"}</div>
-        <div class="pressure-value">${pressure > 0 ? pressure : "\u2014"}</div>
-      </div>
+        <span class="gauge-center">
+          <span class="verdict ${tone}">${label}</span>
+          <span class="time">${time}</span>
+        </span>
+        <span class="gauge-edges"><span>${this._t(edges[0])}</span><span>${this._t(edges[1])}</span></span>
+      </button>
     `;
     }
-    _renderSpeedGauge() {
-        const { CX: cx, CY: cy, R: r, STROKE: st, SPEED_MAX: max, SPEED_ZONE_OPTIMAL: zoneOpt } = $8b62e546fdd14731$var$GAUGE;
-        const speed = this._numState("speed", 0);
-        const sState = this._stateVal("speed_verdict", "none");
-        const elapsed = this._elapsed || this._numState("shaving_time", 0);
-        const tm = Math.floor(elapsed / 60);
-        const ts = elapsed % 60;
-        const timerStr = String(tm).padStart(2, "0") + ":" + String(ts).padStart(2, "0");
-        const needleFrac = Math.min(speed / max, 0.99);
-        const nc = $8b62e546fdd14731$var$SPEED_COLORS[sState] || $8b62e546fdd14731$var$SPEED_COLORS.none;
-        const separator = (()=>{
-            const inner = $8b62e546fdd14731$var$fracToXY(zoneOpt, r - 12);
-            const outer = $8b62e546fdd14731$var$fracToXY(zoneOpt, r + 12);
-            return (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`<line x1="${inner.x}" y1="${inner.y}" x2="${outer.x}" y2="${outer.y}" class="zone-separator"/>`;
-        })();
-        const tip = $8b62e546fdd14731$var$fracToXY(needleFrac, r - 16);
-        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-      <div class="gauge-section">
-        <svg class="gauge-svg" width="${$8b62e546fdd14731$var$GAUGE_W}" height="186" viewBox="0 0 ${$8b62e546fdd14731$var$GAUGE_W} 186">
-          <!-- Track -->
-          <path d="${$8b62e546fdd14731$var$describeArc(0, 1)}" fill="none" stroke="var(--ps-track)" stroke-width="${st}" stroke-linecap="butt"/>
-          <!-- Zones -->
-          <path d="${$8b62e546fdd14731$var$describeArc(0, zoneOpt)}" fill="none" stroke="#4caf50" stroke-width="${st}" stroke-linecap="round" class="zone-arc" opacity="0.65"/>
-          <path d="${$8b62e546fdd14731$var$describeArc(zoneOpt, 1)}" fill="none" stroke="#ff9800" stroke-width="${st}" stroke-linecap="round" class="zone-arc" opacity="0.5"/>
-          <!-- Zone separator -->
-          ${separator}
-          <!-- Session timer -->
-          <text x="${cx}" y="${cy - 48}" text-anchor="middle" font-size="10" fill="var(--ps-text-dimmest)" font-family="inherit" letter-spacing="1.5">${this._t("gauge_session")}</text>
-          <text x="${cx}" y="${cy - 12}" text-anchor="middle" font-size="38" font-weight="700" fill="var(--primary-text-color, #fff)" font-family="'SF Mono','Menlo','Consolas',monospace" letter-spacing="1">${timerStr}</text>
-          <!-- Needle -->
-          <line x1="${cx}" y1="${cy + 10}" x2="${tip.x}" y2="${tip.y}" stroke="${nc}" stroke-width="6" class="needle-glow"/>
-          <line x1="${cx}" y1="${cy + 10}" x2="${tip.x}" y2="${tip.y}" stroke="${nc}" stroke-width="3" class="needle-line"/>
-          <!-- Hub -->
-          <circle cx="${cx}" cy="${cy + 10}" r="8" fill="var(--ps-card-bg)" stroke="var(--ps-border)" stroke-width="2"/>
-          <circle cx="${cx}" cy="${cy + 10}" r="4" fill="${nc}"/>
-          <!-- Edge labels -->
-          <text x="26" y="${cy + 28}" class="gauge-edge-label" text-anchor="start">${this._t("gauge_slow")}</text>
-          <text x="${$8b62e546fdd14731$var$GAUGE_W - 26}" y="${cy + 28}" class="gauge-edge-label" text-anchor="end">${this._t("gauge_fast")}</text>
-        </svg>
-        <div class="pressure-label" style="color:${nc}">${this._t("speed_" + sState) || "\u2014"}</div>
-        <div class="pressure-value">${speed > 0 ? speed : "\u2014"}</div>
-      </div>
-    `;
+    _renderMotion() {
+        const motion = this._stateVal("motion_type", "no_motion");
+        const look = {
+            small_circle: {
+                icon: "circle_motion",
+                tone: "good"
+            },
+            large_stroke: {
+                icon: "stroke_motion",
+                tone: "warn"
+            }
+        }[motion] || {
+            icon: "hand"
+        };
+        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<div class="hints">${this._renderHint({
+            ...look,
+            title: this._t(`motion_${motion}`),
+            sub: this._t(`motion_${motion}_sub`),
+            entity: "motion_type"
+        })}</div>`;
     }
-    _renderBatteryGauge(statusKey = "gauge_standby") {
-        const { CX: cx, CY: cy, STROKE: st } = $8b62e546fdd14731$var$GAUGE;
-        const bat = this._numState("battery", 0);
-        const bc = $8b62e546fdd14731$var$batteryColor(bat);
-        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-      <div class="gauge-section">
-        <svg class="gauge-svg" width="${$8b62e546fdd14731$var$GAUGE_W}" height="180" viewBox="0 0 ${$8b62e546fdd14731$var$GAUGE_W} 180">
-          <path d="${$8b62e546fdd14731$var$describeArc(0, 1)}" fill="none" stroke="var(--ps-track)" stroke-width="${st}" stroke-linecap="round"/>
-          <path d="${$8b62e546fdd14731$var$describeArc(0, bat / 100)}" fill="none" stroke="${bc}" stroke-width="${st}" stroke-linecap="round"/>
-          <text x="${cx}" y="${cy - 20}" text-anchor="middle" font-size="52" font-weight="700" fill="var(--primary-text-color, #fff)" font-family="inherit" letter-spacing="-2">${bat}%</text>
-          <text x="${cx}" y="${cy + 8}" text-anchor="middle" font-size="13" fill="var(--ps-text-dim)" font-family="inherit">${this._t("gauge_battery")}</text>
-        </svg>
-        <div class="gauge-status" style="color:var(--ps-text-dimmest)">${this._t(statusKey)}</div>
-      </div>
-    `;
-    }
-    _renderChargingBattery() {
-        const bat = this._numState("battery", 0);
-        const fillW = Math.round(bat / 100 * 174);
+    // ---------- Charging ----------
+    _renderCharging(view) {
+        const battery = this._numState("battery", 0);
+        const shaves = this._numState("remaining_shaves", null);
         const bubbles = [
             {
                 size: 3,
@@ -1301,201 +1608,47 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
                 left: 10,
                 dur: 3.5,
                 delay: 2
-            },
-            {
-                size: 3,
-                top: 55,
-                left: 40,
-                dur: 2.8,
-                delay: 0.4
             }
         ];
+        let sub = this._t(view.state);
+        if (shaves >= 2) sub = this._t("ready_shaves").replace("{n}", this._number(shaves));
+        else if (shaves >= 1) sub = this._t("ready_shaves_one");
         return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-      <div class="battery-wrap">
-        <div class="battery-container">
-          <div class="battery-cap"></div>
-          <div class="battery-body">
-            <div class="battery-liquid" style="width:${fillW}px">
-              <div class="battery-wave-surface">
-                <div class="battery-wave-inner">
-                  <svg viewBox="0 0 14 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="width:14px;height:100%">
-                    <path d="M7,0 Q0,12.5 7,25 Q14,37.5 7,50 Q0,62.5 7,75 Q14,87.5 7,100 Q0,112.5 7,125 Q14,137.5 7,150 Q0,162.5 7,175 Q14,187.5 7,200 L14,200 L14,0 Z" fill="#4caf50" opacity="0.75"/>
-                  </svg>
-                </div>
-              </div>
-              <div class="battery-bubbles">
-                ${bubbles.map((b)=>(0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-                  <div class="bubble" style="width:${b.size}px;height:${b.size}px;top:${b.top}%;left:${b.left}%;animation-duration:${b.dur}s;animation-delay:${b.delay}s"></div>
-                `)}
-              </div>
-            </div>
-            <div class="battery-bolt">
-              <svg viewBox="0 0 24 24" fill="#4caf50">
-                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" opacity="0.8"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-        <div class="battery-pct">${bat}%</div>
-        <div class="battery-sub">
-          <span class="charge-dot"></span>
-          <span class="charge-dot"></span>
-          <span class="charge-dot"></span>
-          <span style="margin-left:2px">${this._t("gauge_charging")}</span>
-        </div>
-      </div>
-    `;
-    }
-    _renderCleaningGauge() {
-        const progress = this._numState("cleaning_progress", 0);
-        const frac = Math.max(0, Math.min(1, progress / 100));
-        const cx = 80, cy = 80, r = 66, sw = 10;
-        const START = 135, range = 270;
-        const cleanRingArc = (f)=>{
-            const startRad = START * Math.PI / 180;
-            const endRad = (START + range * f) * Math.PI / 180;
-            const x1 = cx + r * Math.cos(startRad), y1 = cy + r * Math.sin(startRad);
-            const x2 = cx + r * Math.cos(endRad), y2 = cy + r * Math.sin(endRad);
-            const large = range * f > 180 ? 1 : 0;
-            return `M ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2}`;
-        };
-        const droplets = [
-            {
-                size: 6,
-                angle: 160,
-                dur: 2,
-                delay: 0
-            },
-            {
-                size: 8,
-                angle: 220,
-                dur: 2.5,
-                delay: 0.5
-            },
-            {
-                size: 5,
-                angle: 300,
-                dur: 1.8,
-                delay: 1.2
-            },
-            {
-                size: 7,
-                angle: 370,
-                dur: 2.2,
-                delay: 1.8
-            },
-            {
-                size: 6,
-                angle: 250,
-                dur: 2.8,
-                delay: 0.8
-            }
-        ];
-        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-      <div class="cleaning-wrap">
-        <div class="cleaning-gauge-ring">
-          <svg class="cleaning-ring-svg" viewBox="0 0 160 160">
-            <path d="${cleanRingArc(1)}" fill="none" stroke="var(--ps-track)" stroke-width="${sw}" stroke-linecap="round"/>
-            <path d="${cleanRingArc(frac)}" fill="none" stroke="#42a5f5" stroke-width="${sw}" stroke-linecap="round" class="cleaning-arc-fill"/>
-          </svg>
-          <div class="cleaning-center">
-            <div class="cleaning-pct">${Math.round(progress)}%</div>
-            <div class="cleaning-label">${this._t("gauge_cleaning")}</div>
-          </div>
-          <div class="cleaning-droplets">
-            ${droplets.map((d)=>{
-            const rad = d.angle * Math.PI / 180;
-            const dx = cx + (r + 16) * Math.cos(rad);
-            const dy = cy + (r + 16) * Math.sin(rad);
-            return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<div class="droplet" style="width:${d.size}px;height:${d.size}px;left:${dx - d.size / 2}px;top:${dy - d.size / 2}px;animation-duration:${d.dur}s;animation-delay:${d.delay}s"></div>`;
-        })}
-          </div>
-        </div>
-        <div class="cleaning-status">
-          <div class="clean-spinner"></div>
-          ${this._t("gauge_in_progress")}
-        </div>
-      </div>
-    `;
-    }
-    // ---------- Stats ----------
-    _renderStats(activity) {
-        if (activity === "shaving") return this._renderShaveStats();
-        let rows;
-        if (activity === "charging") rows = (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-        ${this._statRow("charges", this._t("stat_charge_cycles"), this._numState("amount_of_charges", 0))}
-        ${this._statRow("clock", this._t("stat_last_session"), $8b62e546fdd14731$var$formatSession(this._numState("shaving_time", 0)))}
-        ${this._statRow("counter", this._t("stat_total_uses"), this._numState("amount_of_operational_turns", 0))}
-        ${this._statRow("clock", this._t("stat_total_time"), $8b62e546fdd14731$var$formatAge(this._numState("total_age", 0)))}
-      `;
-        else if (activity === "cleaning") {
-            const remaining = this._numState("cleaning_cycles_remaining", 0);
-            rows = (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-        ${this._statRow("droplet", this._t("stat_cycles_remaining"), remaining.toFixed(1))}
-        ${this._statRow("clock", this._t("stat_last_session"), $8b62e546fdd14731$var$formatSession(this._numState("shaving_time", 0)))}
-        ${this._statRow("counter", this._t("stat_total_uses"), this._numState("amount_of_operational_turns", 0))}
-      `;
-        } else {
-            const daysUsed = this._numState("days_last_used", null);
-            let daysText;
-            if (daysUsed === null) daysText = "\u2014";
-            else if (daysUsed === 0) daysText = this._t("time_today");
-            else if (daysUsed === 1) daysText = this._t("time_yesterday");
-            else daysText = this._t("time_days_ago").replace("{n}", daysUsed);
-            rows = (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-        ${this._statRow("clock", this._t("stat_last_session"), $8b62e546fdd14731$var$formatSession(this._numState("shaving_time", 0)))}
-        ${this._statRow("calendar", this._t("stat_last_used"), daysText)}
-        ${this._statRow("clock", this._t("stat_total_time"), $8b62e546fdd14731$var$formatAge(this._numState("total_age", 0)))}
-        ${this._statRow("counter", this._t("stat_total_uses"), this._numState("amount_of_operational_turns", 0))}
-      `;
-        }
-        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<div class="stats">${rows}</div>`;
-    }
-    _renderShaveStats() {
-        const rpm = this._numState("motor_rpm", 0);
-        const ma = this._numState("motor_current", 0);
-        if (this._isOneBlade) return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-        <div class="shave-stats">
-          <div class="shave-stat-tile">
-            <div class="shave-stat-val">${ma}</div>
-            <div class="shave-stat-label">${this._t("shave_ma")}</div>
-          </div>
-          <div class="shave-stat-tile">
-            <div class="shave-stat-val">${this._numState("speed", 0)}</div>
-            <div class="shave-stat-label">${this._t("shave_speed")}</div>
-          </div>
-        </div>
-      `;
-        const motion = this._stateVal("motion_type", "no_motion");
-        const motionText = motion === "no_motion" ? "\u2014" : this._t("motion_" + motion);
-        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-      <div class="shave-stats">
-        <div class="shave-stat-tile">
-          <div class="shave-stat-val">${rpm}</div>
-          <div class="shave-stat-label">${this._t("shave_rpm")}</div>
-        </div>
-        <div class="shave-stat-tile">
-          <div class="shave-stat-val">${ma}</div>
-          <div class="shave-stat-label">${this._t("shave_ma")}</div>
-        </div>
-        <div class="shave-stat-tile">
-          <div class="shave-stat-val">${motionText}</div>
-          <div class="shave-stat-label">${this._t("shave_motion")}</div>
-        </div>
-      </div>
-    `;
-    }
-    _statRow(icon, label, value, unit) {
-        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-      <div class="stat-row">
-        <span class="stat-label">
-          <svg class="stat-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-            <path d="${$8b62e546fdd14731$var$ICONS[icon] || ''}"/>
-          </svg>
-          ${label}
+      <button type="button" class="charging ${view.full || battery >= 100 ? 'full' : ''}"
+              @click="${()=>this._fireMoreInfo(this._entities?.battery)}">
+        <span class="cell" aria-hidden="true">
+          <span class="cell-body">
+            <span class="cell-fill" style="width:${battery}%">
+              <span class="wave"><svg viewBox="0 0 14 200" preserveAspectRatio="none">
+                <path d="M7,0 Q0,12.5 7,25 Q14,37.5 7,50 Q0,62.5 7,75 Q14,87.5 7,100 Q0,112.5 7,125 Q14,137.5 7,150 Q0,162.5 7,175 Q14,187.5 7,200 L0,200 L0,0 Z"/>
+              </svg></span>
+              ${bubbles.map((b)=>(0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<span class="bubble" style="width:${b.size}px;height:${b.size}px;top:${b.top}%;left:${b.left}%;animation-duration:${b.dur}s;animation-delay:${b.delay}s"></span>`)}
+            </span>
+            <span class="bolt">${this._path("bolt")}</span>
+          </span>
+          <span class="cell-cap"></span>
         </span>
-        <span class="stat-value">${value}${unit ? (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<span class="stat-unit">${unit}</span>` : ''}</span>
-      </div>
+        <span class="big">${this._percent(battery)}</span>
+        <span class="sub">${sub}</span>
+      </button>
+    `;
+    }
+    // ---------- Cleaning ----------
+    _renderCleaning() {
+        const progress = Math.max(0, Math.min(100, this._numState("cleaning_progress", 0)));
+        const ring = (f)=>$8b62e546fdd14731$var$arcPath(88, 88, 78, 135, 135 + 270 * f);
+        return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
+      <button type="button" class="cleaning" @click="${()=>this._fireMoreInfo(this._entities?.cleaning_progress)}">
+        <svg viewBox="0 0 176 160" aria-hidden="true">
+          <path class="ring" d="${ring(1)}"/>
+          ${progress > 0 ? (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`<path class="ring done" d="${ring(progress / 100)}"/>` : ''}
+        </svg>
+        <span class="cleaning-center">
+          ${this._path("droplet")}
+          <span class="big">${this._percent(progress)}</span>
+          <span class="sub">${this._t("cleaning_label")}</span>
+        </span>
+      </button>
     `;
     }
     // ---------- Styles ----------
@@ -1518,6 +1671,13 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
                         boolean: {}
                     },
                     default: true
+                },
+                {
+                    name: "compact",
+                    selector: {
+                        boolean: {}
+                    },
+                    default: false
                 },
                 {
                     name: "device_id",
