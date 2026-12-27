@@ -89,6 +89,12 @@ compact: false     # optional, hide the drawing of the device (default: false)
 
 The card switches between standby, shaving, charging, and cleaning. While shaving it shows a live pressure gauge (OneBlade: speed). Otherwise it shows the battery level, the number of shaves the battery is still good for, and how the last shave went. `compact: true` leaves out the drawing.
 
+When fewer than three cleanings are left in the cleaning cartridge, the card says so. After you have put in a new one, tap the arrow and confirm to set the counter back to 30.
+
+| Cartridge almost empty | After tapping the arrow |
+| :---: | :---: |
+| <a href="./images/card_cartridge.png"><img src="./images/card_cartridge.png" alt="Hint that the cleaning cartridge is almost empty, with an arrow to reset the counter" width="270"></a> | <a href="./images/card_cartridge_confirm.png"><img src="./images/card_cartridge_confirm.png" alt="The card asks whether the cartridge was replaced" width="270"></a> |
+
 > [!NOTE]
 > **Upgrading from the standalone card?** The card was previously distributed separately as [philips_shaver_card](https://github.com/mtheli/philips_shaver_card). If that copy is still installed, remove it — uninstall *Philips Shaver Card* in the Marketplace (in HACS before Home Assistant 2026.11; this also removes the dashboard resource), or delete the manually added resource under *Settings → Dashboards → Resources*. A leftover standalone copy can shadow the bundled, up-to-date card; the integration raises a repair issue if it detects one. Your dashboards keep working unchanged — the card type stays `custom:philips-shaver-card`. Card development continues in that repository; releases ship here.
 
