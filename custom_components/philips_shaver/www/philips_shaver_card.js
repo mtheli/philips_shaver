@@ -627,11 +627,11 @@ $43a89528e95f706e$exports = ":host {\n  --ps-primary: var(--primary-color, #009a
 
 
 var $76eee68ef692a3c3$exports = {};
-$76eee68ef692a3c3$exports = JSON.parse('{"chip_battery":"Battery","chip_head":"Shaver head","chip_blade":"Blade","chip_clean":"Cleanings","chip_mode":"Mode","state_standby":"Ready","state_connecting":"Connecting\u2026","state_shaving":"Shaving","state_charging":"Charging","state_full":"Fully charged","state_cleaning":"Cleaning","state_locked":"Locked","ready_shaves":"Enough for about {n} shaves","ready_shaves_one":"Enough for about 1 shave","ready_empty":"Battery almost empty","ready_plain":"Ready","last_today":"Last used today","last_yesterday":"Last used yesterday","last_days":"Last used {n} days ago","last_shave":"Last shave","when_today":"today","when_yesterday":"yesterday","when_days":"{n} days ago","device_lasts":"Battery lasts for about","device_battery":"Battery","device_shave":"shave","device_shaves":"shaves","course_speed_optimal":"Good speed","locked_title":"Travel lock is on","locked_sub":"The device cannot be switched on","cartridge_low":"Cleaning cartridge almost empty","cartridge_left":"Cleanings left: {n}","cleaning_label":"Cleaning","gauge_low":"Light","gauge_high":"Firm","gauge_slow":"Slow","gauge_fast":"Fast","pressure_no_contact":"No contact","pressure_too_low":"Too light","pressure_optimal":"Optimal","pressure_too_high":"Too firm","speed_none":"No motion","speed_optimal":"Optimal","speed_too_fast":"Too fast","motion_no_motion":"No motion","motion_small_circle":"Small circles","motion_large_stroke":"Large strokes","motion_small_circle_sub":"Good motion, keep going","motion_large_stroke_sub":"Try smaller circles","motion_no_motion_sub":"Move the device over your skin","mode_sensitive":"Sensitive","mode_regular":"Regular","mode_intense":"Intense","mode_custom":"Custom","mode_foam":"Foam","mode_battery_saving":"Battery saving","load_trimmer":"Trimmer","load_styler":"Styler","load_brush":"Brush","load_precision_trimmer":"Precision trimmer","load_beardstyler":"Beard styler","load_precision_trimmer_or_beardstyler":"Trimmer","load_no_load":"No attachment","link_connected":"Connected","link_disconnected":"Not connected","bridge_connected":"Bridge connected","bridge_disconnected":"Bridge not connected","open_device":"Open device","dismiss":"Dismiss","notif_notification_motor_blocked":"Motor Blocked","notif_notification_clean_reminder":"Cleaning Required","notif_notification_head_replacement":"Replace Shaving Head","notif_notification_battery_overheated":"Battery Overheated","notif_notification_unplug_required":"Unplug Before Use","config_title":"Title (Optional)","config_show_model":"Show model number as subtitle","config_compact":"Compact view","config_select_device":"Please select a Philips Shaver device in the card configuration.","config_no_device":"Please select a device.","default_title":"Philips Shaver","outdated_standalone_active":"An outdated standalone copy of this card is active. Remove the standalone Philips Shaver Card (see Settings \u2192 Repairs) to use the up-to-date version bundled with the integration."}');
+$76eee68ef692a3c3$exports = JSON.parse('{"chip_battery":"Battery","chip_head":"Shaver head","chip_blade":"Blade","chip_clean":"Cleanings","chip_mode":"Mode","state_standby":"Ready","state_connecting":"Connecting\u2026","state_shaving":"Shaving","state_charging":"Charging","state_full":"Fully charged","state_cleaning":"Cleaning","state_locked":"Locked","ready_shaves":"Enough for about {n} shaves","ready_shaves_one":"Enough for about 1 shave","ready_empty":"Battery almost empty","ready_plain":"Ready","last_today":"Last used today","last_yesterday":"Last used yesterday","last_days":"Last used {n} days ago","last_shave":"Last shave","when_today":"today","when_yesterday":"yesterday","when_days":"{n} days ago","device_lasts":"Battery lasts for about","device_battery":"Battery","device_shave":"shave","device_shaves":"shaves","course_speed_optimal":"Good speed","locked_title":"Travel lock is on","locked_sub":"The device cannot be switched on","cartridge_low":"Cleaning cartridge almost empty","cartridge_empty":"Cleaning cartridge empty","cartridge_left":"Cleanings left: {n}","cartridge_confirm":"Cartridge replaced?","cartridge_confirm_sub":"Set the counter back to 30","cartridge_reset":"Reset cartridge","cancel":"Cancel","cleaning_label":"Cleaning","gauge_low":"Light","gauge_high":"Firm","gauge_slow":"Slow","gauge_fast":"Fast","pressure_no_contact":"No contact","pressure_too_low":"Too light","pressure_optimal":"Optimal","pressure_too_high":"Too firm","speed_none":"No motion","speed_optimal":"Optimal","speed_too_fast":"Too fast","motion_no_motion":"No motion","motion_small_circle":"Small circles","motion_large_stroke":"Large strokes","motion_small_circle_sub":"Good motion, keep going","motion_large_stroke_sub":"Try smaller circles","motion_no_motion_sub":"Move the device over your skin","mode_sensitive":"Sensitive","mode_regular":"Regular","mode_intense":"Intense","mode_custom":"Custom","mode_foam":"Foam","mode_battery_saving":"Battery saving","load_trimmer":"Trimmer","load_styler":"Styler","load_brush":"Brush","load_precision_trimmer":"Precision trimmer","load_beardstyler":"Beard styler","load_precision_trimmer_or_beardstyler":"Trimmer","load_no_load":"No attachment","link_connected":"Connected","link_disconnected":"Not connected","bridge_connected":"Bridge connected","bridge_disconnected":"Bridge not connected","open_device":"Open device","dismiss":"Dismiss","notif_notification_motor_blocked":"Motor Blocked","notif_notification_clean_reminder":"Cleaning Required","notif_notification_head_replacement":"Replace Shaving Head","notif_notification_battery_overheated":"Battery Overheated","notif_notification_unplug_required":"Unplug Before Use","config_title":"Title (Optional)","config_show_model":"Show model number as subtitle","config_compact":"Compact view","config_select_device":"Please select a Philips Shaver device in the card configuration.","config_no_device":"Please select a device.","default_title":"Philips Shaver","outdated_standalone_active":"An outdated standalone copy of this card is active. Remove the standalone Philips Shaver Card (see Settings \u2192 Repairs) to use the up-to-date version bundled with the integration."}');
 
 
 var $238d401f28c1db46$exports = {};
-$238d401f28c1db46$exports = JSON.parse('{"chip_battery":"Akku","chip_head":"Scherkopf","chip_blade":"Klinge","chip_clean":"Reinigungen","chip_mode":"Modus","state_standby":"Bereit","state_connecting":"Verbinde\u2026","state_shaving":"Rasur l\xe4uft","state_charging":"L\xe4dt","state_full":"Voll geladen","state_cleaning":"Reinigung l\xe4uft","state_locked":"Gesperrt","ready_shaves":"Reicht f\xfcr ca. {n} Rasuren","ready_shaves_one":"Reicht f\xfcr ca. 1 Rasur","ready_empty":"Akku fast leer","ready_plain":"Bereit","last_today":"Zuletzt heute","last_yesterday":"Zuletzt gestern","last_days":"Zuletzt vor {n} Tagen","last_shave":"Letzte Rasur","when_today":"heute","when_yesterday":"gestern","when_days":"vor {n} Tagen","device_lasts":"Akku reicht f\xfcr ca.","device_battery":"Akku","device_shave":"Rasur","device_shaves":"Rasuren","course_speed_optimal":"Tempo optimal","locked_title":"Reisesicherung aktiv","locked_sub":"Ger\xe4t l\xe4sst sich nicht einschalten","cartridge_low":"Reinigungskartusche fast leer","cartridge_left":"\xdcbrige Reinigungen: {n}","cleaning_label":"Reinigung","gauge_low":"Leicht","gauge_high":"Fest","gauge_slow":"Langsam","gauge_fast":"Schnell","pressure_no_contact":"Kein Kontakt","pressure_too_low":"Zu leicht","pressure_optimal":"Optimal","pressure_too_high":"Zu fest","speed_none":"Keine Bewegung","speed_optimal":"Optimal","speed_too_fast":"Zu schnell","motion_no_motion":"Keine Bewegung","motion_small_circle":"Kleine Kreise","motion_large_stroke":"Gro\xdfe Z\xfcge","motion_small_circle_sub":"Gute Bewegung, weiter so","motion_large_stroke_sub":"Besser kleine Kreise","motion_no_motion_sub":"Ger\xe4t \xfcber die Haut bewegen","mode_sensitive":"Sensitiv","mode_regular":"Normal","mode_intense":"Intensiv","mode_custom":"Eigener","mode_foam":"Schaum","mode_battery_saving":"Sparmodus","load_trimmer":"Trimmer","load_styler":"Styler","load_brush":"B\xfcrste","load_precision_trimmer":"Pr\xe4zisionstrimmer","load_beardstyler":"Bartstyler","load_precision_trimmer_or_beardstyler":"Trimmer","load_no_load":"Kein Aufsatz","link_connected":"Verbunden","link_disconnected":"Nicht verbunden","bridge_connected":"Bridge verbunden","bridge_disconnected":"Bridge nicht verbunden","open_device":"Ger\xe4t \xf6ffnen","dismiss":"Hinweis ausblenden","notif_notification_motor_blocked":"Motor blockiert","notif_notification_clean_reminder":"Reinigung f\xe4llig","notif_notification_head_replacement":"Scherkopf wechseln","notif_notification_battery_overheated":"Akku \xfcberhitzt","notif_notification_unplug_required":"Ausstecken erforderlich","config_title":"Titel (Optional)","config_show_model":"Modellnummer als Untertitel anzeigen","config_compact":"Kompakte Ansicht","config_select_device":"Bitte w\xe4hle einen Philips Shaver in der Kartenkonfiguration.","config_no_device":"Bitte w\xe4hle ein Ger\xe4t.","default_title":"Philips Shaver","outdated_standalone_active":"Eine veraltete separate Kopie dieser Karte ist aktiv. Entferne die separate Philips Shaver Card (siehe Einstellungen \u2192 Reparaturen), um die aktuelle, mit der Integration gelieferte Version zu nutzen."}');
+$238d401f28c1db46$exports = JSON.parse('{"chip_battery":"Akku","chip_head":"Scherkopf","chip_blade":"Klinge","chip_clean":"Reinigungen","chip_mode":"Modus","state_standby":"Bereit","state_connecting":"Verbinde\u2026","state_shaving":"Rasur l\xe4uft","state_charging":"L\xe4dt","state_full":"Voll geladen","state_cleaning":"Reinigung l\xe4uft","state_locked":"Gesperrt","ready_shaves":"Reicht f\xfcr ca. {n} Rasuren","ready_shaves_one":"Reicht f\xfcr ca. 1 Rasur","ready_empty":"Akku fast leer","ready_plain":"Bereit","last_today":"Zuletzt heute","last_yesterday":"Zuletzt gestern","last_days":"Zuletzt vor {n} Tagen","last_shave":"Letzte Rasur","when_today":"heute","when_yesterday":"gestern","when_days":"vor {n} Tagen","device_lasts":"Akku reicht f\xfcr ca.","device_battery":"Akku","device_shave":"Rasur","device_shaves":"Rasuren","course_speed_optimal":"Tempo optimal","locked_title":"Reisesicherung aktiv","locked_sub":"Ger\xe4t l\xe4sst sich nicht einschalten","cartridge_low":"Reinigungskartusche fast leer","cartridge_empty":"Reinigungskartusche leer","cartridge_left":"\xdcbrige Reinigungen: {n}","cartridge_confirm":"Kartusche gewechselt?","cartridge_confirm_sub":"Z\xe4hler wieder auf 30 setzen","cartridge_reset":"Kartusche zur\xfccksetzen","cancel":"Abbrechen","cleaning_label":"Reinigung","gauge_low":"Leicht","gauge_high":"Fest","gauge_slow":"Langsam","gauge_fast":"Schnell","pressure_no_contact":"Kein Kontakt","pressure_too_low":"Zu leicht","pressure_optimal":"Optimal","pressure_too_high":"Zu fest","speed_none":"Keine Bewegung","speed_optimal":"Optimal","speed_too_fast":"Zu schnell","motion_no_motion":"Keine Bewegung","motion_small_circle":"Kleine Kreise","motion_large_stroke":"Gro\xdfe Z\xfcge","motion_small_circle_sub":"Gute Bewegung, weiter so","motion_large_stroke_sub":"Besser kleine Kreise","motion_no_motion_sub":"Ger\xe4t \xfcber die Haut bewegen","mode_sensitive":"Sensitiv","mode_regular":"Normal","mode_intense":"Intensiv","mode_custom":"Eigener","mode_foam":"Schaum","mode_battery_saving":"Sparmodus","load_trimmer":"Trimmer","load_styler":"Styler","load_brush":"B\xfcrste","load_precision_trimmer":"Pr\xe4zisionstrimmer","load_beardstyler":"Bartstyler","load_precision_trimmer_or_beardstyler":"Trimmer","load_no_load":"Kein Aufsatz","link_connected":"Verbunden","link_disconnected":"Nicht verbunden","bridge_connected":"Bridge verbunden","bridge_disconnected":"Bridge nicht verbunden","open_device":"Ger\xe4t \xf6ffnen","dismiss":"Hinweis ausblenden","notif_notification_motor_blocked":"Motor blockiert","notif_notification_clean_reminder":"Reinigung f\xe4llig","notif_notification_head_replacement":"Scherkopf wechseln","notif_notification_battery_overheated":"Akku \xfcberhitzt","notif_notification_unplug_required":"Ausstecken erforderlich","config_title":"Titel (Optional)","config_show_model":"Modellnummer als Untertitel anzeigen","config_compact":"Kompakte Ansicht","config_select_device":"Bitte w\xe4hle einen Philips Shaver in der Kartenkonfiguration.","config_no_device":"Bitte w\xe4hle ein Ger\xe4t.","default_title":"Philips Shaver","outdated_standalone_active":"Eine veraltete separate Kopie dieser Karte ist aktiv. Entferne die separate Philips Shaver Card (siehe Einstellungen \u2192 Reparaturen), um die aktuelle, mit der Integration gelieferte Version zu nutzen."}');
 
 
 const $d8078e452c66bdbe$var$LOCALES = {
@@ -744,7 +744,7 @@ function $94d70463f8d699a9$export$3b21a4060d0b8bf({ oneblade: oneblade, battery:
 
 
 // Written by the release sync script (philips_shaver scripts/sync_card.sh).
-const $8ee5ce714273e53b$export$d5e7ce6d07daf10f = "0.38.1";
+const $8ee5ce714273e53b$export$d5e7ce6d07daf10f = "0.38.2";
 const $8ee5ce714273e53b$export$9b657414b7dffe40 = "bundled";
 
 
@@ -762,6 +762,7 @@ const $8b62e546fdd14731$var$TRANSLATION_KEY_MAP = {
     motion_type: "motion_type",
     cleaning_progress: "cleaning_progress",
     cleaning_cycles_remaining: "cleaning_cycles_remaining",
+    cartridge_reset: "cartridge_reset",
     charging_status: "charging_status",
     remaining_shaves: "remaining_shaves",
     esp_bridge_alive: "esp_bridge_alive",
@@ -1063,7 +1064,7 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
     }
     // The number of cleanings left. Never rounded up: 1.8 is not 2 cleanings.
     _cleanings(value) {
-        return value < 10 ? this._number(Math.floor(value * 10) / 10, 1) : this._number(Math.floor(value));
+        return value < 10 ? this._number(Math.floor(value * 10) / 10, 1) : this._number(Math.round(value));
     }
     // Attributes of an entity, also while its state is unknown.
     _attr(key, name, fallback) {
@@ -1266,7 +1267,13 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
                 tone: n.tone,
                 title: this._t("notif_" + n.key),
                 entity: n.key,
-                dismiss: ()=>this._clearNotification(n.key)
+                actions: [
+                    {
+                        icon: "close",
+                        label: "dismiss",
+                        run: ()=>this._clearNotification(n.key)
+                    }
+                ]
             }));
         if (view.mode === "locked") rows.unshift({
             icon: "lock",
@@ -1276,13 +1283,7 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
         });
         if (view.mode === "idle") {
             const cleanings = this._numState("cleaning_cycles_remaining", null);
-            if (cleanings !== null && cleanings < $8b62e546fdd14731$var$CARTRIDGE_LOW) rows.push({
-                icon: "droplet",
-                tone: "warn",
-                title: this._t("cartridge_low"),
-                entity: "cleaning_cycles_remaining",
-                sub: this._t("cartridge_left").replace("{n}", this._cleanings(cleanings))
-            });
+            if (cleanings !== null && cleanings < $8b62e546fdd14731$var$CARTRIDGE_LOW) rows.push(this._cartridgeRow(cleanings));
             if (this.config.compact) {
                 const ready = this._readyRow();
                 if (!rows.length) rows.push(ready);
@@ -1291,6 +1292,58 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
         }
         if (!rows.length) return '';
         return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<div class="hints">${rows.map((row)=>this._renderHint(row))}</div>`;
+    }
+    // The old count cannot be brought back, so the row asks before the reset.
+    _cartridgeRow(cleanings) {
+        const row = {
+            icon: "droplet",
+            tone: "warn",
+            entity: "cleaning_cycles_remaining"
+        };
+        const button = this._entity("cartridge_reset");
+        const canReset = button && button.state !== "unavailable";
+        if (canReset && this._confirmCartridge) return {
+            ...row,
+            title: this._t("cartridge_confirm"),
+            sub: this._t("cartridge_confirm_sub"),
+            actions: [
+                {
+                    icon: "check",
+                    label: "cartridge_reset",
+                    run: ()=>this._resetCartridge()
+                },
+                {
+                    icon: "close",
+                    label: "cancel",
+                    run: ()=>this._askCartridge(false)
+                }
+            ]
+        };
+        return {
+            ...row,
+            title: this._t(cleanings < 1 ? "cartridge_empty" : "cartridge_low"),
+            sub: this._t("cartridge_left").replace("{n}", this._cleanings(cleanings)),
+            actions: canReset ? [
+                {
+                    icon: "circle_motion",
+                    label: "cartridge_reset",
+                    run: ()=>this._askCartridge(true)
+                }
+            ] : []
+        };
+    }
+    // An unanswered question goes away by itself, for cards on a wall display.
+    _askCartridge(ask) {
+        clearTimeout(this._confirmTimer);
+        if (ask) this._confirmTimer = setTimeout(()=>this._askCartridge(false), 15000);
+        this._confirmCartridge = ask;
+        this.requestUpdate();
+    }
+    _resetCartridge() {
+        this._askCartridge(false);
+        this._hass.callService("button", "press", {
+            entity_id: this._entities.cartridge_reset
+        });
     }
     _readyRow() {
         const battery = this._numState("battery", null);
@@ -1345,7 +1398,7 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
             seconds ? $8b62e546fdd14731$export$3203edd9e5edd663(seconds) : null
         ].filter(Boolean).join(" \xb7 ");
     }
-    _renderHint({ icon: icon, tone: tone, title: title, sub: sub, entity: entity, dismiss: dismiss }) {
+    _renderHint({ icon: icon, tone: tone, title: title, sub: sub, entity: entity, actions: actions = [] }) {
         return (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
       <div class="hint ${tone || ''}">
         <button type="button" class="hint-main" @click="${()=>this._fireMoreInfo(this._entities?.[entity])}">
@@ -1355,10 +1408,10 @@ class $8b62e546fdd14731$export$4778d74453ecc150 extends (0, $528e4332d1e3099e$ex
             ${sub ? (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`<span class="hint-sub">${sub}</span>` : ''}
           </span>
         </button>
-        ${dismiss ? (0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
-          <button type="button" class="icon-btn" aria-label="${this._t("dismiss")}" @click="${dismiss}">
-            ${this._path("close")}
-          </button>` : ''}
+        ${actions.map((action)=>(0, $d33ef1320595a3ac$export$c0bb0b647f701bb5)`
+          <button type="button" class="icon-btn" title="${this._t(action.label)}" aria-label="${this._t(action.label)}" @click="${action.run}">
+            ${this._path(action.icon)}
+          </button>`)}
       </div>
     `;
     }
