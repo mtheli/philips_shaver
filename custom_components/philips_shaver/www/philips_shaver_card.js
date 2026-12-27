@@ -659,8 +659,8 @@ const $94d70463f8d699a9$var$PANEL = {
         top: 262
     },
     oneblade: {
-        path: "M740 290q34 0 36 32 0 60-6 108l-8 78q-3 24-22 24t-22-24l-8-78q-6-48-6-108 2-32 36-32z",
-        top: 290
+        path: "M724 330h32q18 0 18 18l-3 172q-1 24-22 24h-18q-21 0-22-24l-3-172q0-18 18-18z",
+        top: 330
     }
 };
 const $94d70463f8d699a9$var$SHAVER = (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`
@@ -673,19 +673,39 @@ const $94d70463f8d699a9$var$SHAVER = (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad
   <path d="M686 230h108q28 10 30 52 2 60-10 130l-14 120q-6 44-60 44t-60-44l-14-120q-12-70-10-130 2-42 30-52z" fill="#7f8fd6"/>
   <path d="M686 230q-28 10-30 52-2 60 10 130l14 120q3 22 20 34-6-14-8-34l-14-124q-8-70-6-126 1-36 14-52z" fill="#a9b6f0"/>
   <path d="M740 262q48 0 50 40 0 60-8 114l-10 110q-4 30-32 30t-32-30l-10-110q-8-54-8-114 2-40 50-40z" fill="#14172b"/>`;
+// Teeth on both sides of the blade, and the scale on its joint.
 const $94d70463f8d699a9$var$TEETH = Array.from({
-    length: 13
-}, (_, i)=>`M${664 + i * 12.6} 98v-18`).join("");
+    length: 21
+}, (_, i)=>`M${660 + i * 8} 70v36`).join("");
+const $94d70463f8d699a9$var$MESH = Array.from({
+    length: 18
+}, (_, i)=>`M${664 + i * 8} 98l16-20M${664 + i * 8} 78l16 20`).join("");
+const $94d70463f8d699a9$var$SCALE = Array.from({
+    length: 9
+}, (_, i)=>{
+    const a = (22 + i * 17) * Math.PI / 180;
+    const at = (r)=>`${(740 + r * 1.25 * Math.cos(a)).toFixed(1)} ${(112 + r * Math.sin(a)).toFixed(1)}`;
+    return `M${at(28)}L${at(34)}`;
+}).join("");
 const $94d70463f8d699a9$var$ONEBLADE = (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`
-  <path d="${$94d70463f8d699a9$var$TEETH}" stroke="#8d95c4" stroke-width="6" stroke-linecap="round"/>
-  <path d="M650 96h180l-10 32q-4 12-18 12H678q-14 0-18-12z" fill="#c4e03a"/>
-  <path d="M650 96h26l10 44h-8q-14 0-18-12z" fill="#dcf07a"/>
-  <path d="M694 140h92l-10 46h-72z" fill="#343a5e"/>
-  <path d="M704 186h72l10 60h-92z" fill="#1a1d33"/>
-  <path d="M700 204h80M698 222h84" stroke="#4a5080" stroke-width="4"/>
-  <path d="M698 244h84q22 8 24 46 2 60-8 122l-12 104q-6 44-46 44t-46-44l-12-104q-10-62-8-122 2-38 24-46z" fill="#7f8fd6"/>
-  <path d="M698 244q-22 8-24 46-2 60 8 122l12 104q3 22 16 34-5-14-7-34l-11-108q-7-64-5-118 1-32 11-46z" fill="#a9b6f0"/>
-  <path d="${$94d70463f8d699a9$var$PANEL.oneblade.path}" fill="#14172b"/>`;
+  <path d="M686 110h108q2 26-22 42l-8 14h-48l-8-14q-24-16-22-42z" fill="#2b2e35"/>
+  <path d="${$94d70463f8d699a9$var$SCALE}" stroke="#c4e03a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="${$94d70463f8d699a9$var$TEETH}" stroke="#c4e03a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="652" y="76" width="176" height="24" rx="3" fill="#dfe3e8"/>
+  <path d="${$94d70463f8d699a9$var$MESH}" stroke="#8b929b" stroke-width="1.5"/>
+  <rect x="648" y="70" width="9" height="36" rx="3" fill="#c4e03a"/>
+  <rect x="823" y="70" width="9" height="36" rx="3" fill="#c4e03a"/>
+  <path d="M704 160h72q12 6 13 24l3 110-4 236q-2 32-30 32h-36q-28 0-30-32l-4-236 3-110q1-18 13-24z" fill="#4a4e57"/>
+  <path d="M704 160q-12 6-13 24l-3 110 4 236q1 20 13 28-5-10-5-30l-3-230z" fill="#6a6f7a"/>
+  <path d="M704 160h72q12 6 13 24l3 84q-8 14-10 32-3 16-20 16h-44q-17 0-20-16-2-18-10-32l3-84q1-18 13-24z" fill="#c4e03a"/>
+  <path d="M704 160q-12 6-13 24l-3 84q8 14 10 32 1 8 6 12-1-60-3-98 0-34 9-54z" fill="#dcf07a"/>
+  <path d="M716 160h48v32q0 10-10 10h-28q-10 0-10-10z" fill="#2b2e35"/>
+  <path d="M740 170l9 11h-18zM731 185h18v3h-18z" fill="#c4e03a"/>
+  <path d="M714 276h52M715 286h50M717 296h46" stroke="#a5c022" stroke-width="3" stroke-linecap="round"/>
+  <path d="${$94d70463f8d699a9$var$PANEL.oneblade.path}" fill="#1d1f25"/>`;
+const $94d70463f8d699a9$var$POWER = (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`
+  <rect x="720" y="342" width="40" height="52" rx="13" fill="#4a4e57" stroke="#1d1f25" stroke-width="3"/>
+  <path d="M733 361a11 11 0 1 0 14 0M740 355v12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
 // The power button, and what the shaver's own display can show.
 function $94d70463f8d699a9$var$button(cy, r) {
     return (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`
@@ -707,7 +727,7 @@ function $94d70463f8d699a9$var$symbols(locked, clean) {
 const $94d70463f8d699a9$export$53db54f65cfa9d2f = "626 58 228 512";
 function $94d70463f8d699a9$export$3b21a4060d0b8bf({ oneblade: oneblade, battery: battery, locked: locked, clean: clean }) {
     const panel = oneblade ? $94d70463f8d699a9$var$PANEL.oneblade : $94d70463f8d699a9$var$PANEL.shaver;
-    const bottom = oneblade ? 532 : 556;
+    const bottom = oneblade ? 544 : 556;
     const y = bottom - (bottom - panel.top) * Math.max(0, Math.min(100, battery ?? 0)) / 100;
     return (0, $d33ef1320595a3ac$export$7ed1367e7fa1ad68)`
     ${oneblade ? $94d70463f8d699a9$var$ONEBLADE : $94d70463f8d699a9$var$SHAVER}
@@ -716,10 +736,7 @@ function $94d70463f8d699a9$export$3b21a4060d0b8bf({ oneblade: oneblade, battery:
       <rect class="device-level" x="680" y="${y}" width="120" height="${bottom - y}"/>
       <path class="device-surface" d="M680 ${y}h120"/>
     </g>
-    ${oneblade ? [
-        $94d70463f8d699a9$var$button(342, 23),
-        $94d70463f8d699a9$var$lines(440, 14)
-    ] : [
+    ${oneblade ? $94d70463f8d699a9$var$POWER : [
         $94d70463f8d699a9$var$button(326, 29),
         $94d70463f8d699a9$var$symbols(locked, clean)
     ]}`;
@@ -727,7 +744,7 @@ function $94d70463f8d699a9$export$3b21a4060d0b8bf({ oneblade: oneblade, battery:
 
 
 // Written by the release sync script (philips_shaver scripts/sync_card.sh).
-const $8ee5ce714273e53b$export$d5e7ce6d07daf10f = "0.38.0";
+const $8ee5ce714273e53b$export$d5e7ce6d07daf10f = "0.38.1";
 const $8ee5ce714273e53b$export$9b657414b7dffe40 = "bundled";
 
 
