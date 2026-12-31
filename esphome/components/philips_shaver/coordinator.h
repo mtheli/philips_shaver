@@ -241,6 +241,17 @@ class ShaverCoordinator {
   bool services_discovered_{false};
   bool auth_completed_{false};
   uint32_t connect_time_ms_{0};
+  // Whether the stack holds a bond with the slot's shaver.
+  bool has_bond_() const;
+  // Decides at the end of a link whether the bond is stale and drops it.
+  void check_stale_bond_(uint8_t reason, uint32_t duration_ms);
+  // Turns the client off after a pair or scan window, unless the slot has a
+  // shaver: that one must keep reconnecting.
+  void end_discovery_window_();
+  bool auth_failed_on_link_{false};
+  bool auth_ok_seen_{false};  // since the start
+  uint8_t rejected_links_{0};
+  static const uint8_t MAX_REJECTED_LINKS = 2;
   uint8_t rapid_disconnect_count_{0};
   static const uint8_t MAX_RAPID_DISCONNECTS = 3;
   // Service discovery on XP9201 takes ~5.5s; 10s covers it with a small

@@ -174,13 +174,13 @@ def _warn_idf_bond_loss():
         "device after the first disconnect, until the ESP restarts.\n"
         "ESPHome 2026.11 and newer work around it when building with the\n"
         "native ESP-IDF toolchain (the default) on Linux or macOS. This\n"
-        "build does not (PlatformIO toolchain or Windows), so pin ESP-IDF\n"
-        "5.5.5 instead:\n"
+        "build does not (PlatformIO toolchain or Windows), so pin the\n"
+        "ESP-IDF version instead (PlatformIO: 5.5.5, it rejects 5.5.7):\n"
         "\n"
         "esp32:\n"
         "  framework:\n"
         "    type: esp-idf\n"
-        "    version: 5.5.5\n"
+        "    version: 5.5.7\n"
         "\n"
         "Details: %s",
         idf_version,
@@ -188,6 +188,33 @@ def _warn_idf_bond_loss():
         _IDF_BOND_LOSS_URL,
     )
 
+
+# From ESP-IDF 5.5.6 and 6.1.1 on, Bluedroid lets the build decide whether a
+# failed encryption deletes the stored bond (default: yes). One failure can be a
+# weak link, and a shaver that still has its half refuses to pair anew, so the
+# bridge turns that off and decides itself. Older releases always delete it.
+_KEEP_BOND_OPTION = "CONFIG_BT_BLE_SMP_REMOVE_BOND_ON_PAIR_FAIL_AS_CENTRAL"
+
+
+def _has_keep_bond_option(idf_version):
+    return (
+        cv.Version(5, 5, 6) <= idf_version < cv.Version(6, 0, 0)
+        or idf_version >= cv.Version(6, 1, 1)
+    )
+
+
+def _keep_bond_on_failure():
+    """Keep bonds after a failed encryption; a value set in the YAML wins."""
+    if not CORE.is_esp32 or CORE.target_framework != "esp-idf":
+        return
+    if not _has_keep_bond_option(CORE.data[KEY_CORE][KEY_FRAMEWORK_VERSION]):
+        return
+    from esphome.components.esp32 import add_idf_sdkconfig_option
+
+    framework = (CORE.config.get("esp32") or {}).get("framework") or {}
+    if _KEEP_BOND_OPTION in (framework.get("sdkconfig_options") or {}):
+        return
+    add_idf_sdkconfig_option(_KEEP_BOND_OPTION, False)
 
 
 def _final_validate(config):
@@ -247,6 +274,8 @@ async def to_code(config):
     # safe_exp()/StringLiteral; adding our own quotes would double-quote it.
     version = (Path(__file__).parent / "VERSION").read_text(encoding="utf-8").strip()
     cg.add_define("PHILIPS_SHAVER_BRIDGE_VERSION", version)
+
+    _keep_bond_on_failure()
 
     # Accept both bridge_id (new) and device_id (deprecated)
     bridge_id = config.get(CONF_BRIDGE_ID) or config.get(CONF_DEVICE_ID_LEGACY, "")

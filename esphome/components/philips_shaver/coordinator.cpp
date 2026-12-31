@@ -285,8 +285,7 @@ void ShaverCoordinator::on_loop(uint32_t now) {
                      this->scanner_ever_active_ ? "false" : "true"},
                     {"version", PHILIPS_SHAVER_VERSION},
                 });
-    if (this->set_enabled_cb_)
-      this->set_enabled_cb_(false);
+    this->end_discovery_window_();
   }
 
   // Scan-mode timeout — emit scan_complete + count.
@@ -311,8 +310,8 @@ void ShaverCoordinator::on_loop(uint32_t now) {
                     {"version", PHILIPS_SHAVER_VERSION},
                 });
     this->scan_results_seen_.clear();
-    if (this->set_enabled_cb_ && !this->pair_mode_active_)
-      this->set_enabled_cb_(false);
+    if (!this->pair_mode_active_)
+      this->end_discovery_window_();
   }
 
   // Unpair drain — fire `unpaired` after the BLE stack settled.
@@ -326,6 +325,70 @@ void ShaverCoordinator::on_loop(uint32_t now) {
                     {"version", PHILIPS_SHAVER_VERSION},
                 });
   }
+}
+
+bool ShaverCoordinator::has_bond_() const {
+  if (this->parent_ == nullptr)
+    return false;
+  int total = esp_ble_get_bond_device_num();
+  if (total <= 0)
+    return false;
+  std::vector<esp_ble_bond_dev_t> list(total);
+  if (esp_ble_get_bond_device_list(&total, list.data()) != ESP_OK)
+    return false;
+  for (int i = 0; i < total; i++) {
+    if (memcmp(list[i].bd_addr, this->parent_->get_remote_bda(), 6) == 0)
+      return true;
+  }
+  return false;
+}
+
+void ShaverCoordinator::end_discovery_window_() {
+  if (this->identity_address_.empty() && this->set_enabled_cb_)
+    this->set_enabled_cb_(false);
+}
+
+void ShaverCoordinator::check_stale_bond_(uint8_t reason, uint32_t duration_ms) {
+  // Pairing anew only works once the shaver has dropped its half of the bond,
+  // so a bond deleted by mistake means a Bluetooth reset on the shaver. A link
+  // that was lost says nothing about the keys.
+  const bool link_lost = reason == ESP_GATT_CONN_TIMEOUT ||
+                         reason == ESP_GATT_CONN_FAIL_ESTABLISH;
+  if (this->auth_failed_on_link_) {
+    this->rapid_disconnect_count_ = 0;
+    if (link_lost || !this->has_bond_())
+      return;
+    this->rejected_links_++;
+    if (this->rejected_links_ < MAX_REJECTED_LINKS) {
+      ESP_LOGW(this->log_tag_.c_str(),
+               "Keeping the bond, trying again on the next connection");
+      return;
+    }
+    ESP_LOGW(this->log_tag_.c_str(),
+             "Encryption failed on %u connections in a row — removing the "
+             "bond to pair anew", (unsigned) this->rejected_links_);
+  } else {
+    if (this->auth_completed_ || duration_ms > RAPID_DISCONNECT_THRESHOLD_MS) {
+      this->rapid_disconnect_count_ = 0;
+      return;
+    }
+    // A bond that worked since the start is not stale.
+    if (link_lost || this->auth_ok_seen_)
+      return;
+    this->rapid_disconnect_count_++;
+    ESP_LOGD(this->log_tag_.c_str(),
+             "Rapid disconnect without auth after %ums (%d/%d), reason=0x%02X",
+             (unsigned) duration_ms, this->rapid_disconnect_count_,
+             MAX_RAPID_DISCONNECTS, reason);
+    if (this->rapid_disconnect_count_ < MAX_RAPID_DISCONNECTS)
+      return;
+    ESP_LOGW(this->log_tag_.c_str(),
+             "Detected %d rapid disconnects without auth — clearing stale "
+             "bond for fresh pairing", this->rapid_disconnect_count_);
+  }
+  esp_ble_remove_bond_device(this->parent_->get_remote_bda());
+  this->rapid_disconnect_count_ = 0;
+  this->rejected_links_ = 0;
 }
 
 std::map<std::string, std::string> ShaverCoordinator::collect_info_data() {
@@ -425,6 +488,7 @@ void ShaverCoordinator::on_gattc_event(esp_gattc_cb_event_t event,
         // in SEARCH_CMPL_EVT before our node handler runs.
         this->apply_smp_params_();
         this->auth_completed_ = false;
+        this->auth_failed_on_link_ = false;
         this->connect_time_ms_ = millis();
         ESP_LOGI(this->log_tag_.c_str(), "Connected to shaver (%s)",
                  this->get_remote_mac().c_str());
@@ -444,29 +508,9 @@ void ShaverCoordinator::on_gattc_event(esp_gattc_cb_event_t event,
     }
 
     case ESP_GATTC_DISCONNECT_EVT: {
-      // Detect stale bond: if we keep disconnecting quickly without auth,
-      // the stored bond keys are likely invalid (e.g. after OTA or shaver BT
-      // reset). Clear the bond after repeated failures so the next connect
-      // starts fresh pairing.
-      uint32_t connect_duration_ms = millis() - this->connect_time_ms_;
-      if (this->auth_completed_ ||
-          connect_duration_ms > RAPID_DISCONNECT_THRESHOLD_MS) {
-        this->rapid_disconnect_count_ = 0;
-      } else {
-        this->rapid_disconnect_count_++;
-        ESP_LOGD(this->log_tag_.c_str(),
-                 "Rapid disconnect without auth after %ums (%d/%d), reason=0x%02X",
-                 (unsigned) connect_duration_ms, this->rapid_disconnect_count_,
-                 MAX_RAPID_DISCONNECTS, param->disconnect.reason);
-        if (this->rapid_disconnect_count_ >= MAX_RAPID_DISCONNECTS) {
-          ESP_LOGW(this->log_tag_.c_str(),
-                   "Detected %d rapid disconnects without auth — "
-                   "clearing stale bond for fresh pairing",
-                   this->rapid_disconnect_count_);
-          esp_ble_remove_bond_device(this->parent_->get_remote_bda());
-          this->rapid_disconnect_count_ = 0;
-        }
-      }
+      this->check_stale_bond_(param->disconnect.reason,
+                              millis() - this->connect_time_ms_);
+      this->auth_failed_on_link_ = false;
 
       ESP_LOGW(this->log_tag_.c_str(),
                "Disconnected from shaver (reason=0x%02X). "
@@ -879,6 +923,9 @@ void ShaverCoordinator::on_gap_event(esp_gap_ble_cb_event_t event,
         this->auth_completed_ = true;
         this->rapid_disconnect_count_ = 0;
         this->auth_fail_count_ = 0;
+        this->auth_failed_on_link_ = false;
+        this->rejected_links_ = 0;
+        this->auth_ok_seen_ = true;
         // Mode B: emit pair_complete on the AUTH_CMPL that ends the
         // pair-mode window. The Worker has already persisted NVS +
         // updated identity_source by the time we get here (it runs
@@ -940,10 +987,14 @@ void ShaverCoordinator::on_gap_event(esp_gap_ble_cb_event_t event,
       } else {
         this->auth_fail_count_++;
         ESP_LOGW(this->log_tag_.c_str(),
-                 "Auth failed (reason=%d, attempt %d/%d) — removing bond",
+                 "Auth failed (reason=%d, attempt %d/%d)",
                  param->ble_security.auth_cmpl.fail_reason,
                  this->auth_fail_count_, MAX_AUTH_FAILURES);
-        esp_ble_remove_bond_device(param->ble_security.auth_cmpl.bd_addr);
+        // One failure may just be a weak link, so check_stale_bond_() decides
+        // when the link ends. ESP-IDF 5.5.5 and older remove the bond anyway.
+        this->auth_failed_on_link_ = true;
+        if (this->pair_mode_active_)
+          esp_ble_remove_bond_device(param->ble_security.auth_cmpl.bd_addr);
 
         if (this->auth_fail_count_ >= MAX_AUTH_FAILURES &&
             this->backoff_until_ms_ == 0) {
@@ -1506,8 +1557,7 @@ void ShaverCoordinator::set_pair_mode(bool enable, uint32_t timeout_s) {
     this->pair_mode_active_ = false;
     this->pair_mode_until_ms_ = 0;
     this->target_mac_.clear();
-    if (this->set_enabled_cb_)
-      this->set_enabled_cb_(false);
+    this->end_discovery_window_();
     return;
   }
   if (timeout_s == 0 || timeout_s > MAX_PAIR_MODE_TIMEOUT_S)
@@ -1620,6 +1670,9 @@ void ShaverCoordinator::unpair() {
     this->unpair_cb_();
   this->identity_source_ = IDENTITY_SOURCE_NONE;
   this->identity_address_.clear();
+  this->auth_failed_on_link_ = false;
+  this->auth_ok_seen_ = false;
+  this->rejected_links_ = 0;
   this->unpair_drain_until_ms_ = millis() + UNPAIR_DRAIN_MS;
   if (this->set_enabled_cb_)
     this->set_enabled_cb_(false);

@@ -8,6 +8,11 @@
      an Unreleased block placed between two releases would be served as part of
      the release above it. -->
 
+## Unreleased
+
+- **A single failed encryption no longer costs the pairing.** The bridge removed the bond as soon as one encryption failed, which a weak signal can cause, and the shaver refuses to pair anew while it still holds its half. The bridge now keeps the bond when the link was lost, and removes it only after the shaver has rejected the key on two connections in a row, so it still pairs anew by itself after a Bluetooth reset on the shaver. Three quick disconnects only count until a bond has worked once since the start. **Needs ESP-IDF 5.5.6 or newer (6.1.1 or newer on 6.x), so change `version: 5.5.5` to `version: 5.5.7` in your bridge's YAML before you update:** ESP-IDF 5.5.5 removes the bond on its own. The example configs now pin 5.5.7. The build turns that off with `CONFIG_BT_BLE_SMP_REMOVE_BOND_ON_PAIR_FAIL_AS_CENTRAL`, for all devices on the same ESP32, `bluetooth_proxy` included; a value set under `sdkconfig_options` wins.
+- **A pairing attempt without success no longer turns off a slot that already has a shaver.** After `ble_pair_mode` or a scan ran out or was cancelled, such a slot stayed off until the ESP restarted.
+
 ## v1.15.1 — 2026-12-18
 
 - **The bridge reports ESPHome's workaround for the ESP-IDF bond loss.** ESPHome 2026.11 and newer link a workaround for the bond loss in ESP-IDF 5.5.6 and 6.1.1 ([espressif/esp-idf#19286](https://github.com/espressif/esp-idf/issues/19286)) when they build with the native ESP-IDF toolchain on Linux or macOS. `ble_get_info` now carries `bond_keys_fix` for such builds, and the integration then skips the repair issue. The build warning now also covers ESP-IDF 6.1.1, the default of ESPHome 2026.12, and stays quiet when the workaround is linked.
