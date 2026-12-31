@@ -62,13 +62,14 @@ The bridge deleted its pairing as soon as the encryption of one connection faile
 
 - The shaver worked and does not reconnect anymore, although it is awake and close to the bridge.
 - The bridge log shows `Auth failed` with `removing bond`, and `reason=82` on the next attempts.
+- Home Assistant shows a repair issue "Philips Shaver: the pairing between … and ESP bridge … does not work" (integration versions after 0.38.3).
 
 ### Fix
 
 1. Update the bridge component to firmware 1.16.0 and pin ESP-IDF 5.5.7 in the bridge's YAML, then rebuild and flash the bridge. ESP-IDF 5.5.5 and older delete the pairing on their own, whatever the bridge does.
 2. If the bridge is already in the `reason=82` loop, [unpair on the shaver](../docs/UNPAIRING.md) once. The bridge then pairs again by itself.
 
-From firmware 1.16.0 on, the bridge keeps the pairing when the connection was lost, and pairs anew only when the shaver has rejected the key on two connections in a row, for example after its Bluetooth was reset.
+From firmware 1.16.0 on, the bridge keeps the pairing when the connection was lost or the shaver refuses a new pairing, and pairs anew only when the shaver has rejected the key on two connections in a row, for example after its Bluetooth was reset.
 
 ---
 

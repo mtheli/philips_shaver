@@ -249,6 +249,7 @@ class ShaverCoordinator {
   // shaver: that one must keep reconnecting.
   void end_discovery_window_();
   bool auth_failed_on_link_{false};
+  bool key_rejected_on_link_{false};  // the stored key, not a new pairing
   bool auth_ok_seen_{false};  // since the start
   uint8_t rejected_links_{0};
   static const uint8_t MAX_REJECTED_LINKS = 2;

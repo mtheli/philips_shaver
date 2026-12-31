@@ -356,8 +356,18 @@ void ShaverCoordinator::check_stale_bond_(uint8_t reason, uint32_t duration_ms) 
                          reason == ESP_GATT_CONN_FAIL_ESTABLISH;
   if (this->auth_failed_on_link_) {
     this->rapid_disconnect_count_ = 0;
-    if (link_lost || !this->has_bond_())
+    // A shaver that refuses a new pairing still holds its half of the bond.
+    // The bridge's half may only be missing in the stack's memory (ESP-IDF
+    // 5.5.6 and 6.1.1), and then works again after a restart.
+    if (!this->key_rejected_on_link_ || link_lost)
       return;
+    if (!this->has_bond_()) {
+      if (!this->pair_mode_active_)  // where the bridge may have removed it
+        ESP_LOGW(this->log_tag_.c_str(),
+                 "ESP-IDF removed the bond, pairing anew on the next "
+                 "connection");
+      return;
+    }
     this->rejected_links_++;
     if (this->rejected_links_ < MAX_REJECTED_LINKS) {
       ESP_LOGW(this->log_tag_.c_str(),
@@ -489,6 +499,7 @@ void ShaverCoordinator::on_gattc_event(esp_gattc_cb_event_t event,
         this->apply_smp_params_();
         this->auth_completed_ = false;
         this->auth_failed_on_link_ = false;
+        this->key_rejected_on_link_ = false;
         this->connect_time_ms_ = millis();
         ESP_LOGI(this->log_tag_.c_str(), "Connected to shaver (%s)",
                  this->get_remote_mac().c_str());
@@ -511,6 +522,7 @@ void ShaverCoordinator::on_gattc_event(esp_gattc_cb_event_t event,
       this->check_stale_bond_(param->disconnect.reason,
                               millis() - this->connect_time_ms_);
       this->auth_failed_on_link_ = false;
+      this->key_rejected_on_link_ = false;
 
       ESP_LOGW(this->log_tag_.c_str(),
                "Disconnected from shaver (reason=0x%02X). "
@@ -924,6 +936,7 @@ void ShaverCoordinator::on_gap_event(esp_gap_ble_cb_event_t event,
         this->rapid_disconnect_count_ = 0;
         this->auth_fail_count_ = 0;
         this->auth_failed_on_link_ = false;
+        this->key_rejected_on_link_ = false;
         this->rejected_links_ = 0;
         this->auth_ok_seen_ = true;
         // Mode B: emit pair_complete on the AUTH_CMPL that ends the
@@ -993,7 +1006,10 @@ void ShaverCoordinator::on_gap_event(esp_gap_ble_cb_event_t event,
         // One failure may just be a weak link, so check_stale_bond_() decides
         // when the link ends. ESP-IDF 5.5.5 and older remove the bond anyway.
         this->auth_failed_on_link_ = true;
-        if (this->pair_mode_active_)
+        if (param->ble_security.auth_cmpl.fail_reason == ESP_AUTH_SMP_ENC_FAIL)
+          this->key_rejected_on_link_ = true;
+        // A leftover bond must not block pairing on a slot without a shaver.
+        if (this->pair_mode_active_ && this->identity_address_.empty())
           esp_ble_remove_bond_device(param->ble_security.auth_cmpl.bd_addr);
 
         if (this->auth_fail_count_ >= MAX_AUTH_FAILURES &&
@@ -1473,6 +1489,8 @@ void ShaverCoordinator::fire_ready_event_() {
               {
                   {"status", "ready"},
                   {"mac", this->get_remote_mac()},
+                  // "ready" also fires as a fallback on an unencrypted link.
+                  {"auth_failed", this->auth_failed_on_link_ ? "true" : "false"},
                   {"version", PHILIPS_SHAVER_VERSION},
               });
 }
@@ -1671,6 +1689,7 @@ void ShaverCoordinator::unpair() {
   this->identity_source_ = IDENTITY_SOURCE_NONE;
   this->identity_address_.clear();
   this->auth_failed_on_link_ = false;
+  this->key_rejected_on_link_ = false;
   this->auth_ok_seen_ = false;
   this->rejected_links_ = 0;
   this->unpair_drain_until_ms_ = millis() + UNPAIR_DRAIN_MS;
