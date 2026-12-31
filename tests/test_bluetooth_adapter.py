@@ -367,6 +367,9 @@ def _setup_flow(monkeypatch, adapters):
     flow.flow_id = "test-flow"
     flow.handler = "philips_shaver"
     flow.hass = SimpleNamespace()
+    # From HA 2025.5 on, the progress bar fires an event on hass.bus, which
+    # this bare hass lacks; the bar is not under test here.
+    monkeypatch.setattr(flow, "_bump_progress", lambda value: None)
     monkeypatch.setattr(cf, "describe_local_adapters", lambda hass, a: adapters)
     return flow
 
