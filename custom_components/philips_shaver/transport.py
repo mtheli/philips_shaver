@@ -1287,6 +1287,9 @@ class EspBridgeTransport(ShaverTransport):
         # (e.g. right after a reflash), so checks that depend on them must
         # re-run then instead of waiting for the next shaver connection.
         self._build_info_cb: Callable[[], None] | None = None
+        # Called with False when the bridge gives up on the pairing for now,
+        # and with True when the shaver is ready again.
+        self._pairing_cb: Callable[[bool], None] | None = None
         self._pending_info: asyncio.Future[dict[str, str]] | None = None
         self._needs_resubscribe = False
         self._ready_event = asyncio.Event()
@@ -1419,6 +1422,27 @@ class EspBridgeTransport(ShaverTransport):
     def set_build_info_callback(self, cb: Callable[[], None]) -> None:
         """Register a callback for changes of the reported build fields."""
         self._build_info_cb = cb
+
+    def set_pairing_callback(self, cb: Callable[[bool], None]) -> None:
+        """Register a callback for the pairing failing or working again."""
+        self._pairing_cb = cb
+
+    def _report_pairing(self, data: Mapping[str, Any]) -> None:
+        """Pass on what a status event says about the pairing."""
+        if self._pairing_cb is None:
+            return
+        # Before the shaver's MAC is known, only the slot tells the shavers
+        # on one ESP apart.
+        slot = str(data.get("bridge_id", "")).lower()
+        if slot and self._esp_bridge_id and slot != self._esp_bridge_id:
+            return
+        status = data.get("status")
+        if status == "auth_failed":
+            self._pairing_cb(False)
+        # The bridge also reports "ready" when the encryption has failed and
+        # it only gave up waiting. Firmware before 1.16.0 does not tell.
+        elif status == "ready" and data.get("auth_failed") != "true":
+            self._pairing_cb(True)
 
     @property
     def bridge_boot_time(self) -> datetime | None:
@@ -1583,6 +1607,8 @@ class EspBridgeTransport(ShaverTransport):
                 build_changed = True
             if build_changed and self._build_info_cb is not None:
                 self._build_info_cb()
+
+            self._report_pairing(event.data)
 
             # Every status event (including heartbeat) proves ESP is alive
             self._last_heartbeat = time.monotonic()

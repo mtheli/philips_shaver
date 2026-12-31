@@ -11,6 +11,10 @@
     "esp_bridge_idf_bond_loss": {
       "title": "Philips Shaver: ESP bridge {esp_device} loses pairings (ESP-IDF {idf_version})",
       "description": "The **Philips Shaver** integration found that its ESP bridge **{esp_device}** runs firmware built with ESP-IDF **{idf_version}**. This ESP-IDF version has a Bluetooth bug: after the first disconnect, the bridge forgets the pairing with your shaver until the ESP restarts. The shaver then refuses the new pairing attempt, and the bridge eventually drops its copy of the pairing, so only unpairing on the shaver helps.\n\n**To fix:** update the bridge component, then rebuild and flash the bridge. ESPHome 2026.11 and newer work around the bug when they build with the native ESP-IDF toolchain (the default) on Linux or macOS; the bridge reports this and the warning clears. If you build with the PlatformIO toolchain or on Windows, pin the ESP-IDF version in the bridge's YAML instead:\n\n```yaml\nesp32:\n  framework:\n    type: esp-idf\n    version: 5.5.7  # with 'toolchain: platformio': 5.5.5\n```\n\nThis warning clears automatically once the bridge runs firmware without the bug."
+    },
+    "esp_bridge_pairing": {
+      "title": "Philips Shaver: the pairing between {device} and ESP bridge {esp_device} does not work",
+      "description": "The **Philips Shaver** integration found that the ESP bridge **{esp_device}** cannot open an encrypted connection to **{device}**, several times in a row. The shaver stays disconnected until the pairing works again.\n\nThis can happen after a connection problem, after a Bluetooth reset on the shaver, or when the shaver was paired with another device.\n\n**To fix:**\n\n1. Restart the ESP bridge, then switch on the shaver close to it.\n2. If that does not help, reset Bluetooth on the shaver itself and switch it on again. The bridge then pairs with it by itself, which can take a few minutes. The guide linked below shows the reset for each model.\n\nThis message clears automatically once the shaver is connected again."
     }
   },
   "options": {

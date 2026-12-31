@@ -43,6 +43,7 @@ from .const import (
     MIN_BRIDGE_VERSION,
     IDF_BOND_LOSS_VERSIONS,
     IDF_BOND_LOSS_ISSUE_URL,
+    UNPAIRING_URL,
     CHAR_AMOUNT_OF_CHARGES,
     CHAR_AMOUNT_OF_OPERATIONAL_TURNS,
     CHAR_APP_HANDLE_SETTINGS,
@@ -258,6 +259,7 @@ class PhilipsShaverCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._control_recheck_done = False
         if self._is_esp_bridge:
             transport.set_build_info_callback(self._on_bridge_build_changed)
+            transport.set_pairing_callback(self._on_bridge_pairing)
         # Sticky cache for adapter_type — backend object can become None on
         # disconnect, but the diagnostic sensor should keep showing the last
         # known classification rather than flickering to "unknown" every time
@@ -1570,6 +1572,37 @@ class PhilipsShaverCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._check_bridge_idf()
         self.async_update_listeners()
 
+    @property
+    def _bridge_pairing_issue_id(self) -> str:
+        return f"esp_bridge_pairing_{self.address.lower()}"
+
+    @callback
+    def _on_bridge_pairing(self, works: bool) -> None:
+        """Create or clear the repair issue for a pairing that no longer works."""
+        if works:
+            ir.async_delete_issue(self.hass, DOMAIN, self._bridge_pairing_issue_id)
+            return
+        esp_name = self.entry.data.get(CONF_ESP_DEVICE_NAME) or self.address
+        ir.async_create_issue(
+            self.hass,
+            DOMAIN,
+            self._bridge_pairing_issue_id,
+            is_fixable=False,
+            severity=ir.IssueSeverity.ERROR,
+            learn_more_url=UNPAIRING_URL,
+            translation_key="esp_bridge_pairing",
+            translation_placeholders={
+                "device": self.entry.title or self.address,
+                "esp_device": esp_name,
+            },
+        )
+        _LOGGER.warning(
+            "%s: the pairing with ESP bridge %s does not work — restart the "
+            "bridge, and if that does not help, reset Bluetooth on the shaver",
+            self.address,
+            esp_name,
+        )
+
     def _check_bridge_idf(self) -> None:
         """Create or clear a repair issue if the bridge runs an ESP-IDF that loses bonds."""
         assert isinstance(self.transport, EspBridgeTransport)
@@ -1654,6 +1687,10 @@ class PhilipsShaverCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def async_shutdown(self) -> None:
         """Called on unload – clean up everything."""
+        # An entry that was removed or moved to another adapter would keep the
+        # issue; the bridge reports a pairing that still fails again.
+        ir.async_delete_issue(self.hass, DOMAIN, self._bridge_pairing_issue_id)
+
         # Stop receiving external signals first
         if self._unsub_advertisement:
             self._unsub_advertisement()
