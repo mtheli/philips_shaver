@@ -754,7 +754,7 @@ function $526042493c0ebbd6$export$b332f0650baed53c(device) {
 
 
 // Written by the release sync script (philips_shaver scripts/sync_card.sh).
-const $8ee5ce714273e53b$export$d5e7ce6d07daf10f = "0.38.3";
+const $8ee5ce714273e53b$export$d5e7ce6d07daf10f = "0.39.0";
 const $8ee5ce714273e53b$export$9b657414b7dffe40 = "bundled";
 
 
