@@ -62,7 +62,7 @@ The bridge deleted its pairing as soon as the encryption of one connection faile
 
 - The shaver worked and does not reconnect anymore, although it is awake and close to the bridge.
 - The bridge log shows `Auth failed` with `removing bond`, and `reason=82` on the next attempts.
-- Home Assistant shows a repair issue "Philips Shaver: the pairing between … and ESP bridge … does not work" (integration versions after 0.38.3).
+- Home Assistant shows a repair issue "Philips Shaver: the pairing between … and ESP bridge … does not work" (integration 0.39.0 and newer).
 
 ### Fix
 

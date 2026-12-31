@@ -8,7 +8,7 @@
      an Unreleased block placed between two releases would be served as part of
      the release above it. -->
 
-## Unreleased
+## v1.16.0 — 2026-12-31
 
 - **A single failed encryption no longer costs the pairing.** The bridge removed the bond as soon as one encryption failed, which a weak signal can cause, and the shaver refuses to pair anew while it still holds its half. The bridge now keeps the bond when the link was lost or the shaver refuses a new pairing, and removes it only after the shaver has rejected the key on two connections in a row, so it still pairs anew by itself after a Bluetooth reset on the shaver. `ble_pair_mode` no longer removes the bond of a slot that already has a shaver either. Three quick disconnects only count until a bond has worked once since the start. **Needs ESP-IDF 5.5.6 or newer (6.1.1 or newer on 6.x), so change `version: 5.5.5` to `version: 5.5.7` in your bridge's YAML before you update:** ESP-IDF 5.5.5 removes the bond on its own. The example configs now pin 5.5.7. The build turns that off with `CONFIG_BT_BLE_SMP_REMOVE_BOND_ON_PAIR_FAIL_AS_CENTRAL`, for all devices on the same ESP32, `bluetooth_proxy` included; a value set under `sdkconfig_options` wins.
 - **A pairing attempt without success no longer turns off a slot that already has a shaver.** After `ble_pair_mode` or a scan ran out or was cancelled, such a slot stayed off until the ESP restarted.
