@@ -1601,7 +1601,7 @@ class PhilipsShaverCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 "%s: ESP bridge %s is built with ESP-IDF %s, which loses "
                 "bonds after the first reconnect (esp-idf#19286) — update the "
                 "bridge component and rebuild, or pin "
-                "`esp32: framework: version: 5.5.5`",
+                "`esp32: framework: version: 5.5.7` (5.5.5 with PlatformIO)",
                 self.address,
                 esp_name,
                 idf,
