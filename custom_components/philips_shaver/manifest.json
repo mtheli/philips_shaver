@@ -23,6 +23,7 @@
     "@mtheli"
   ],
   "config_flow": true,
+  "connectivity": ["bluetooth"],
   "dependencies": [
     "bluetooth",
     "frontend",

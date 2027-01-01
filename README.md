@@ -29,8 +29,8 @@ See [Configuration](#configuration) for setup instructions.
 - [Community](#community)
 - [Supported Languages](#supported-languages)
 - [Features](#features)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
+- [Prerequisites](#prerequisites)<!-- ha-marketplace:exclude-start -->
+- [Installation](#installation)<!-- ha-marketplace:exclude-end -->
 - [Configuration](#configuration)
   - [Option A: Direct Bluetooth](#option-a-direct-bluetooth-pairing)
   - [Option B: ESP32 BLE Bridge](#option-b-esp32-ble-bridge)
@@ -223,6 +223,7 @@ This integration creates a new device for your shaver and provides the following
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace (recommended)
@@ -242,6 +243,7 @@ Requires Home Assistant 2025.1 or newer. On Home Assistant before 2026.11, the b
 </details>
 
 ---
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
